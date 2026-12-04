@@ -20,7 +20,7 @@
         "alignment": "left",
         "eyebrow": "Designed in India, made for the world",
         "heading": "Fine Jewellery, Made for Your Story.",
-        "subheading": "Lab-Grown Diamonds · Moissanite · Solid Gold",
+        "subheading": "Lab-Grown Diamonds \u00b7 Moissanite \u00b7 Solid Gold",
         "button_1_label": "Shop Engagement Rings",
         "button_1_link": "shopify://collections/all",
         "button_2_label": "Shop All Jewellery",
@@ -147,31 +147,16 @@
       }
     },
     "best_sellers": {
-      "type": "featured-collection",
+      "type": "mn-products",
       "settings": {
         "collection": "all",
-        "products_to_show": 8,
-        "title": "Most Loved by Moonarth",
-        "heading_size": "h1",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 4,
-        "enable_desktop_slider": true,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 96,
-        "padding_bottom": 96
+        "limit": 5,
+        "columns": 5,
+        "eyebrow": "Best sellers",
+        "heading": "Most Loved by Moonarth",
+        "heading_mobile": "Most Loved",
+        "view_all_label": "View all best sellers",
+        "view_all_label_mobile": "View all"
       }
     },
     "promise": {
@@ -198,7 +183,7 @@
           "settings": {
             "icon": "clock",
             "title": "Made to Order",
-            "text": "Crafted for you in 7–14 days, never mass-made."
+            "text": "Crafted for you in 7\u201314 days, never mass-made."
           }
         },
         "v4": {
@@ -301,6 +286,10 @@
           "settings": {
             "image": "shopify://shop_images/Screenshot_2025-04-28_at_1.57.34_PM_700x700_42a67b7b-2605-471a-94e5-d7e0aafa42e0.webp"
           }
+        },
+        "g6": {
+          "type": "photo",
+          "settings": {}
         }
       },
       "block_order": [
@@ -308,7 +297,8 @@
         "g2",
         "g3",
         "g4",
-        "g5"
+        "g5",
+        "g6"
       ],
       "settings": {
         "heading": "Bring Us Your Inspiration",

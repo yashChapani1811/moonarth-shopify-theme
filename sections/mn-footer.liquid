@@ -1,22 +1,17 @@
 <footer class="mn mn-footer">
   <div class="mn-footer__grid">
-    <div class="mn-footer__brand">
+    <div class="mn-footer__brand mn-hide-mobile">
       <a href="{{ routes.root_url }}" class="mn-footer__logo" aria-label="{{ shop.name }}">
         {% render 'mn-wordmark', name: section.settings.logo_name, sub: section.settings.logo_sub, size: 28, align: 'left' %}
       </a>
       {%- if section.settings.tagline != blank -%}<p>{{ section.settings.tagline }}</p>{%- endif -%}
     </div>
     {%- for block in section.blocks -%}
-      <div class="mn-footer__col" {{ block.shopify_attributes }}>
+      <div class="mn-footer__col mn-hide-mobile" {{ block.shopify_attributes }}>
         <h3 class="mn-footer__heading">{{ block.settings.heading }}</h3>
-        <ul>
-          {%- for i in (1..6) -%}
-            {%- assign lk = 'label_' | append: i -%}
-            {%- assign uk = 'link_' | append: i -%}
-            {%- if block.settings[lk] != blank -%}
-              <li><a href="{{ block.settings[uk] | default: '#' }}">{{ block.settings[lk] }}</a></li>
-            {%- endif -%}
-          {%- endfor -%}
+        {% render 'mn-footer-links', block: block %}
+      </div>
+    {%- endfor -%}
         </ul>
       </div>
     {%- endfor -%}
@@ -30,14 +25,29 @@
             <p class="mn-footer__ok" role="status">Thanks for subscribing.</p>
           {%- else -%}
             {%- if form.errors -%}<p role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
-            <input id="mn-nl-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required placeholder="Your email address">
-            <button type="submit" class="mn-btn mn-btn--cream">{{ section.settings.newsletter_button }}</button>
+            <div class="mn-footer__field">
+              <input id="mn-nl-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required placeholder="Your email address">
+              <button type="submit" class="mn-btn mn-btn--cream"><span class="mn-hide-mobile">{{ section.settings.newsletter_button }}</span><span class="mn-show-mobile">{{ section.settings.newsletter_button_mobile | default: section.settings.newsletter_button }}</span></button>
+            </div>
           {%- endif -%}
         {%- endform -%}
       </div>
     {%- endif -%}
+    <div class="mn-footer__accordions mn-show-mobile">
+      {%- for block in section.blocks -%}
+        <details class="mn-footer__acc">
+          <summary><span>{{ block.settings.heading }}</span><span aria-hidden="true" class="mn-footer__plus">+</span></summary>
+          {% render 'mn-footer-links', block: block %}
+        </details>
+      {%- endfor -%}
+    </div>
+    <div class="mn-footer__mobile-brand mn-show-mobile">
+      <a href="{{ routes.root_url }}" class="mn-footer__logo" aria-label="{{ shop.name }}">{% render 'mn-wordmark', name: section.settings.logo_name, sub: section.settings.logo_sub, size: 22 %}</a>
+      {%- if section.settings.tagline != blank -%}<span>{{ section.settings.tagline }}</span>{%- endif -%}
+      <span class="mn-footer__copy">© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name }} · {{ cart.currency.iso_code }} {{ cart.currency.symbol }}</span>
+    </div>
   </div>
-  <div class="mn-footer__bottom">
+  <div class="mn-footer__bottom mn-hide-mobile">
     <span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name }} · Currency: {{ cart.currency.iso_code }} {{ cart.currency.symbol }}</span>
     <span class="mn-footer__legal">
       {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">Privacy Policy</a>{%- endif -%}
@@ -59,6 +69,7 @@
     { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "Join our world" },
     { "type": "text", "id": "newsletter_text", "label": "Newsletter text", "default": "Be the first to see new designs. No spam, only sparkle." },
     { "type": "text", "id": "newsletter_button", "label": "Newsletter button", "default": "Subscribe" },
+    { "type": "text", "id": "newsletter_button_mobile", "label": "Newsletter button on mobile", "default": "Join" },
     { "type": "text", "id": "copyright_name", "label": "Copyright name", "default": "Moonarth Jewellery" },
     { "type": "url", "id": "cookies_link", "label": "Cookies page link" }
   ],

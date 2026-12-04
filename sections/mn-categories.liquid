@@ -1,10 +1,10 @@
-<section class="mn mn-section">
+<section class="mn mn-section mn-cats">
   <div class="mn-wrap">
     <div class="mn-head mn-center">
       {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
       <h2 class="mn-title">{{ section.settings.heading }}</h2>
     </div>
-    <div class="mn-row" style="--mn-cols: {{ section.blocks.size | at_least: 1 | at_most: 6 }}; --mn-mobile-w: 58%;">
+    <div class="mn-row mn-cats__row" style="--mn-cols: {{ section.blocks.size | at_least: 1 | at_most: 6 }}; --mn-mobile-w: 58%;">
       {%- for block in section.blocks -%}
         {%- liquid
           assign img = block.settings.image
@@ -29,7 +29,7 @@
       {%- endfor -%}
     </div>
     {%- if section.settings.button_label != blank -%}
-      <div class="mn-more"><a class="mn-btn mn-btn--wine" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a></div>
+      <div class="mn-more"><a class="mn-btn mn-btn--wine mn-cats__btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a></div>
     {%- endif -%}
   </div>
 </section>

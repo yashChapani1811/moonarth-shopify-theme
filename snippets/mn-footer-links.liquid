@@ -1,0 +1,9 @@
+<ul>
+  {%- for i in (1..6) -%}
+    {%- assign lk = 'label_' | append: i -%}
+    {%- assign uk = 'link_' | append: i -%}
+    {%- if block.settings[lk] != blank -%}
+      <li><a href="{{ block.settings[uk] | default: '#' }}">{{ block.settings[lk] }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
