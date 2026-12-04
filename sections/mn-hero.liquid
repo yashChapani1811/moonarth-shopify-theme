@@ -1,0 +1,41 @@
+<section class="mn mn-velvet mn-hero" id="mn-hero-{{ section.id }}">
+  <div class="mn-wrap mn-hero__grid">
+    <div class="mn-hero__copy">
+      {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h1 class="mn-hero__title">{{ section.settings.heading }}</h1>
+      {%- if section.settings.subheading != blank -%}<p class="mn-hero__sub">{{ section.settings.subheading }}</p>{%- endif -%}
+      <div class="mn-btns mn-hero__btns">
+        {%- if section.settings.button_1_label != blank -%}
+          <a class="mn-btn mn-btn--cream" href="{{ section.settings.button_1_link | default: routes.all_products_collection_url }}">{{ section.settings.button_1_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.button_2_label != blank -%}
+          <a class="mn-btn mn-btn--ghost" href="{{ section.settings.button_2_link | default: routes.all_products_collection_url }}">{{ section.settings.button_2_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+    <div class="mn-hero__media mn-media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 55vw, 100vw', widths: '600, 900, 1200, 1600', alt: section.settings.image.alt | default: section.settings.heading }}
+      {%- else -%}
+        <div class="mn-ph-dark">{% render 'mn-ring-placeholder', size: 160, color: '#DDC8B3' %}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth hero",
+  "class": "section-mn-hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hero photo" },
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Designed in India, made for the world" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Fine Jewellery, Made for Your Story." },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Lab-Grown Diamonds · Moissanite · Solid Gold" },
+    { "type": "text", "id": "button_1_label", "label": "First button label", "default": "Shop Engagement Rings" },
+    { "type": "url", "id": "button_1_link", "label": "First button link" },
+    { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "Shop All Jewellery" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link" }
+  ],
+  "presets": [{ "name": "Moonarth hero" }]
+}
+{% endschema %}

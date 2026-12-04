@@ -1,0 +1,66 @@
+<section class="mn mn-section">
+  <div class="mn-wrap">
+    <div class="mn-head mn-center">
+      {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="mn-title">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="mn-row" style="--mn-cols: {{ section.blocks.size | at_least: 1 | at_most: 6 }}; --mn-mobile-w: 58%;">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign img = block.settings.image
+          if img == blank and block.settings.collection != blank
+            assign img = block.settings.collection.featured_image
+          endif
+          assign link = block.settings.link
+          if link == blank and block.settings.collection != blank
+            assign link = block.settings.collection.url
+          endif
+        -%}
+        <a class="mn-card" href="{{ link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+          <div class="mn-media mn-ratio-45 {% if img == blank %}mn-ph{% endif %}">
+            {%- if img != blank -%}
+              {{ img | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 16vw, 58vw', widths: '300, 500, 700', alt: block.settings.title }}
+            {%- else -%}
+              {% render 'mn-ring-placeholder', size: 64 %}
+            {%- endif -%}
+          </div>
+          <span class="mn-card__label">{{ block.settings.title }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.button_label != blank -%}
+      <div class="mn-more"><a class="mn-btn mn-btn--wine" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth categories",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Shop by category" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Find Your Perfect Piece" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop All" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Engagement Rings" },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Uses the collection image and link if you leave the fields below empty" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Moonarth categories", "blocks": [
+    { "type": "category", "settings": { "title": "Engagement Rings" } },
+    { "type": "category", "settings": { "title": "Wedding Bands" } },
+    { "type": "category", "settings": { "title": "Earrings" } },
+    { "type": "category", "settings": { "title": "Bracelets" } },
+    { "type": "category", "settings": { "title": "Necklaces" } },
+    { "type": "category", "settings": { "title": "Tennis Jewellery" } } ] }]
+}
+{% endschema %}

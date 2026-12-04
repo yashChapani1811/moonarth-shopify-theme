@@ -1,0 +1,42 @@
+<section class="mn mn-dark mn-section">
+  <div class="mn-wrap mn-center">
+    <div class="mn-head">
+      {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="mn-title">{{ section.settings.heading }}</h2>
+    </div>
+    <div class="mn-values__row">
+      {%- for block in section.blocks -%}
+        <div class="mn-value" {{ block.shopify_attributes }}>
+          <div class="mn-value__icon">{% render 'mn-icon', name: block.settings.icon, size: 30 %}</div>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth promise",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Our promise" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Crafted With Intention" }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Promise",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "diamond", "options": [
+          { "value": "diamond", "label": "Diamond" }, { "value": "gold", "label": "Gold bar" },
+          { "value": "clock", "label": "Clock" }, { "value": "globe", "label": "Globe" },
+          { "value": "pin", "label": "Location" }, { "value": "heart", "label": "Heart" } ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Designed in India" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Every piece is drawn by our design team in India." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Moonarth promise" }]
+}
+{% endschema %}

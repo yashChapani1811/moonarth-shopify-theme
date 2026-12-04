@@ -1,0 +1,66 @@
+{
+  "sections": {
+    "hero": { "type": "mn-hero", "settings": {
+      "eyebrow": "Designed in India, made for the world",
+      "heading": "Fine Jewellery, Made for Your Story.",
+      "subheading": "Lab-Grown Diamonds · Moissanite · Solid Gold",
+      "button_1_label": "Shop Engagement Rings", "button_1_link": "shopify://collections/all",
+      "button_2_label": "Shop All Jewellery", "button_2_link": "shopify://collections/all" } },
+    "trust": { "type": "mn-trust",
+      "blocks": {
+        "t1": { "type": "item", "settings": { "icon": "diamond", "label": "Lab-Grown Diamonds" } },
+        "t2": { "type": "item", "settings": { "icon": "gold", "label": "Solid Gold" } },
+        "t3": { "type": "item", "settings": { "icon": "clock", "label": "Made to Order" } },
+        "t4": { "type": "item", "settings": { "icon": "globe", "label": "Worldwide Shipping" } } },
+      "block_order": ["t1","t2","t3","t4"], "settings": {} },
+    "categories": { "type": "mn-categories",
+      "blocks": {
+        "c1": { "type": "category", "settings": { "title": "Engagement Rings" } },
+        "c2": { "type": "category", "settings": { "title": "Wedding Bands" } },
+        "c3": { "type": "category", "settings": { "title": "Earrings" } },
+        "c4": { "type": "category", "settings": { "title": "Bracelets" } },
+        "c5": { "type": "category", "settings": { "title": "Necklaces" } },
+        "c6": { "type": "category", "settings": { "title": "Tennis Jewellery" } } },
+      "block_order": ["c1","c2","c3","c4","c5","c6"],
+      "settings": { "eyebrow": "Shop by category", "heading": "Find Your Perfect Piece", "button_label": "Shop All", "button_link": "shopify://collections/all" } },
+    "engagement": { "type": "mn-split-banner", "settings": {
+      "eyebrow": "Engagement", "heading": "The Engagement Collection",
+      "text": "Designed for the moment you'll remember forever. Lab-grown diamond and moissanite rings in solid gold.",
+      "button_label": "Explore the Collection", "button_link": "shopify://collections/all", "full_width": false } },
+    "best_sellers": { "type": "featured-collection", "settings": {
+      "collection": "all", "products_to_show": 8, "title": "Most Loved by Moonarth", "heading_size": "h1",
+      "description": "", "show_description": false, "description_style": "body",
+      "columns_desktop": 4, "enable_desktop_slider": true, "full_width": false,
+      "show_view_all": true, "view_all_style": "solid", "color_scheme": "scheme-1",
+      "image_ratio": "square", "image_shape": "default", "show_secondary_image": true,
+      "show_vendor": false, "show_rating": false, "quick_add": "none",
+      "columns_mobile": "2", "swipe_on_mobile": true, "padding_top": 96, "padding_bottom": 96 } },
+    "promise": { "type": "mn-values",
+      "blocks": {
+        "v1": { "type": "value", "settings": { "icon": "pin", "title": "Designed in India", "text": "Every piece is drawn by our design team in India." } },
+        "v2": { "type": "value", "settings": { "icon": "diamond", "title": "Lab-Grown Diamonds", "text": "Real diamonds, grown in a lab with the same sparkle." } },
+        "v3": { "type": "value", "settings": { "icon": "clock", "title": "Made to Order", "text": "Crafted for you in 7–14 days, never mass-made." } },
+        "v4": { "type": "value", "settings": { "icon": "globe", "title": "Worldwide Shipping", "text": "Free, insured and tracked, to your door." } } },
+      "block_order": ["v1","v2","v3","v4"],
+      "settings": { "eyebrow": "Our promise", "heading": "Crafted With Intention" } },
+    "custom_design": { "type": "mn-feature-box", "settings": {
+      "eyebrow": "Custom design", "heading": "Your Vision, Our Craft",
+      "text": "Share a sketch, a photo or just an idea. Our designers in India turn it into CAD, then into a piece made only for you.",
+      "button_label": "Start Your Custom Design", "button_link": "shopify://pages/contact" } },
+    "reviews": { "type": "mn-reviews",
+      "blocks": {
+        "r1": { "type": "review", "settings": { "stars": 5, "quote": "Absolutely stunning. The quality is beyond my expectations.", "name": "Sarah T." } },
+        "r2": { "type": "review", "settings": { "stars": 5, "quote": "The process was seamless and the ring is even more beautiful in person.", "name": "Emily R." } },
+        "r3": { "type": "review", "settings": { "stars": 5, "quote": "They made our dream ring come to life. Highly recommend.", "name": "Olivia M." } } },
+      "block_order": ["r1","r2","r3"],
+      "settings": { "eyebrow": "Reviews", "heading": "Loved Around the World" } },
+    "gallery": { "type": "mn-gallery",
+      "blocks": { "g1": { "type": "photo", "settings": {} }, "g2": { "type": "photo", "settings": {} }, "g3": { "type": "photo", "settings": {} }, "g4": { "type": "photo", "settings": {} }, "g5": { "type": "photo", "settings": {} } },
+      "block_order": ["g1","g2","g3","g4","g5"],
+      "settings": { "heading": "Bring Us Your Inspiration", "handle": "@moonarthjewellery" } },
+    "closing": { "type": "mn-cta", "settings": {
+      "heading": "Discover Moonarth", "text": "Timeless pieces for every chapter. Take your time, our team is here to help.",
+      "button_label": "Contact Us", "button_link": "shopify://pages/contact" } }
+  },
+  "order": ["hero","trust","categories","engagement","best_sellers","promise","custom_design","reviews","gallery","closing"]
+}
