@@ -1,33 +1,85 @@
-<section class="mn mn-velvet mn-hero" id="mn-hero-{{ section.id }}">
-  <div class="mn-wrap mn-hero__grid">
+{%- liquid
+  assign s = section.settings
+  assign has_video = false
+  if s.video != blank or s.video_url != blank
+    assign has_video = true
+  endif
+  assign overlay = s.overlay_opacity | divided_by: 100.0
+-%}
+<section class="mn mn-velvet mn-hero mn-hero--{{ s.height }}{% if has_video and s.image != blank and s.mobile_image_only %} mn-hero--img-mobile{% endif %}" id="mn-hero-{{ section.id }}" style="--mn-overlay: {{ overlay }};">
+  <div class="mn-hero__bg" aria-hidden="true">
+    {%- if s.video != blank -%}
+      {{ s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '1920x', class: 'mn-hero__video' }}
+    {%- elsif s.video_url != blank -%}
+      <video class="mn-hero__video" autoplay muted loop playsinline preload="metadata"{% if s.image != blank %} poster="{{ s.image | image_url: width: 1920 }}"{% endif %}>
+        <source src="{{ s.video_url }}" type="video/mp4">
+      </video>
+    {%- elsif s.image != blank -%}
+      {{ s.image | image_url: width: 2400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', class: 'mn-hero__img', alt: '' }}
+    {%- endif -%}
+    {%- if has_video and s.image != blank and s.mobile_image_only -%}
+      {{ s.image | image_url: width: 1100 | image_tag: loading: 'eager', sizes: '100vw', widths: '750, 1100', class: 'mn-hero__img mn-hero__img--mobile', alt: '' }}
+    {%- endif -%}
+    {%- if has_video or s.image != blank -%}<div class="mn-hero__overlay"></div>{%- endif -%}
+  </div>
+
+  <div class="mn-wrap mn-hero__content mn-hero__content--{{ s.alignment }}">
     <div class="mn-hero__copy">
-      {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-      <h1 class="mn-hero__title">{{ section.settings.heading }}</h1>
-      {%- if section.settings.subheading != blank -%}<p class="mn-hero__sub">{{ section.settings.subheading }}</p>{%- endif -%}
+      {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <h1 class="mn-hero__title">{{ s.heading }}</h1>
+      {%- if s.subheading != blank -%}<p class="mn-hero__sub">{{ s.subheading }}</p>{%- endif -%}
       <div class="mn-btns mn-hero__btns">
-        {%- if section.settings.button_1_label != blank -%}
-          <a class="mn-btn mn-btn--cream" href="{{ section.settings.button_1_link | default: routes.all_products_collection_url }}">{{ section.settings.button_1_label }}</a>
+        {%- if s.button_1_label != blank -%}
+          <a class="mn-btn mn-btn--cream" href="{{ s.button_1_link | default: routes.all_products_collection_url }}">{{ s.button_1_label }}</a>
         {%- endif -%}
-        {%- if section.settings.button_2_label != blank -%}
-          <a class="mn-btn mn-btn--ghost" href="{{ section.settings.button_2_link | default: routes.all_products_collection_url }}">{{ section.settings.button_2_label }}</a>
+        {%- if s.button_2_label != blank -%}
+          <a class="mn-btn mn-btn--ghost" href="{{ s.button_2_link | default: routes.all_products_collection_url }}">{{ s.button_2_label }}</a>
         {%- endif -%}
       </div>
     </div>
-    <div class="mn-hero__media mn-media">
-      {%- if section.settings.image != blank -%}
-        {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 55vw, 100vw', widths: '600, 900, 1200, 1600', alt: section.settings.image.alt | default: section.settings.heading }}
-      {%- else -%}
-        <div class="mn-ph-dark">{% render 'mn-ring-placeholder', size: 160, color: '#DDC8B3' %}</div>
-      {%- endif -%}
-    </div>
   </div>
+
+  {%- if has_video -%}
+    <button type="button" class="mn-hero__toggle" aria-label="Pause background video" aria-pressed="false">
+      <svg class="mn-hero__icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+      <svg class="mn-hero__icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>
+    </button>
+    <script>
+      (function () {
+        var root = document.getElementById('mn-hero-{{ section.id }}');
+        if (!root) return;
+        var video = root.querySelector('video');
+        var btn = root.querySelector('.mn-hero__toggle');
+        if (!video || !btn) return;
+        video.muted = true;
+        function setPaused(p) {
+          if (p) { video.pause(); } else { var pr = video.play(); if (pr && pr.catch) pr.catch(function () {}); }
+          root.classList.toggle('is-paused', p);
+          btn.setAttribute('aria-pressed', p ? 'true' : 'false');
+          btn.setAttribute('aria-label', p ? 'Play background video' : 'Pause background video');
+        }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPaused(true);
+        btn.addEventListener('click', function () { setPaused(!video.paused ? true : false); });
+      })();
+    </script>
+  {%- endif -%}
 </section>
 {% schema %}
 {
   "name": "Moonarth hero",
   "class": "section-mn-hero",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Hero photo" },
+    { "type": "header", "content": "Background" },
+    { "type": "video", "id": "video", "label": "Background video", "info": "Upload an MP4 to Shopify. It plays muted on a loop behind the text." },
+    { "type": "url", "id": "video_url", "label": "Or video file link (MP4)", "info": "Used only when no video is picked above" },
+    { "type": "image_picker", "id": "image", "label": "Fallback image", "info": "Shown while the video loads, and instead of it when there is no video" },
+    { "type": "checkbox", "id": "mobile_image_only", "label": "Show the image instead of the video on mobile", "default": false },
+    { "type": "range", "id": "overlay_opacity", "label": "Wine overlay", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 },
+    { "type": "select", "id": "height", "label": "Height", "default": "large", "options": [
+      { "value": "medium", "label": "Medium" }, { "value": "large", "label": "Large" }, { "value": "full", "label": "Full screen" } ] },
+    { "type": "select", "id": "alignment", "label": "Text position", "default": "left", "options": [
+      { "value": "left", "label": "Left" }, { "value": "center", "label": "Centre" } ] },
+    { "type": "header", "content": "Text" },
     { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Designed in India, made for the world" },
     { "type": "textarea", "id": "heading", "label": "Heading", "default": "Fine Jewellery, Made for Your Story." },
     { "type": "text", "id": "subheading", "label": "Subheading", "default": "Lab-Grown Diamonds · Moissanite · Solid Gold" },
