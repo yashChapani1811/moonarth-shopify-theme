@@ -1,0 +1,59 @@
+{%- liquid
+  assign logo_name = section.settings.logo_name | default: shop.name
+-%}
+<header class="mn mn-header" role="banner">
+  <div class="mn-header__inner">
+    <details class="mn-header__drawer">
+      <summary class="mn-icon-btn" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </summary>
+      <nav class="mn-header__drawer-panel" aria-label="Mobile">
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.link | default: '#' }}">{{ block.settings.label }}</a>
+        {%- endfor -%}
+      </nav>
+    </details>
+    <a href="{{ routes.root_url }}" class="mn-header__logo" aria-label="{{ shop.name }}">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: alt: shop.name, style: 'max-height: 56px; width: auto;' }}
+      {%- else -%}
+        {% render 'mn-wordmark', name: logo_name, sub: section.settings.logo_sub, size: 32 %}
+      {%- endif -%}
+    </a>
+    <nav class="mn-header__nav" aria-label="Main">
+      {%- for block in section.blocks -%}
+        <a href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+      {%- endfor -%}
+    </nav>
+    <div class="mn-header__icons">
+      <a class="mn-icon-btn mn-hide-mobile" href="{{ routes.search_url }}" aria-label="Search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="mn-icon-btn mn-hide-mobile" href="{{ routes.account_url }}" aria-label="Account"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      {%- endif -%}
+      {%- if section.settings.show_wishlist -%}
+        <a class="mn-icon-btn mn-hide-mobile" href="{{ section.settings.wishlist_link | default: '#' }}" aria-label="Wishlist"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></a>
+      {%- endif -%}
+      <a class="mn-icon-btn mn-cart" id="cart-icon-bubble" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} items"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>{%- if cart.item_count > 0 -%}<span class="mn-cart__count" aria-hidden="true">{{ cart.item_count }}</span>{%- endif -%}</a>
+    </div>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "Moonarth header",
+  "class": "section-mn-header",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo image", "info": "Leave empty to use the text wordmark" },
+    { "type": "text", "id": "logo_name", "label": "Wordmark", "default": "MOONARTH" },
+    { "type": "text", "id": "logo_sub", "label": "Wordmark small line", "default": "JEWELLERY" },
+    { "type": "checkbox", "id": "show_wishlist", "label": "Show wishlist icon", "default": true },
+    { "type": "url", "id": "wishlist_link", "label": "Wishlist link" }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Menu link", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Shop" },
+      { "type": "url", "id": "link", "label": "Link" } ] }
+  ],
+  "presets": [{ "name": "Moonarth header" }]
+}
+{% endschema %}

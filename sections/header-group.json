@@ -29,21 +29,59 @@
       ]
     },
     "header": {
-      "type": "header",
+      "type": "mn-header",
+      "blocks": {
+        "nav1": {
+          "type": "link",
+          "settings": {
+            "label": "Shop",
+            "link": "shopify://collections/all"
+          }
+        },
+        "nav2": {
+          "type": "link",
+          "settings": {
+            "label": "Diamonds"
+          }
+        },
+        "nav3": {
+          "type": "link",
+          "settings": {
+            "label": "Collections",
+            "link": "shopify://collections/all"
+          }
+        },
+        "nav4": {
+          "type": "link",
+          "settings": {
+            "label": "Custom"
+          }
+        },
+        "nav5": {
+          "type": "link",
+          "settings": {
+            "label": "About"
+          }
+        },
+        "nav6": {
+          "type": "link",
+          "settings": {
+            "label": "Guides"
+          }
+        }
+      },
+      "block_order": [
+        "nav1",
+        "nav2",
+        "nav3",
+        "nav4",
+        "nav5",
+        "nav6"
+      ],
       "settings": {
-        "color_scheme": "scheme-3",
-        "menu_color_scheme": "scheme-3",
-        "logo_position": "middle-left",
-        "menu": "main-menu",
-        "menu_type_desktop": "dropdown",
-        "sticky_header_type": "on-scroll-up",
-        "show_line_separator": true,
-        "enable_country_selector": false,
-        "enable_language_selector": false,
-        "mobile_logo_position": "center",
-        "margin_bottom": 0,
-        "padding_top": 16,
-        "padding_bottom": 16
+        "logo_name": "MOONARTH",
+        "logo_sub": "JEWELLERY",
+        "show_wishlist": true
       }
     }
   },

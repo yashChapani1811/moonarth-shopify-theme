@@ -1,0 +1,77 @@
+<footer class="mn mn-footer">
+  <div class="mn-footer__grid">
+    <div class="mn-footer__brand">
+      <a href="{{ routes.root_url }}" class="mn-footer__logo" aria-label="{{ shop.name }}">
+        {% render 'mn-wordmark', name: section.settings.logo_name, sub: section.settings.logo_sub, size: 28, align: 'left' %}
+      </a>
+      {%- if section.settings.tagline != blank -%}<p>{{ section.settings.tagline }}</p>{%- endif -%}
+    </div>
+    {%- for block in section.blocks -%}
+      <div class="mn-footer__col" {{ block.shopify_attributes }}>
+        <h3 class="mn-footer__heading">{{ block.settings.heading }}</h3>
+        <ul>
+          {%- for i in (1..6) -%}
+            {%- assign lk = 'label_' | append: i -%}
+            {%- assign uk = 'link_' | append: i -%}
+            {%- if block.settings[lk] != blank -%}
+              <li><a href="{{ block.settings[uk] | default: '#' }}">{{ block.settings[lk] }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+    {%- if section.settings.show_newsletter -%}
+      <div class="mn-footer__news">
+        {%- form 'customer', id: 'mn-footer-newsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="mn-footer__heading" for="mn-nl-{{ section.id }}">{{ section.settings.newsletter_heading }}</label>
+          {%- if section.settings.newsletter_text != blank -%}<p>{{ section.settings.newsletter_text }}</p>{%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="mn-footer__ok" role="status">Thanks for subscribing.</p>
+          {%- else -%}
+            {%- if form.errors -%}<p role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>{%- endif -%}
+            <input id="mn-nl-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" required placeholder="Your email address">
+            <button type="submit" class="mn-btn mn-btn--cream">{{ section.settings.newsletter_button }}</button>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="mn-footer__bottom">
+    <span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name }} · Currency: {{ cart.currency.iso_code }} {{ cart.currency.symbol }}</span>
+    <span class="mn-footer__legal">
+      {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">Privacy Policy</a>{%- endif -%}
+      {%- if shop.terms_of_service -%}<a href="{{ shop.terms_of_service.url }}">Terms</a>{%- endif -%}
+      {%- if section.settings.cookies_link != blank -%}<a href="{{ section.settings.cookies_link }}">Cookies</a>{%- endif -%}
+    </span>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Moonarth footer",
+  "class": "section-mn-footer",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "logo_name", "label": "Wordmark", "default": "MOONARTH" },
+    { "type": "text", "id": "logo_sub", "label": "Wordmark small line", "default": "JEWELLERY" },
+    { "type": "text", "id": "tagline", "label": "Tagline", "default": "Designed in India, made for the world." },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
+    { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "Join our world" },
+    { "type": "text", "id": "newsletter_text", "label": "Newsletter text", "default": "Be the first to see new designs. No spam, only sparkle." },
+    { "type": "text", "id": "newsletter_button", "label": "Newsletter button", "default": "Subscribe" },
+    { "type": "text", "id": "copyright_name", "label": "Copyright name", "default": "Moonarth Jewellery" },
+    { "type": "url", "id": "cookies_link", "label": "Cookies page link" }
+  ],
+  "blocks": [
+    { "type": "column", "name": "Link column", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Explore" },
+      { "type": "text", "id": "label_1", "label": "Link 1 label" }, { "type": "url", "id": "link_1", "label": "Link 1" },
+      { "type": "text", "id": "label_2", "label": "Link 2 label" }, { "type": "url", "id": "link_2", "label": "Link 2" },
+      { "type": "text", "id": "label_3", "label": "Link 3 label" }, { "type": "url", "id": "link_3", "label": "Link 3" },
+      { "type": "text", "id": "label_4", "label": "Link 4 label" }, { "type": "url", "id": "link_4", "label": "Link 4" },
+      { "type": "text", "id": "label_5", "label": "Link 5 label" }, { "type": "url", "id": "link_5", "label": "Link 5" },
+      { "type": "text", "id": "label_6", "label": "Link 6 label" }, { "type": "url", "id": "link_6", "label": "Link 6" } ] }
+  ],
+  "presets": [{ "name": "Moonarth footer" }]
+}
+{% endschema %}

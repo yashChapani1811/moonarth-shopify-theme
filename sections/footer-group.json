@@ -3,48 +3,56 @@
   "type": "footer",
   "sections": {
     "footer": {
-      "type": "footer",
+      "type": "mn-footer",
       "blocks": {
-        "brand": {
-          "type": "text",
-          "settings": {
-            "heading": "Moonarth Jewellery",
-            "subtext": "<p>Designed in India, made for the world. Lab-grown diamonds, moissanite and solid gold, made to order.</p>"
-          }
-        },
-        "explore": {
-          "type": "link_list",
+        "col1": {
+          "type": "column",
           "settings": {
             "heading": "Explore",
-            "menu": "main-menu"
+            "label_1": "Engagement Rings",
+            "link_1": "shopify://collections/all",
+            "label_2": "Wedding Bands",
+            "label_3": "Earrings",
+            "label_4": "Necklaces",
+            "label_5": "Tennis Jewellery"
           }
         },
-        "help": {
-          "type": "link_list",
+        "col2": {
+          "type": "column",
           "settings": {
             "heading": "Help",
-            "menu": "footer"
+            "label_1": "FAQ",
+            "label_2": "Ring Size Guide",
+            "label_3": "Shipping & Returns",
+            "label_4": "Contact Us",
+            "link_4": "shopify://pages/contact"
+          }
+        },
+        "col3": {
+          "type": "column",
+          "settings": {
+            "heading": "About",
+            "label_1": "Our Story",
+            "label_2": "Our Craft",
+            "label_3": "Lab-Grown Diamonds",
+            "label_4": "Moissanite"
           }
         }
       },
       "block_order": [
-        "brand",
-        "explore",
-        "help"
+        "col1",
+        "col2",
+        "col3"
       ],
       "settings": {
-        "color_scheme": "scheme-4",
-        "newsletter_enable": true,
+        "logo_name": "MOONARTH",
+        "logo_sub": "JEWELLERY",
+        "tagline": "Designed in India, made for the world.",
+        "show_newsletter": true,
         "newsletter_heading": "Join our world",
-        "enable_follow_on_shop": false,
-        "show_social": true,
-        "enable_country_selector": true,
-        "enable_language_selector": true,
-        "payment_enable": true,
-        "show_policy": true,
-        "margin_top": 0,
-        "padding_top": 64,
-        "padding_bottom": 32
+        "newsletter_text": "Be the first to see new designs. No spam, only sparkle.",
+        "newsletter_button": "Subscribe",
+        "copyright_name": "Moonarth Jewellery"
       }
     }
   },
