@@ -1,19 +1,30 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
       "type": "mn-hero",
       "settings": {
-        "eyebrow": "Designed in India, made for the world",
-        "heading": "Fine Jewellery, Made for Your Story.",
-        "subheading": "Lab-Grown Diamonds \u00b7 Moissanite \u00b7 Solid Gold",
-        "button_1_label": "Shop Engagement Rings",
-        "button_1_link": "shopify://collections/all",
-        "button_2_label": "Shop All Jewellery",
-        "button_2_link": "shopify://collections/all",
+        "video_url": "",
+        "image": "shopify://shop_images/f18ca14a68c2f2cbc03faff4e6abb0bce30c23dc_2300x2300_4a371665-7f58-4760-892b-35c1a26d1891.webp",
+        "mobile_image_only": false,
         "overlay_opacity": 45,
         "height": "large",
         "alignment": "left",
-        "mobile_image_only": false
+        "eyebrow": "Designed in India, made for the world",
+        "heading": "Fine Jewellery, Made for Your Story.",
+        "subheading": "Lab-Grown Diamonds · Moissanite · Solid Gold",
+        "button_1_label": "Shop Engagement Rings",
+        "button_1_link": "shopify://collections/all",
+        "button_2_label": "Shop All Jewellery",
+        "button_2_link": "shopify://collections/all"
       }
     },
     "trust": {
@@ -62,37 +73,49 @@
         "c1": {
           "type": "category",
           "settings": {
-            "title": "Engagement Rings"
+            "title": "Engagement Rings",
+            "collection": "",
+            "link": ""
           }
         },
         "c2": {
           "type": "category",
           "settings": {
-            "title": "Wedding Bands"
+            "title": "Wedding Bands",
+            "collection": "",
+            "link": ""
           }
         },
         "c3": {
           "type": "category",
           "settings": {
-            "title": "Earrings"
+            "title": "Earrings",
+            "collection": "",
+            "link": ""
           }
         },
         "c4": {
           "type": "category",
           "settings": {
-            "title": "Bracelets"
+            "title": "Bracelets",
+            "collection": "",
+            "link": ""
           }
         },
         "c5": {
           "type": "category",
           "settings": {
-            "title": "Necklaces"
+            "title": "Necklaces",
+            "collection": "",
+            "link": ""
           }
         },
         "c6": {
           "type": "category",
           "settings": {
-            "title": "Tennis Jewellery"
+            "title": "Tennis Jewellery",
+            "collection": "",
+            "link": ""
           }
         }
       },
@@ -174,7 +197,7 @@
           "settings": {
             "icon": "clock",
             "title": "Made to Order",
-            "text": "Crafted for you in 7\u201314 days, never mass-made."
+            "text": "Crafted for you in 7–14 days, never mass-made."
           }
         },
         "v4": {
@@ -278,7 +301,8 @@
       ],
       "settings": {
         "heading": "Bring Us Your Inspiration",
-        "handle": "@moonarthjewellery"
+        "handle": "@moonarthjewellery",
+        "handle_link": ""
       }
     },
     "closing": {
