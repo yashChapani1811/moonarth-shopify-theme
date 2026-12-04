@@ -137,6 +137,7 @@
     "engagement": {
       "type": "mn-split-banner",
       "settings": {
+        "image": "shopify://shop_images/Product_Only_Holiday_P2_8_2x3_1773620755797_1400x1400_32373ded-16d8-4e30-a6b4-b6d925e042ad.webp",
         "eyebrow": "Engagement",
         "heading": "The Engagement Collection",
         "text": "Designed for the moment you'll remember forever. Lab-grown diamond and moissanite rings in solid gold.",
@@ -273,23 +274,33 @@
       "blocks": {
         "g1": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2025-04-28_at_1.57.34_PM_700x700_42a67b7b-2605-471a-94e5-d7e0aafa42e0.webp"
+          }
         },
         "g2": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/Cullen_Jewellery_London_549_retouched_high_res_700x700_144a974d-e334-4ab8-aecd-c540efead54e.webp"
+          }
         },
         "g3": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/East-West-Campaign-Talent-Photography-2nd-Priority-2-4x5_700x700_8cacdfdf-a485-4fa8-9bbc-8ef47ffc0869.jpg"
+          }
         },
         "g4": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/Product_Only_Holiday_P2_13_2x3_1773620769297_800x800_e41b9c6b-f8b0-4176-a610-987f6cbc0e4d.webp"
+          }
         },
         "g5": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/Screenshot_2025-04-28_at_1.57.34_PM_700x700_42a67b7b-2605-471a-94e5-d7e0aafa42e0.webp"
+          }
         }
       },
       "block_order": [
