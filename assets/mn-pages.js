@@ -56,3 +56,66 @@
   function run() { document.querySelectorAll('[data-mnp-related]').forEach(load); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* FAQ by topic: live search filter, topic highlight, mobile placeholder */
+(function () {
+  if (window.mnpFaqReady) return;
+  window.mnpFaqReady = true;
+  function norm(s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
+  function filter(root, q, status) {
+    var words = norm(q).split(' ').filter(Boolean);
+    var shown = 0;
+    root.querySelectorAll('[data-mnp-faq-item]').forEach(function (d) {
+      var txt = norm(d.textContent);
+      var hit = words.every(function (w) { return txt.indexOf(w) > -1; });
+      d.hidden = !hit;
+      if (hit) shown++;
+      if (words.length && hit) d.open = true;
+    });
+    root.querySelectorAll('[data-mnp-faq-topic]').forEach(function (t) {
+      t.hidden = !t.querySelector('[data-mnp-faq-item]:not([hidden])');
+    });
+    var empty = root.querySelector('[data-mnp-faq-empty]');
+    if (empty) empty.hidden = shown > 0;
+    if (status) {
+      status.hidden = !words.length;
+      status.textContent = words.length ? shown + (shown === 1 ? ' answer' : ' answers') + ' found' : '';
+    }
+  }
+  function init() {
+    var root = document.querySelector('[data-mnp-faq]');
+    var mq = window.matchMedia('(max-width: 749px)');
+    document.querySelectorAll('[data-mnp-search]').forEach(function (form) {
+      if (form.dataset.mnpReady) return;
+      form.dataset.mnpReady = '1';
+      var input = form.querySelector('input[type="search"]');
+      var status = form.querySelector('.mnp-search__status');
+      var ph = input.getAttribute('placeholder');
+      function setPh() { input.setAttribute('placeholder', mq.matches ? (input.dataset.phMobile || ph) : ph); }
+      setPh();
+      if (mq.addEventListener) mq.addEventListener('change', setPh);
+      if (!root) return;
+      input.addEventListener('input', function () { filter(root, input.value, status); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        filter(root, input.value, status);
+        var first = root.querySelector('[data-mnp-faq-item]:not([hidden])');
+        (first || root).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+    if (!root || !('IntersectionObserver' in window)) return;
+    var links = root.querySelectorAll('[data-mnp-faq-link]');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        links.forEach(function (a) {
+          if (a.getAttribute('href') === '#' + en.target.id) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    root.querySelectorAll('[data-mnp-faq-topic]').forEach(function (t) { io.observe(t); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  document.addEventListener('shopify:section:load', init);
+})();

@@ -1,0 +1,378 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-overlay",
+      "settings": {
+        "crumb_parent": "Help",
+        "crumb_parent_link": "/pages/faq",
+        "hero": true,
+        "crumb": "Shipping & Returns",
+        "align": "left",
+        "caption": "Photo · Moonarth gift box tied with ribbon, on linen, morning light",
+        "tone": "main",
+        "height": 640,
+        "height_mobile": 620,
+        "eyebrow": "Shipping & returns",
+        "heading": "Free, Insured Delivery Worldwide",
+        "body": "<p>Every Moonarth piece is made to order in India and shipped free, fully insured and tracked to your door, wherever you are. And if it is not perfect, you have [30] days to return it.</p>",
+        "body_mobile": "<p>Made to order in India, shipped free, insured and tracked to your door. [30] days to return.</p>",
+        "button_1": "Track my order",
+        "link_1": "/account",
+        "button_2": "Start a return",
+        "link_2": "/pages/shipping-returns#returns"
+      }
+    },
+    "facts": {
+      "type": "mn-facts",
+      "settings": {
+        "style": "velvet"
+      },
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "icon": "globe",
+            "title": "Free worldwide shipping",
+            "text": "On every order, to [NUMBER] countries"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "icon": "pen",
+            "title": "Made in [7–14] business days",
+            "text": "Crafted for you after you order"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "icon": "shield",
+            "title": "Fully insured & tracked",
+            "text": "Signature on delivery, door to door"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "icon": "return",
+            "title": "[30]-day returns",
+            "text": "Free return shipping, no fuss"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    },
+    "timeline": {
+      "type": "mn-timeline",
+      "settings": {
+        "eyebrow": "From our bench to your hand",
+        "heading": "How Long Will My Order Take?",
+        "text": "Because every piece is made to order, most rings reach you in [2–3] weeks from the day you order. Here is what happens along the way.",
+        "text_mobile": "Most made-to-order rings reach you in [2–3] weeks.",
+        "note": "<p>Need it by a certain date? Tell us at checkout or <a href=\"/pages/contact\">contact us</a> and we will tell you if we can make it in time. [CONFIRM rush service]</p>"
+      },
+      "blocks": {
+        "s1": {
+          "type": "step",
+          "settings": {
+            "label": "Day 0",
+            "title": "Order placed",
+            "text": "You get an order confirmation by email straight away, with your ring’s full specification."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "label": "[7–14] business days",
+            "title": "Crafted for you",
+            "text": "Your setting is cast, your stone selected and your ring set and polished by hand."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "label": "1–2 days",
+            "title": "Quality check",
+            "text": "Every piece is inspected, matched to its certificate, cleaned and gift boxed."
+          }
+        },
+        "s4": {
+          "type": "step",
+          "settings": {
+            "label": "Tracking sent",
+            "title": "Insured dispatch",
+            "text": "We send your tracking number by email and SMS the day your order leaves us."
+          }
+        },
+        "s5": {
+          "type": "step",
+          "settings": {
+            "label": "[2–7] business days",
+            "title": "Delivered",
+            "text": "Your order arrives in discreet packaging. A signature is needed on delivery."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    "rates": {
+      "type": "mn-table",
+      "settings": {
+        "layout": "split",
+        "background": "light",
+        "anchor": "rates",
+        "eyebrow": "Delivery times & costs",
+        "heading": "International Shipping Rates",
+        "text": "<p>Standard shipping is free on every order, to every country we deliver to. Delivery times below start from the day your order is dispatched, after it has been made.</p><p>All parcels are shipped by a fully insured express courier and need a signature on delivery.</p>",
+        "text_mobile": "<p>Standard shipping is free to every country we deliver to. Times start from dispatch.</p>",
+        "extra_title": "Customs duties & taxes",
+        "extra_text": "<p>[CONFIRM: DDP or DDU] For [COUNTRIES], duties and taxes are included at checkout. Elsewhere, local import charges may be collected by the courier on delivery.</p>",
+        "caption": "Moonarth shipping times and costs by region",
+        "columns": "Destination | Delivery after dispatch | Cost | Carrier",
+        "rows": "India | [2–4] business days | Free | [CARRIER]\nUnited States & Canada | [4–6] business days | Free | [CARRIER]\nUnited Kingdom & Europe | [4–6] business days | Free | [CARRIER]\nAustralia & New Zealand | [5–7] business days | Free | [CARRIER]\nUAE & Middle East | [3–5] business days | Free | [CARRIER]\nRest of the world | [5–10] business days | Free | [CARRIER]\nExpress upgrade (optional) | [1–3] business days after dispatch | [PRICE] | [CARRIER]",
+        "first_strong": true,
+        "swipe_note": "Swipe the table sideways to see every column."
+      }
+    },
+    "packaging": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": false,
+        "align": "right",
+        "caption": "Photo · Open ring box beside its certificate and care card",
+        "tone": "alt",
+        "height": 600,
+        "height_mobile": 600,
+        "eyebrow": "What arrives at your door",
+        "heading": "Ready to Give, Ready to Wear",
+        "body": "<p>Your piece arrives in a Moonarth ring box inside plain, tamper-proof outer packaging, so no one can guess what is inside.</p><ul><li>Signature Moonarth gift box</li><li>Diamond or moissanite certificate</li><li>Certificate of authenticity for your metal</li><li>Care guide and polishing cloth</li></ul>",
+        "body_mobile": "<p>A Moonarth ring box inside plain, tamper-proof outer packaging.</p><ul><li>Signature Moonarth gift box</li><li>Diamond or moissanite certificate</li><li>Metal certificate of authenticity</li><li>Care guide and polishing cloth</li></ul>"
+      }
+    },
+    "returns": {
+      "type": "mn-steps-row",
+      "settings": {
+        "anchor": "returns",
+        "eyebrow": "[30]-day returns",
+        "heading": "Not in Love? Send It Back",
+        "text": "We want you to love what you wear every day. If your piece is not right, return it within [30] days of delivery for a full refund. Return shipping is free and insured.",
+        "text_mobile": "Return within [30] days of delivery for a full refund. Return shipping is free and insured.",
+        "button": "Start a return",
+        "link": "/pages/contact"
+      },
+      "blocks": {
+        "r1": {
+          "type": "step",
+          "settings": {
+            "title": "Tell us within [30] days",
+            "text": "Email or chat with us within [30] days of delivery with your order number. No questions asked."
+          }
+        },
+        "r2": {
+          "type": "step",
+          "settings": {
+            "title": "Get your free label",
+            "text": "We send you a prepaid, fully insured return label and simple packing instructions."
+          }
+        },
+        "r3": {
+          "type": "step",
+          "settings": {
+            "title": "Send it back",
+            "text": "Return the piece unworn, in its original box with its certificate and any paperwork."
+          }
+        },
+        "r4": {
+          "type": "step",
+          "settings": {
+            "title": "Get your refund",
+            "text": "Once we have checked it, we refund your original payment method within [5–10] business days."
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4"
+      ]
+    },
+    "eligible": {
+      "type": "mn-checklists",
+      "settings": {},
+      "blocks": {
+        "l1": {
+          "type": "list",
+          "settings": {
+            "heading": "What you can return",
+            "mark": "check",
+            "items": "Engagement rings, wedding bands and jewellery from our standard designs\nUnworn pieces in their original condition and packaging\nOrders returned within [30] days of delivery\nPieces returned with their diamond or moissanite certificate"
+          }
+        },
+        "l2": {
+          "type": "list",
+          "settings": {
+            "heading": "What we can’t accept",
+            "mark": "cross",
+            "items": "[CONFIRM] Engraved pieces\n[CONFIRM] Fully custom or bespoke designs\nPieces that have been resized, altered or repaired by another jeweller\nPieces that show wear, damage or a missing certificate"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2"
+      ]
+    },
+    "services": {
+      "type": "mn-value-cards",
+      "settings": {
+        "style": "links",
+        "eyebrow": "Looked after for life",
+        "heading": "Resizing, Exchanges & Warranty"
+      },
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "icon": "resize",
+            "title": "Free resizing",
+            "text": "[CONFIRM] Your first resize within [NUMBER] days is free. We cover shipping both ways, and most resizes take [5–7] business days.",
+            "link_label": "Resize my ring",
+            "link": "/pages/contact"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "icon": "exchange",
+            "title": "Exchanges",
+            "text": "Changed your mind on the stone or metal? Exchange within [30] days and pay only the difference in price, if any.",
+            "link_label": "Start an exchange",
+            "link": "/pages/contact"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "icon": "certificate",
+            "title": "[WARRANTY LENGTH] warranty",
+            "text": "Every piece is covered against manufacturing defects, including loose stones and settings, for [WARRANTY LENGTH].",
+            "link_label": "Warranty details",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    "faq": {
+      "type": "mn-faq",
+      "settings": {
+        "eyebrow": "Shipping questions",
+        "heading": "Shipping & Returns FAQ",
+        "style": "serif",
+        "background": "light",
+        "button_label": "",
+        "faq_schema": true
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship worldwide?",
+            "answer": "<p>Yes. Moonarth ships free to [NUMBER] countries, including India, the USA, Canada, the UK, Europe, Australia and the UAE. If your country is not listed at checkout, contact us and we will do our best to help.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Will I have to pay customs duties or import taxes?",
+            "answer": "<p>[CONFIRM: DDP or DDU] For [COUNTRIES], all duties and taxes are included in the price you pay at checkout, so there is nothing extra to pay on delivery. For other countries, local import duties may apply and are paid by the recipient.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Is my order insured while it travels?",
+            "answer": "<p>Yes. Every order is fully insured for its full value from the moment it leaves our workshop until it is signed for at your door.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change my delivery address after ordering?",
+            "answer": "<p>Yes, as long as your order has not been dispatched. Contact us as soon as possible with your order number and new address.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship in discreet packaging?",
+            "answer": "<p>Always. Your order is shipped in plain outer packaging with no brand name on it, so a surprise stays a surprise.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return a resized ring?",
+            "answer": "<p>[CONFIRM] A ring resized by Moonarth can still be returned within the original [30]-day window. Rings resized or altered by another jeweller cannot be returned.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ]
+    },
+    "cta": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": false,
+        "align": "center",
+        "caption": "Photo · Customer care specialist smiling on a video call",
+        "tone": "main",
+        "height": 560,
+        "height_mobile": 500,
+        "eyebrow": "We are here to help",
+        "heading": "Questions About Your Order?",
+        "body": "<p>Our customer care team replies within [24 hours], Monday to Saturday. Have your order number ready.</p>",
+        "body_mobile": "<p>We reply within [24 hours], Monday to Saturday.</p>",
+        "button_1": "Contact us",
+        "link_1": "/pages/contact",
+        "button_2": "Chat on WhatsApp",
+        "link_2": "/pages/contact"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "facts",
+    "timeline",
+    "rates",
+    "packaging",
+    "returns",
+    "eligible",
+    "services",
+    "faq",
+    "cta"
+  ]
+}

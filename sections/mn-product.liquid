@@ -343,30 +343,248 @@
   "name": "Moonarth ring details",
   "class": "mnpd-section",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small line above the name", "default": "Engagement Ring" },
-    { "type": "collection", "id": "collection", "label": "Breadcrumb collection", "info": "Used when the ring is opened outside a collection" },
-    { "type": "url", "id": "shapes_link", "label": "\"See other shapes\" link" },
-    { "type": "text", "id": "lead_time", "label": "Delivery note", "default": "Made to order · Ships in 7–14 days" },
-    { "type": "text", "id": "lead_time_mobile", "label": "Delivery note on mobile", "default": "Made to order · 7–14 days" },
-    { "type": "header", "content": "Ring size" },
-    { "type": "textarea", "id": "ring_sizes", "label": "Ring sizes", "info": "One per line. Used when the product has no Size option", "default": "US 3 · UK F\nUS 3.5 · UK G\nUS 4 · UK H\nUS 4.5 · UK I\nUS 5 · UK J½\nUS 5.5 · UK K½\nUS 6 · UK L½\nUS 6.5 · UK M½\nUS 7 · UK N½\nUS 7.5 · UK O½\nUS 8 · UK P½\nUS 8.5 · UK Q½\nUS 9 · UK R½" },
-    { "type": "text", "id": "unknown_size", "label": "\"Don't know the size\" option", "default": "I don't know her size yet" },
-    { "type": "url", "id": "size_guide_link", "label": "Size guide link", "default": "/pages/ring-size-guide" },
-    { "type": "header", "content": "Help" },
-    { "type": "text", "id": "consult_label", "label": "Consultation link label", "default": "Book a virtual consultation" },
-    { "type": "url", "id": "consult_link", "label": "Consultation link" },
-    { "type": "text", "id": "details_title", "label": "Ring details heading", "default": "Your ring" }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above the name",
+      "default": "Engagement Ring"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Breadcrumb collection",
+      "info": "Used when the ring is opened outside a collection"
+    },
+    {
+      "type": "url",
+      "id": "shapes_link",
+      "label": "\"See other shapes\" link"
+    },
+    {
+      "type": "text",
+      "id": "lead_time",
+      "label": "Delivery note",
+      "default": "Made to order · Ships in 7–14 days"
+    },
+    {
+      "type": "text",
+      "id": "lead_time_mobile",
+      "label": "Delivery note on mobile",
+      "default": "Made to order · 7–14 days"
+    },
+    {
+      "type": "header",
+      "content": "Ring size"
+    },
+    {
+      "type": "textarea",
+      "id": "ring_sizes",
+      "label": "Ring sizes",
+      "info": "One per line. Used when the product has no Size option",
+      "default": "US 3 · UK F\nUS 3.5 · UK G\nUS 4 · UK H\nUS 4.5 · UK I\nUS 5 · UK J½\nUS 5.5 · UK K½\nUS 6 · UK L½\nUS 6.5 · UK M½\nUS 7 · UK N½\nUS 7.5 · UK O½\nUS 8 · UK P½\nUS 8.5 · UK Q½\nUS 9 · UK R½"
+    },
+    {
+      "type": "text",
+      "id": "unknown_size",
+      "label": "\"Don't know the size\" option",
+      "default": "I don't know her size yet"
+    },
+    {
+      "type": "url",
+      "id": "size_guide_link",
+      "label": "Size guide link",
+      "default": "/pages/ring-size-guide"
+    },
+    {
+      "type": "header",
+      "content": "Help"
+    },
+    {
+      "type": "text",
+      "id": "consult_label",
+      "label": "Consultation link label",
+      "default": "Book a virtual consultation"
+    },
+    {
+      "type": "url",
+      "id": "consult_link",
+      "label": "Consultation link"
+    },
+    {
+      "type": "text",
+      "id": "details_title",
+      "label": "Ring details heading",
+      "default": "Your ring"
+    }
   ],
   "blocks": [
-    { "type": "trust", "name": "Promise", "limit": 3, "settings": [
-      { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "truck", "label": "Delivery truck" }, { "value": "clock", "label": "Clock" }, { "value": "diamond", "label": "Diamond" }, { "value": "shield", "label": "Shield" }, { "value": "certificate", "label": "Certificate" }, { "value": "return", "label": "Return" }, { "value": "globe", "label": "Globe" }], "default": "truck" },
-      { "type": "text", "id": "text", "label": "Text", "default": "Free insured worldwide shipping" }
-    ] },
-    { "type": "accordion", "name": "Accordion", "settings": [
-      { "type": "text", "id": "title", "label": "Title", "default": "Shipping & Returns" },
-      { "type": "richtext", "id": "content", "label": "Text" },
-      { "type": "page", "id": "page", "label": "Or show a page" }
-    ] }
+    {
+      "type": "trust",
+      "name": "Promise",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            },
+            {
+              "value": "diamond-detail",
+              "label": "Diamond (detailed)"
+            },
+            {
+              "value": "shield",
+              "label": "Shield with tick"
+            },
+            {
+              "value": "origin",
+              "label": "Location pin"
+            },
+            {
+              "value": "value",
+              "label": "Value / price"
+            },
+            {
+              "value": "certificate",
+              "label": "Certificate ribbon"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery truck"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "drop",
+              "label": "Water drop"
+            },
+            {
+              "value": "waves",
+              "label": "Waves"
+            },
+            {
+              "value": "box",
+              "label": "Box"
+            },
+            {
+              "value": "check-clock",
+              "label": "Check-up clock"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "rings",
+              "label": "Gold ring"
+            },
+            {
+              "value": "pen",
+              "label": "Pen / made by hand"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "recycle",
+              "label": "Recycle"
+            },
+            {
+              "value": "return",
+              "label": "Return arrow"
+            },
+            {
+              "value": "resize",
+              "label": "Resize"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "doc",
+              "label": "Printable page"
+            },
+            {
+              "value": "ring-measure",
+              "label": "Ring with measure line"
+            },
+            {
+              "value": "exchange",
+              "label": "Exchange arrows"
+            },
+            {
+              "value": "chat-lines",
+              "label": "Chat bubble with lines"
+            },
+            {
+              "value": "mail",
+              "label": "Email"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp / phone chat"
+            },
+            {
+              "value": "video",
+              "label": "Video call"
+            },
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free insured worldwide shipping"
+        }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shipping & Returns"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Text"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Or show a page"
+        }
+      ]
+    }
   ]
 }
 {% endschema %}

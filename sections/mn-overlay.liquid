@@ -1,7 +1,8 @@
 {%- assign s = section.settings -%}
 {%- assign stats = section.blocks | where: 'type', 'stat' -%}
+{%- assign tips = section.blocks | where: 'type', 'tip' -%}
 {{ 'mn-pages.css' | asset_url | stylesheet_tag }}
-<section class="mnp mnp-ov mnp-ov--{{ s.align }}{% if s.hero %} mnp-ov--hero{% endif %}{% if stats.size > 0 %} mnp-ov--stats{% else %} mnp-ov--fixed{% endif %}{% if s.tone == 'alt' %} mnp-ov--alt{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %} style="--h: {{ s.height }}px; --hm: {{ s.height_mobile }}px;">
+<section class="mnp mnp-ov mnp-ov--{{ s.align }}{% if s.hero %} mnp-ov--hero{% endif %}{% if stats.size > 0 %} mnp-ov--stats{% else %} mnp-ov--fixed{% endif %}{% if s.tone == 'alt' %} mnp-ov--alt{% endif %}{% if tips.size > 0 %} mnp-ov--tips{% endif %}{% if s.search %} mnp-ov--search{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %} style="--h: {{ s.height }}px; --hm: {{ s.height_mobile }}px;">
   {%- assign load = 'lazy' -%}{%- if s.hero -%}{%- assign load = 'eager' -%}{%- endif -%}
   {%- if s.image != blank -%}
     <div class="mnp-ov__bg{% if s.image_mobile != blank %} mnp-hide-m{% endif %}">{{ s.image | image_url: width: 2400 | image_tag: loading: load, sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', alt: s.image.alt | default: '' }}</div>
@@ -12,7 +13,7 @@
   {%- if s.image == blank and s.caption != blank -%}<span class="mnp-ov__caption">{{ s.caption }}</span>{%- endif -%}
   <div class="mnp-ov__shade" aria-hidden="true"></div>
   <div class="mnp-wrap mnp-ov__inner">
-    {%- if s.hero -%}<nav class="mnp-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ s.crumb | default: page.title }}</span></nav>{%- endif -%}
+    {%- if s.hero -%}<nav class="mnp-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>{%- if s.crumb_parent != blank -%}<a href="{{ s.crumb_parent_link | default: '#' }}">{{ s.crumb_parent }}</a><span aria-hidden="true">/</span>{%- endif -%}<span aria-current="page">{{ s.crumb | default: page.title }}</span></nav>{%- endif -%}
     <div class="mnp-ov__copy">
       {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
       {%- if s.hero -%}
@@ -29,6 +30,21 @@
           {%- for block in stats -%}<div class="mnp-stat" {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd>{{ block.settings.value }}</dd></div>{%- endfor -%}
         </dl>
       {%- endif -%}
+      {%- if tips.size > 0 -%}
+        <div class="mnp-tips">
+          {%- for block in tips -%}<div class="mnp-tip" {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>{%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- if s.search -%}
+        <form class="mnp-search" action="{{ routes.search_url }}" method="get" role="search" data-mnp-search>
+          <label for="mnp-q-{{ section.id }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="visually-hidden">{{ s.search_label | default: 'Search' }}</span></label>
+          <input id="mnp-q-{{ section.id }}" type="search" name="q" autocomplete="off" placeholder="{{ s.search_placeholder | escape }}" data-ph-mobile="{{ s.search_placeholder_mobile | default: s.search_placeholder | escape }}">
+          <input type="hidden" name="type" value="page,article,product">
+          {%- if s.search_button != blank -%}<button class="mn-btn mn-btn--wine mnp-hide-m" type="submit">{{ s.search_button }}</button>{%- endif -%}
+          <p class="mnp-search__status" role="status" aria-live="polite" hidden></p>
+        </form>
+        <script src="{{ 'mn-pages.js' | asset_url }}" defer></script>
+      {%- endif -%}
       {%- if s.button_1 != blank or s.button_2 != blank -%}
         <div class="mnp-btns">
           {%- if s.button_1 != blank -%}<a class="mn-btn mn-btn--cream" href="{{ s.link_1 | default: '#' }}">{{ s.button_1 }}</a>{%- endif -%}
@@ -44,6 +60,8 @@
   "settings": [
     { "type": "checkbox", "id": "hero", "label": "Use as page hero (breadcrumb and main heading)", "default": false },
     { "type": "text", "id": "crumb", "label": "Breadcrumb label", "info": "Hero only. Leave blank to use the page title" },
+    { "type": "text", "id": "crumb_parent", "label": "Breadcrumb middle level", "info": "Optional, for example Help" },
+    { "type": "url", "id": "crumb_parent_link", "label": "Breadcrumb middle level link" },
     { "type": "select", "id": "align", "label": "Text position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }, { "value": "center", "label": "Centre" }], "default": "left" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "image_picker", "id": "image_mobile", "label": "Photo on mobile", "info": "Optional. Use a portrait photo" },
@@ -60,12 +78,22 @@
     { "type": "text", "id": "button_2", "label": "Second button" },
     { "type": "text", "id": "button_2_mobile", "label": "Second button on mobile" },
     { "type": "url", "id": "link_2", "label": "Second button link" },
-    { "type": "text", "id": "anchor", "label": "Section ID (for # links)" }
+    { "type": "text", "id": "anchor", "label": "Section ID (for # links)" },
+    { "type": "header", "content": "Search box" },
+    { "type": "checkbox", "id": "search", "label": "Show search box", "default": false, "info": "On a page with questions, it filters them as you type" },
+    { "type": "text", "id": "search_label", "label": "Search label", "default": "Search the FAQ" },
+    { "type": "text", "id": "search_placeholder", "label": "Placeholder", "default": "Search, e.g. “resize”, “customs”, “moissanite”" },
+    { "type": "text", "id": "search_placeholder_mobile", "label": "Placeholder on mobile", "default": "Search the FAQ" },
+    { "type": "text", "id": "search_button", "label": "Button", "default": "Search" }
   ],
   "blocks": [
     { "type": "stat", "name": "Number", "limit": 4, "settings": [
       { "type": "text", "id": "value", "label": "Number", "default": "25+" },
       { "type": "text", "id": "label", "label": "Label", "default": "Years of goldsmithing" }
+    ] },
+    { "type": "tip", "name": "Tip", "limit": 4, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Tip title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
     ] }
   ],
   "presets": [{ "name": "Photo with text over it" }]

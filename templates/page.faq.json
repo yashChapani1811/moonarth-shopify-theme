@@ -1,0 +1,431 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-overlay",
+      "settings": {
+        "crumb_parent": "Help",
+        "crumb_parent_link": "/pages/faq",
+        "hero": true,
+        "crumb": "FAQ",
+        "align": "center",
+        "caption": "Photo · Solitaire ring resting on an open notebook, soft light",
+        "tone": "main",
+        "height": 560,
+        "height_mobile": 520,
+        "eyebrow": "Help centre",
+        "heading": "Frequently Asked Questions",
+        "body": "<p>Everything you need to know about lab-grown diamonds, moissanite, made-to-order rings, sizing, shipping and returns.</p>",
+        "body_mobile": "<p>Diamonds, moissanite, sizing, shipping and returns, all in one place.</p>",
+        "search": true,
+        "search_label": "Search the FAQ",
+        "search_placeholder": "Search, e.g. “resize”, “customs”, “moissanite”",
+        "search_placeholder_mobile": "Search the FAQ",
+        "search_button": "Search"
+      }
+    },
+    "faqs": {
+      "type": "mn-faq-center",
+      "settings": {
+        "topics_label": "Topics",
+        "help_title": "Need a hand?",
+        "help_text": "Our specialists reply within [24 hours].",
+        "help_button": "Contact us",
+        "help_link": "/pages/contact",
+        "faq_schema": true
+      },
+      "blocks": {
+        "x1": {
+          "type": "topic",
+          "settings": {
+            "title": "Orders & Made to Order",
+            "anchor": "faq-orders"
+          }
+        },
+        "x2": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take to make my ring?",
+            "answer": "<p>Every Moonarth piece is made to order. Most rings are crafted, checked and dispatched within [7–14] business days, then delivered in [2–7] business days depending on where you are.</p>",
+            "open": true
+          }
+        },
+        "x3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I customise a design?",
+            "answer": "<p>Yes. You can choose the centre stone shape, carat, metal and colour on any ring page. For bigger changes, such as a new band or a fully bespoke design, book a free consultation with our design team.</p>",
+            "open": false
+          }
+        },
+        "x4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>[CONFIRM] You can change or cancel your order free of charge within [24 hours] of placing it. After that, production has usually started and changes may not be possible.</p>",
+            "open": false
+          }
+        },
+        "x5": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer engraving?",
+            "answer": "<p>[CONFIRM] Yes. Add up to [NUMBER] characters of engraving inside the band at checkout, free of charge. Engraved pieces cannot be returned.</p>",
+            "open": false
+          }
+        },
+        "x6": {
+          "type": "topic",
+          "settings": {
+            "title": "Lab-Grown Diamonds",
+            "anchor": "faq-diamonds"
+          }
+        },
+        "x7": {
+          "type": "question",
+          "settings": {
+            "question": "Are lab-grown diamonds real diamonds?",
+            "answer": "<p>Yes. Lab-grown diamonds are real diamonds. They have the same chemical, physical and optical properties as mined diamonds, and even a trained gemologist cannot tell them apart without specialist equipment.</p>",
+            "open": false
+          }
+        },
+        "x8": {
+          "type": "question",
+          "settings": {
+            "question": "Are your lab-grown diamonds certified?",
+            "answer": "<p>Every Moonarth centre diamond of [0.30 ct] and above comes with a grading certificate from [IGI or GIA], which records its cut, colour, clarity and carat weight.</p>",
+            "open": false
+          }
+        },
+        "x9": {
+          "type": "question",
+          "settings": {
+            "question": "Why are lab-grown diamonds more affordable?",
+            "answer": "<p>They are grown in a controlled environment in weeks rather than mined over years, which means a shorter, simpler supply chain. You get the same beauty for a lower price, or a larger stone for the same budget.</p>",
+            "open": false
+          }
+        },
+        "x10": {
+          "type": "question",
+          "settings": {
+            "question": "Will a lab-grown diamond last forever?",
+            "answer": "<p>Yes. A lab-grown diamond scores 10 on the Mohs hardness scale, exactly like a mined diamond. It will not fade, cloud or lose its sparkle.</p>",
+            "open": false
+          }
+        },
+        "x11": {
+          "type": "topic",
+          "settings": {
+            "title": "Moissanite",
+            "anchor": "faq-moissanite"
+          }
+        },
+        "x12": {
+          "type": "question",
+          "settings": {
+            "question": "What is moissanite?",
+            "answer": "<p>Moissanite is a gemstone made of silicon carbide. It is one of the hardest gems after diamond and has even more fire, so it throws bright flashes of rainbow colour in the light.</p>",
+            "open": false
+          }
+        },
+        "x13": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between moissanite and a diamond?",
+            "answer": "<p>Moissanite is a different gem from diamond. It is slightly less hard (9.25 on the Mohs scale), shows more rainbow sparkle and costs much less. A diamond shows more white brilliance. Both are excellent choices for an everyday ring.</p>",
+            "open": false
+          }
+        },
+        "x14": {
+          "type": "question",
+          "settings": {
+            "question": "Does moissanite get cloudy over time?",
+            "answer": "<p>No. Good-quality moissanite stays clear and brilliant for life. Like any gem, it simply needs a gentle clean now and then to remove everyday oils and lotion.</p>",
+            "open": false
+          }
+        },
+        "x15": {
+          "type": "topic",
+          "settings": {
+            "title": "Metals & Care",
+            "anchor": "faq-metals"
+          }
+        },
+        "x16": {
+          "type": "question",
+          "settings": {
+            "question": "What metals do you use?",
+            "answer": "<p>We use solid 14k and 18k gold in yellow, white and rose, and [CONFIRM] platinum. We never use plated or hollow metal, so your ring will not wear through or change colour.</p>",
+            "open": false
+          }
+        },
+        "x17": {
+          "type": "question",
+          "settings": {
+            "question": "Should I choose 14k or 18k gold?",
+            "answer": "<p>14k gold is harder and a little more resistant to scratches, which makes it great for active lifestyles. 18k gold has a higher gold content and a richer colour. Both are solid gold and made to last.</p>",
+            "open": false
+          }
+        },
+        "x18": {
+          "type": "question",
+          "settings": {
+            "question": "How do I clean my ring at home?",
+            "answer": "<p>Soak it in warm water with a drop of mild washing-up liquid for 15 minutes, brush gently with a soft toothbrush, rinse and pat dry with a lint-free cloth.</p>",
+            "open": false
+          }
+        },
+        "x19": {
+          "type": "question",
+          "settings": {
+            "question": "Will white gold need re-plating?",
+            "answer": "<p>White gold is finished with rhodium for a bright white colour. Over [1–2] years this can soften to a warmer tone. [CONFIRM] We offer re-plating [free for life / at a small fee].</p>",
+            "open": false
+          }
+        },
+        "x20": {
+          "type": "topic",
+          "settings": {
+            "title": "Ring Sizing",
+            "anchor": "faq-sizing"
+          }
+        },
+        "x21": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find my ring size?",
+            "answer": "<p>Use our printable ring sizer, measure a ring that already fits, or request a free plastic sizer. Our Ring Size Guide walks you through each method and converts between US, UK, EU and Indian sizes.</p>",
+            "open": false
+          }
+        },
+        "x22": {
+          "type": "question",
+          "settings": {
+            "question": "What if my ring does not fit?",
+            "answer": "<p>[CONFIRM] Your first resize within [NUMBER] days of delivery is free, including shipping both ways.</p>",
+            "open": false
+          }
+        },
+        "x23": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find out her size for a surprise proposal?",
+            "answer": "<p>Borrow a ring she already wears on her ring finger and measure the inside diameter, or ask a close friend. If you are not sure, choose US 7 and use your free resize after you propose.</p>",
+            "open": false
+          }
+        },
+        "x24": {
+          "type": "topic",
+          "settings": {
+            "title": "Shipping & Delivery",
+            "anchor": "faq-shipping"
+          }
+        },
+        "x25": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes. We ship free to [NUMBER] countries, fully insured and tracked, including India, the USA, Canada, the UK, Europe, Australia and the UAE.</p>",
+            "open": false
+          }
+        },
+        "x26": {
+          "type": "question",
+          "settings": {
+            "question": "Will I pay customs or import duties?",
+            "answer": "<p>[CONFIRM: DDP or DDU] For [COUNTRIES], duties and taxes are included in the price. For other countries, local charges may be collected on delivery.</p>",
+            "open": false
+          }
+        },
+        "x27": {
+          "type": "question",
+          "settings": {
+            "question": "How will my order be packaged?",
+            "answer": "<p>In a Moonarth ring box with its certificate and care guide, inside plain, tamper-proof outer packaging with no branding.</p>",
+            "open": false
+          }
+        },
+        "x28": {
+          "type": "topic",
+          "settings": {
+            "title": "Returns & Warranty",
+            "anchor": "faq-returns"
+          }
+        },
+        "x29": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>You can return unworn pieces in their original packaging within [30] days of delivery for a full refund. Return shipping is free and insured.</p>",
+            "open": false
+          }
+        },
+        "x30": {
+          "type": "question",
+          "settings": {
+            "question": "What does your warranty cover?",
+            "answer": "<p>Our [WARRANTY LENGTH] warranty covers manufacturing defects, including loose stones, settings and claws. It does not cover loss, theft or accidental damage.</p>",
+            "open": false
+          }
+        },
+        "x31": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer an upgrade programme?",
+            "answer": "<p>[CONFIRM] Yes. Trade in your Moonarth diamond for [NUMBER]% of its original price towards a larger stone, at any time.</p>",
+            "open": false
+          }
+        },
+        "x32": {
+          "type": "topic",
+          "settings": {
+            "title": "Payments",
+            "anchor": "faq-payments"
+          }
+        },
+        "x33": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>[CONFIRM] We accept Visa, Mastercard, American Express, PayPal, Apple Pay, Google Pay and, in India, UPI and net banking.</p>",
+            "open": false
+          }
+        },
+        "x34": {
+          "type": "question",
+          "settings": {
+            "question": "Can I pay in instalments?",
+            "answer": "<p>[CONFIRM: provider] Yes. Split your purchase into interest-free payments with [PROVIDER] at checkout, where available.</p>",
+            "open": false
+          }
+        },
+        "x35": {
+          "type": "question",
+          "settings": {
+            "question": "Which currency will I be charged in?",
+            "answer": "<p>Prices are shown in your local currency where possible. You are charged in [CONFIRM: the displayed currency / USD], and your bank may apply its own exchange rate.</p>",
+            "open": false
+          }
+        }
+      },
+      "block_order": [
+        "x1",
+        "x2",
+        "x3",
+        "x4",
+        "x5",
+        "x6",
+        "x7",
+        "x8",
+        "x9",
+        "x10",
+        "x11",
+        "x12",
+        "x13",
+        "x14",
+        "x15",
+        "x16",
+        "x17",
+        "x18",
+        "x19",
+        "x20",
+        "x21",
+        "x22",
+        "x23",
+        "x24",
+        "x25",
+        "x26",
+        "x27",
+        "x28",
+        "x29",
+        "x30",
+        "x31",
+        "x32",
+        "x33",
+        "x34",
+        "x35"
+      ]
+    },
+    "guides": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": false,
+        "align": "left",
+        "caption": "Photo · Lab-grown diamond and moissanite side by side under a loupe",
+        "tone": "alt",
+        "height": 520,
+        "height_mobile": 480,
+        "eyebrow": "Learn before you buy",
+        "heading": "Diamond or Moissanite?",
+        "body": "<p>Compare sparkle, hardness and price side by side in our simple guides, and choose the stone that suits your life.</p>",
+        "body_mobile": "<p>Compare sparkle, hardness and price side by side.</p>",
+        "button_1": "Lab-grown diamonds",
+        "link_1": "/pages/lab-grown-diamonds",
+        "button_2": "Moissanite guide",
+        "link_2": "/pages/moissanite"
+      }
+    },
+    "contact": {
+      "type": "mn-contact-cards",
+      "settings": {
+        "eyebrow": "Still have a question?",
+        "heading": "Talk to a Jewellery Specialist",
+        "text": "Real people, not bots. Reach us however suits you and we will help you choose, size and care for your ring.",
+        "text_mobile": "Real people, not bots. Reach us however suits you."
+      },
+      "blocks": {
+        "k1": {
+          "type": "card",
+          "settings": {
+            "icon": "chat-lines",
+            "title": "Live chat",
+            "text": "Chat with a jewellery specialist, [HOURS] IST.",
+            "link_label": "Start a chat",
+            "link": "/pages/contact"
+          }
+        },
+        "k2": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "[EMAIL ADDRESS] · We reply within [24 hours].",
+            "link_label": "Send an email",
+            "link": "/pages/contact"
+          }
+        },
+        "k3": {
+          "type": "card",
+          "settings": {
+            "icon": "whatsapp",
+            "title": "WhatsApp",
+            "text": "[PHONE NUMBER] · Photos and videos welcome.",
+            "link_label": "Message us",
+            "link": "/pages/contact"
+          }
+        },
+        "k4": {
+          "type": "card",
+          "settings": {
+            "icon": "video",
+            "title": "Virtual consultation",
+            "text": "See rings live on video with a specialist.",
+            "link_label": "Book a time",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "faqs",
+    "guides",
+    "contact"
+  ]
+}

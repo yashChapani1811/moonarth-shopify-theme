@@ -15,7 +15,7 @@
         "body": "<p>Fine jewellery with a modern conscience. Every Moonarth piece is drawn, cast and finished by hand for one person, then sent wherever that person happens to be.</p>",
         "body_mobile": "<p>Fine jewellery with a modern conscience, made by hand for one person and sent wherever they are.</p>",
         "button_1": "Read our story",
-        "link_1": "#story",
+        "link_1": "/pages/about#story",
         "button_2": "Shop engagement rings",
         "link_2": "/collections/engagement-rings"
       }
@@ -82,7 +82,7 @@
             "title": "Made to order",
             "text": "Nothing sits in a warehouse. Your piece is made for you after you order, so nothing is wasted.",
             "link_label": "How it’s made",
-            "link": "#how-its-made"
+            "link": "/pages/about#how-its-made"
           }
         },
         "v5": {

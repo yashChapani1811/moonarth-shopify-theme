@@ -1,0 +1,274 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-overlay",
+      "settings": {
+        "crumb_parent": "Help",
+        "crumb_parent_link": "/pages/faq",
+        "hero": true,
+        "crumb": "Ring Size Guide",
+        "align": "left",
+        "caption": "Photo · Close-up of a hand trying on a solitaire, soft window light",
+        "tone": "main",
+        "height": 640,
+        "height_mobile": 600,
+        "eyebrow": "Ring size guide",
+        "heading": "How to Find Your Ring Size",
+        "body": "<p>Measure your ring size at home in minutes with our printable ring sizer, a simple string method or a ring you already own. Then convert it with our US, UK, EU and Indian ring size chart.</p>",
+        "body_mobile": "<p>Measure at home in minutes, then convert with our US, UK, EU and Indian ring size chart.</p>",
+        "button_1": "Download printable sizer",
+        "link_1": "/pages/ring-size-guide#sizer",
+        "button_2": "View size chart",
+        "link_2": "/pages/ring-size-guide#chart"
+      }
+    },
+    "ways": {
+      "type": "mn-value-cards",
+      "settings": {
+        "style": "links",
+        "eyebrow": "Three easy ways",
+        "heading": "Measure Your Ring Size at Home",
+        "text": "No jeweller needed. Pick the method that suits you best. Each one takes less than five minutes.",
+        "text_mobile": "No jeweller needed. Each method takes less than five minutes."
+      },
+      "blocks": {
+        "w1": {
+          "type": "card",
+          "settings": {
+            "icon": "doc",
+            "title": "Print our ring sizer",
+            "text": "Download the free PDF, print it at 100% scale and slide the paper strip around your finger. Takes two minutes.",
+            "link_label": "Download the sizer",
+            "link": "/pages/ring-size-guide#sizer"
+          }
+        },
+        "w2": {
+          "type": "card",
+          "settings": {
+            "icon": "ring-measure",
+            "title": "Measure a ring you own",
+            "text": "Already have a ring that fits the right finger? Measure the inside diameter in millimetres and match it to our chart.",
+            "link_label": "See how",
+            "link": "/pages/ring-size-guide#measure"
+          }
+        },
+        "w3": {
+          "type": "card",
+          "settings": {
+            "icon": "box",
+            "title": "Order a free ring sizer",
+            "text": "[CONFIRM: offer] We post a reusable plastic ring sizer to you, free and anywhere in the world, so you can find your size at home.",
+            "link_label": "Request a sizer",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "w1",
+        "w2",
+        "w3"
+      ]
+    },
+    "measure": {
+      "type": "mn-methods",
+      "settings": {
+        "anchor": "measure"
+      },
+      "blocks": {
+        "m1": {
+          "type": "method",
+          "settings": {
+            "image_label": "Photo · Paper strip wrapped around a ring finger, pen mark at the overlap",
+            "eyebrow": "Method 1",
+            "heading": "Measure Your Finger With Paper or String",
+            "heading_mobile": "Measure With Paper or String",
+            "intro": "The quickest way to measure your ring size with things you already have at home.",
+            "steps": "Cut a thin strip | Cut a strip of paper or a piece of non-stretchy string about 15 cm long and 5 mm wide.\nWrap the finger | Wrap it around the base of the finger the ring is for. It should sit snugly without pinching.\nMark the overlap | Mark the point where the end meets the strip with a fine pen.\nMeasure the length | Lay it flat and measure from the end to your mark in millimetres. This is your finger’s circumference.\nMatch it to the chart | Find the nearest circumference in the chart below. If you fall between two sizes, choose the larger."
+          }
+        },
+        "m2": {
+          "type": "method",
+          "settings": {
+            "image_label": "Photo · Ring laid on a ruler, measuring the inside diameter",
+            "eyebrow": "Method 2",
+            "heading": "Measure a Ring That Already Fits",
+            "heading_mobile": "Measure a Ring That Fits",
+            "intro": "The most accurate home method, and the best choice for a surprise proposal.",
+            "steps": "Pick the right ring | Choose a ring that fits the same finger well. A ring from the other hand can differ by half a size.\nMeasure across the inside | Lay it on a ruler and measure straight across the inside edge, not including the metal.\nMatch the diameter | Find that diameter in the chart below to get your size in US, UK, EU and Indian sizing.",
+            "note": "<p><strong>Planning a surprise?</strong> Press a ring she wears into a bar of soap or trace its inside edge on paper, then bring it to us on a video call and we will size it for you.</p>",
+            "note_mobile": "<p><strong>Planning a surprise?</strong> Press a ring she wears into a bar of soap or trace its inside edge, then show us on a video call.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ]
+    },
+    "chart": {
+      "type": "mn-table",
+      "settings": {
+        "layout": "stacked",
+        "background": "none",
+        "anchor": "chart",
+        "eyebrow": "Ring size chart",
+        "heading": "International Ring Size Conversion Chart",
+        "heading_mobile": "Ring Size Conversion Chart",
+        "text": "<p>Convert your ring size between US and Canada, UK and Australia, EU (ISO) and Indian sizing. Diameter and circumference are measured on the inside of the ring.</p>",
+        "text_mobile": "<p>US, UK, EU and Indian ring sizes with inside diameter and circumference.</p>",
+        "button": "Download chart (PDF)",
+        "button_link": "/pages/ring-size-guide#sizer",
+        "caption": "International ring size conversion chart: US and Canada, UK and Australia, EU (ISO), India, inner diameter and inner circumference",
+        "columns": "US / Canada | UK / Australia | EU / ISO | India | Diameter (mm) | Circumference (mm)",
+        "rows": "4 | H | 47 | 7 | 14.9 | 46.8\n4.5 | I | 48 | 8 | 15.3 | 48.0\n5 | J½ | 49 | 9 | 15.7 | 49.3\n5.5 | K½ | 51 | 11 | 16.1 | 50.6\n6 | L½ | 52 | 12 | 16.5 | 51.9\n6.5 | M½ | 53 | 13 | 16.9 | 53.1\n*7 | N½ | 54 | 14 | 17.3 | 54.4\n7.5 | O½ | 56 | 16 | 17.7 | 55.7\n8 | P½ | 57 | 17 | 18.1 | 57.0\n8.5 | Q½ | 58 | 18 | 18.5 | 58.3\n9 | R½ | 60 | 20 | 18.9 | 59.5\n9.5 | S½ | 61 | 21 | 19.4 | 60.8\n10 | T½ | 62 | 22 | 19.8 | 62.1\n10.5 | U½ | 63 | 23 | 20.2 | 63.4\n11 | V½ | 65 | 25 | 20.6 | 64.6",
+        "first_strong": true,
+        "note": "Highlighted: US 7, our most ordered engagement ring size. Need a size outside this chart? We make rings from US 3 to 13 on request. [CONFIRM size range and Indian sizes with the workshop]",
+        "note_mobile": "Highlighted: US 7, our most ordered size. [CONFIRM with workshop]",
+        "swipe_note": "Swipe the table sideways to see every column."
+      }
+    },
+    "sizer": {
+      "type": "mn-sizer",
+      "settings": {
+        "anchor": "sizer",
+        "eyebrow": "Free download",
+        "heading": "Printable Ring Sizer",
+        "text": "Our printable ring sizer has a paper strip to wrap around your finger and a set of circles to match against a ring you own. Print it on A4 or US Letter paper.",
+        "text_mobile": "A paper strip and sizing circles, ready to print on A4 or US Letter.",
+        "steps": "Print at 100% scale. Turn off “fit to page”.\nCheck the 5 cm line with a ruler before you start.\nCut out the strip and slide the end through the slot.\nPull it snug around your finger and read your size.",
+        "steps_mobile": "Print at 100% scale. Turn off “fit to page”.\nCheck the 5 cm line with a ruler.\nCut out the strip and slide it through the slot.\nPull it snug and read your size.",
+        "button_1": "Download PDF sizer",
+        "button_2": "Request a free plastic sizer",
+        "link_2": "/pages/contact"
+      }
+    },
+    "tips": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": false,
+        "align": "right",
+        "caption": "Photo · Two hands with stacked bands, warm evening light",
+        "tone": "alt",
+        "height": 680,
+        "height_mobile": 760,
+        "eyebrow": "Get it right first time",
+        "heading": "Tips for a Perfect Fit"
+      },
+      "blocks": {
+        "t1": {
+          "type": "tip",
+          "settings": {
+            "title": "Measure at the end of the day",
+            "text": "Fingers are slightly larger in the evening and when you are warm. Avoid measuring when your hands are cold."
+          }
+        },
+        "t2": {
+          "type": "tip",
+          "settings": {
+            "title": "Mind the knuckle",
+            "text": "The ring has to pass over your knuckle. If your knuckle is larger than the base of your finger, size for the knuckle."
+          }
+        },
+        "t3": {
+          "type": "tip",
+          "settings": {
+            "title": "Wider bands fit tighter",
+            "text": "For bands wider than 4 mm, go up a quarter to half a size for a comfortable fit."
+          }
+        },
+        "t4": {
+          "type": "tip",
+          "settings": {
+            "title": "Between sizes? Go up",
+            "text": "A slightly loose ring can be fitted with a sizing bead. A tight ring is never comfortable."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "faq": {
+      "type": "mn-faq",
+      "settings": {
+        "eyebrow": "Sizing questions",
+        "heading": "Ring Size FAQ",
+        "style": "serif",
+        "background": "ivory",
+        "button_label": "",
+        "footer_text": "More questions?",
+        "footer_link_label": "Read our full FAQ",
+        "footer_link": "/pages/faq",
+        "faq_schema": true
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What size is the average engagement ring?",
+            "answer": "<p>The most common women’s ring sizes are US 6 to 7 (UK L½ to N½, Indian 12 to 14), and the most common men’s sizes are US 9 to 10. Every hand is different, so we always recommend measuring.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I resize my ring after it arrives?",
+            "answer": "<p>[CONFIRM: policy] Yes. Your first resize within [NUMBER] days of delivery is free on most designs. Eternity and full pavé bands can only be resized a little, so please check your size before ordering these.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find her ring size for a surprise proposal?",
+            "answer": "<p>Borrow a ring she wears on her ring finger and measure it, or press it into a bar of soap to keep an outline. You can also ask a close friend or family member. If you are unsure, choose a size 7 (UK N½) and use your free resize after the proposal.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Are Indian ring sizes the same as US sizes?",
+            "answer": "<p>No. Indian sizes use their own scale, which roughly matches the inside circumference in millimetres minus 40. For example, a US 7 is about an Indian size 14. Use the chart above to convert.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
+    },
+    "cta": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": false,
+        "align": "center",
+        "caption": "Photo · Stylist on a video call holding up a ring sizer",
+        "tone": "main",
+        "height": 560,
+        "height_mobile": 540,
+        "eyebrow": "Still not sure?",
+        "heading": "Let Us Find Your Size Together",
+        "body": "<p>Book a free virtual consultation and one of our jewellery specialists will walk you through sizing, step by step. And if it is not quite right, your first resize is on us. [CONFIRM]</p>",
+        "body_mobile": "<p>Book a free virtual consultation, and your first resize is on us. [CONFIRM]</p>",
+        "button_1": "Book a consultation",
+        "link_1": "/pages/contact",
+        "button_2": "Shop engagement rings",
+        "link_2": "/collections/engagement-rings"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "ways",
+    "measure",
+    "chart",
+    "sizer",
+    "tips",
+    "faq",
+    "cta"
+  ]
+}

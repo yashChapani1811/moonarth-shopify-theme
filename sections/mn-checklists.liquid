@@ -1,0 +1,30 @@
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-checks-sec">
+  <div class="mnp-wrap mnp-checks-sec__grid">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      <div class="mnp-clist" {{ block.shopify_attributes }}>
+        <h2>{{ b.heading }}</h2>
+        {%- assign lines = b.items | newline_to_br | split: '<br />' -%}
+        <ul>
+          {%- for line in lines -%}{%- assign l = line | strip -%}{%- if l != blank -%}
+            <li>{%- if b.mark == 'cross' -%}{%- render 'mn-line-icon', name: 'cross', size: 20, stroke: 1.6 -%}<span class="visually-hidden">Not accepted: </span>{%- else -%}{%- render 'mn-line-icon', name: 'check', size: 20, stroke: 1.6 -%}{%- endif -%}<span>{{ l }}</span></li>
+          {%- endif -%}{%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Yes and no lists",
+  "blocks": [
+    { "type": "list", "name": "List", "limit": 3, "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "What you can return" },
+      { "type": "select", "id": "mark", "label": "Mark", "options": [{ "value": "check", "label": "Tick" }, { "value": "cross", "label": "Cross" }], "default": "check" },
+      { "type": "textarea", "id": "items", "label": "Items", "info": "One per line" }
+    ] }
+  ],
+  "presets": [{ "name": "Yes and no lists", "blocks": [{ "type": "list" }, { "type": "list", "settings": { "mark": "cross", "heading": "What we can’t accept" } }] }]
+}
+{% endschema %}

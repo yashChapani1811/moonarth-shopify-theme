@@ -1,0 +1,47 @@
+{%- assign s = section.settings -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-srow mn-velvet"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="mnp-wrap">
+    <div class="mnp-srow__head">
+      <div class="mnp-srow__copy">
+        {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        <h2 class="mnp-h2 mnp-h2--lg">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}
+          <p class="mnp-srow__text{% if s.text_mobile != blank %} mnp-hide-m{% endif %}">{{ s.text }}</p>
+          {%- if s.text_mobile != blank -%}<p class="mnp-srow__text mnp-show-m">{{ s.text_mobile }}</p>{%- endif -%}
+        {%- endif -%}
+      </div>
+      {%- if s.button != blank -%}<a class="mn-btn mn-btn--cream mnp-srow__btn" href="{{ s.link | default: '#' }}">{{ s.button }}</a>{%- endif -%}
+    </div>
+    <ol class="mnp-srow__list" style="--n: {{ section.blocks.size | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <div class="mnp-srow__n" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</div>
+          <div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if s.button != blank -%}<a class="mn-btn mn-btn--cream mnp-srow__btn-m" href="{{ s.link | default: '#' }}">{{ s.button }}</a>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Numbered steps on wine",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section ID (for # links)" },
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How it works" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "textarea", "id": "text_mobile", "label": "Text on mobile" },
+    { "type": "text", "id": "button", "label": "Button" },
+    { "type": "url", "id": "link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "limit": 6, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "Numbered steps on wine", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

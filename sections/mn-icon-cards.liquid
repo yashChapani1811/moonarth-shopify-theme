@@ -20,21 +20,213 @@
   "name": "Moonarth icon cards",
   "max_blocks": 8,
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Keep it sparkling" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Caring for Your Ring" },
-    { "type": "text", "id": "heading_mobile", "label": "Heading on mobile" },
-    { "type": "textarea", "id": "text", "label": "Intro" },
-    { "type": "textarea", "id": "text_mobile", "label": "Intro on mobile" },
-    { "type": "text", "id": "anchor", "label": "Section ID (for # links)" }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above heading",
+      "default": "Keep it sparkling"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Caring for Your Ring"
+    },
+    {
+      "type": "text",
+      "id": "heading_mobile",
+      "label": "Heading on mobile"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Intro"
+    },
+    {
+      "type": "textarea",
+      "id": "text_mobile",
+      "label": "Intro on mobile"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section ID (for # links)"
+    }
   ],
   "blocks": [
-    { "type": "card", "name": "Card", "settings": [
-      { "type": "select", "id": "icon", "label": "Icon", "options": [{"value":"diamond","label":"Diamond"},{"value":"diamond-detail","label":"Diamond (detailed)"},{"value":"shield","label":"Shield with tick"},{"value":"origin","label":"Location pin"},{"value":"value","label":"Value / price"},{"value":"certificate","label":"Certificate ribbon"},{"value":"truck","label":"Delivery truck"},{"value":"clock","label":"Clock"},{"value":"drop","label":"Water drop"},{"value":"waves","label":"Waves"},{"value":"box","label":"Box"},{"value":"check-clock","label":"Check-up clock"},{"value":"star","label":"Star"},{"value":"rings","label":"Gold ring"},{"value":"pen","label":"Pen / made by hand"},{"value":"globe","label":"Globe"},{"value":"leaf","label":"Leaf"},{"value":"recycle","label":"Recycle"},{"value":"return","label":"Return arrow"},{"value":"resize","label":"Resize"},{"value":"heart","label":"Heart"},{"value":"chat","label":"Chat"}], "default": "drop" },
-      { "type": "text", "id": "title", "label": "Title", "default": "Clean it gently" },
-      { "type": "textarea", "id": "text", "label": "Text" },
-      { "type": "textarea", "id": "text_mobile", "label": "Text on mobile" }
-    ] }
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            },
+            {
+              "value": "diamond-detail",
+              "label": "Diamond (detailed)"
+            },
+            {
+              "value": "shield",
+              "label": "Shield with tick"
+            },
+            {
+              "value": "origin",
+              "label": "Location pin"
+            },
+            {
+              "value": "value",
+              "label": "Value / price"
+            },
+            {
+              "value": "certificate",
+              "label": "Certificate ribbon"
+            },
+            {
+              "value": "truck",
+              "label": "Delivery truck"
+            },
+            {
+              "value": "clock",
+              "label": "Clock"
+            },
+            {
+              "value": "drop",
+              "label": "Water drop"
+            },
+            {
+              "value": "waves",
+              "label": "Waves"
+            },
+            {
+              "value": "box",
+              "label": "Box"
+            },
+            {
+              "value": "check-clock",
+              "label": "Check-up clock"
+            },
+            {
+              "value": "star",
+              "label": "Star"
+            },
+            {
+              "value": "rings",
+              "label": "Gold ring"
+            },
+            {
+              "value": "pen",
+              "label": "Pen / made by hand"
+            },
+            {
+              "value": "globe",
+              "label": "Globe"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "recycle",
+              "label": "Recycle"
+            },
+            {
+              "value": "return",
+              "label": "Return arrow"
+            },
+            {
+              "value": "resize",
+              "label": "Resize"
+            },
+            {
+              "value": "heart",
+              "label": "Heart"
+            },
+            {
+              "value": "chat",
+              "label": "Chat"
+            },
+            {
+              "value": "doc",
+              "label": "Printable page"
+            },
+            {
+              "value": "ring-measure",
+              "label": "Ring with measure line"
+            },
+            {
+              "value": "exchange",
+              "label": "Exchange arrows"
+            },
+            {
+              "value": "chat-lines",
+              "label": "Chat bubble with lines"
+            },
+            {
+              "value": "mail",
+              "label": "Email"
+            },
+            {
+              "value": "whatsapp",
+              "label": "WhatsApp / phone chat"
+            },
+            {
+              "value": "video",
+              "label": "Video call"
+            },
+            {
+              "value": "info",
+              "label": "Info"
+            },
+            {
+              "value": "cross",
+              "label": "Cross"
+            }
+          ],
+          "default": "drop"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Clean it gently"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "text_mobile",
+          "label": "Text on mobile"
+        }
+      ]
+    }
   ],
-  "presets": [{ "name": "Moonarth icon cards", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+  "presets": [
+    {
+      "name": "Moonarth icon cards",
+      "blocks": [
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

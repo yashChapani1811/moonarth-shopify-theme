@@ -1,0 +1,84 @@
+{%- assign s = section.settings -%}
+{%- assign topics = section.blocks | where: 'type', 'topic' -%}
+{%- assign questions = section.blocks | where: 'type', 'question' -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<div class="mnp mnp-fq" data-mnp-faq>
+  <div class="mnp-wrap mnp-fq__grid">
+    <aside class="mnp-fq__aside">
+      {%- if s.topics_label != blank -%}<div class="mn-eyebrow mnp-fq__label mnp-hide-m">{{ s.topics_label }}</div>{%- endif -%}
+      <nav class="mnp-fq__nav" aria-label="{{ s.topics_label | default: 'FAQ topics' | escape }}">
+        {%- for block in topics -%}
+          {%- assign aid = block.settings.anchor | default: block.settings.title | handleize | prepend: 'faq-' -%}
+          <a href="#{{ aid }}"{% if forloop.first %} aria-current="true"{% endif %} data-mnp-faq-link>{{ block.settings.title }}</a>
+        {%- endfor -%}
+      </nav>
+      {%- if s.help_title != blank -%}
+        <div class="mnp-fq__help mnp-hide-m">
+          <div class="mnp-fq__help-t">{{ s.help_title }}</div>
+          {%- if s.help_text != blank -%}<p>{{ s.help_text }}</p>{%- endif -%}
+          {%- if s.help_button != blank -%}<a class="mn-btn mn-btn--wine" href="{{ s.help_link | default: '#' }}">{{ s.help_button }}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </aside>
+    <div class="mnp-fq__body">
+      {%- for topic in topics -%}
+        {%- assign aid = topic.settings.anchor | default: topic.settings.title | handleize | prepend: 'faq-' -%}
+        <section class="mnp-fq__topic" id="{{ aid }}" aria-labelledby="{{ aid }}-h" data-mnp-faq-topic {{ topic.shopify_attributes }}>
+          <h2 class="mnp-fq__h" id="{{ aid }}-h">{{ topic.settings.title }}</h2>
+          <div class="mnp-fq__list">
+            {%- assign cur = '' -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'topic' -%}{%- assign cur = block.id -%}{%- continue -%}{%- endif -%}
+              {%- if cur != topic.id -%}{%- continue -%}{%- endif -%}
+              <details class="mn-faq__item mnp-fq__item"{% if block.settings.open %} open{% endif %} data-mnp-faq-item {{ block.shopify_attributes }}>
+                <summary><span>{{ block.settings.question }}</span><span class="mn-faq__plus" aria-hidden="true"></span></summary>
+                <div class="mn-faq__answer">{{ block.settings.answer }}</div>
+              </details>
+            {%- endfor -%}
+          </div>
+        </section>
+      {%- endfor -%}
+      <p class="mnp-fq__empty" hidden data-mnp-faq-empty>{{ s.empty_text }}</p>
+    </div>
+  </div>
+</div>
+<script src="{{ 'mn-pages.js' | asset_url }}" defer></script>
+{%- if s.faq_schema and questions.size > 0 -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for block in questions -%}
+    { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | strip | json }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "FAQ by topic",
+  "settings": [
+    { "type": "text", "id": "topics_label", "label": "Topics label", "default": "Topics" },
+    { "type": "text", "id": "help_title", "label": "Help box heading", "default": "Need a hand?", "info": "Desktop only" },
+    { "type": "text", "id": "help_text", "label": "Help box text" },
+    { "type": "text", "id": "help_button", "label": "Help box button", "default": "Contact us" },
+    { "type": "url", "id": "help_link", "label": "Help box link" },
+    { "type": "text", "id": "empty_text", "label": "Message when search finds nothing", "default": "No answers match your search. Try another word, or contact us and we will help." },
+    { "type": "checkbox", "id": "faq_schema", "label": "Add FAQ data for Google search results", "default": true }
+  ],
+  "blocks": [
+    { "type": "topic", "name": "Topic heading", "settings": [
+      { "type": "text", "id": "title", "label": "Topic", "default": "Topic" },
+      { "type": "text", "id": "anchor", "label": "Section ID (for # links)", "info": "Optional, for example faq-orders" }
+    ] },
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" },
+      { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+    ] }
+  ],
+  "presets": [{ "name": "FAQ by topic", "blocks": [{ "type": "topic" }, { "type": "question" }, { "type": "question" }] }]
+}
+{% endschema %}

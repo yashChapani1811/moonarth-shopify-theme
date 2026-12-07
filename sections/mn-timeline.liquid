@@ -1,0 +1,42 @@
+{%- assign s = section.settings -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-timeline"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="mnp-wrap">
+    <div class="mnp-head mnp-head--center mnp-head--left-m">{%- render 'mn-sec-head', s: s -%}</div>
+    <ol class="mnp-tl" style="--n: {{ section.blocks.size | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        <li class="mnp-tl__step" {{ block.shopify_attributes }}>
+          <span class="mnp-tl__n" aria-hidden="true">{{ forloop.index }}</span>
+          <div>
+            {%- if block.settings.label != blank -%}<div class="mnp-tl__label">{{ block.settings.label }}</div>{%- endif -%}
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    {%- if s.note != blank -%}<div class="mnp-tl__note mnp-hide-m">{{ s.note }}</div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Timeline",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section ID (for # links)" },
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Timeline" },
+    { "type": "text", "id": "heading_mobile", "label": "Heading on mobile" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "textarea", "id": "text_mobile", "label": "Intro on mobile" },
+    { "type": "richtext", "id": "note", "label": "Note under the steps", "info": "Hidden on mobile" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "limit": 6, "settings": [
+      { "type": "text", "id": "label", "label": "Time label", "default": "Day 0" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Step" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [{ "name": "Timeline", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}
