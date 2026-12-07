@@ -1,0 +1,7 @@
+{%- comment -%} Custom design tile inside the ring grid. Params: s (section settings), cls {%- endcomment -%}
+<div class="mn-tile mn-velvet {{ cls }}">
+  {%- if s.tile_eyebrow != blank -%}<span class="mn-eyebrow">{{ s.tile_eyebrow }}</span>{%- endif -%}
+  <h3 class="mn-tile__title"><span class="mn-hide-mobile">{{ s.tile_heading }}</span><span class="mn-show-mobile">{{ s.tile_heading_mobile | default: s.tile_heading }}</span></h3>
+  {%- if s.tile_text != blank -%}<p class="mn-tile__text">{{ s.tile_text }}</p>{%- endif -%}
+  <a class="mn-btn mn-btn--ghost mn-tile__btn" href="{{ s.tile_link | default: '#' }}">{{ s.tile_button }}</a>
+</div>

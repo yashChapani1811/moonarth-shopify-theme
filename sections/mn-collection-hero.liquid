@@ -1,0 +1,36 @@
+{%- liquid
+  assign s = section.settings
+  assign title = s.heading | default: collection.title
+  assign intro = s.text
+  if intro == blank and collection.description != blank
+    assign intro = collection.description | strip_html | truncatewords: 40
+  endif
+-%}
+{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+<section class="mn mn-velvet mn-chero">
+  <div class="mn-wrap">
+    <nav class="mn-crumbs" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ collection.title | default: title }}</span>
+    </nav>
+    <div class="mn-chero__copy">
+      {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <h1 class="mn-chero__title">{{ title }}</h1>
+      {%- if intro != blank -%}
+        <p class="mn-chero__text mn-hide-mobile">{{ intro }}</p>
+        <p class="mn-chero__text mn-show-mobile">{{ s.text_mobile | default: intro }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth collection hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "The Engagement Collection" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave blank to use the collection title" },
+    { "type": "textarea", "id": "text", "label": "Intro text", "info": "Leave blank to use the collection description", "default": "Lab-grown diamond and moissanite rings in solid gold, designed in India and made to order for you. Choose a shape to begin." },
+    { "type": "textarea", "id": "text_mobile", "label": "Intro text on mobile", "default": "Lab-grown diamond and moissanite rings in solid gold, made to order for you." }
+  ],
+  "presets": [{ "name": "Moonarth collection hero" }]
+}
+{% endschema %}

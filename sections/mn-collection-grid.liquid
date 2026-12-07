@@ -1,0 +1,343 @@
+{%- comment -%}
+  Moonarth collection page: shape row, filter sidebar (mobile: full-screen panel),
+  sort, active filter chips, ring grid with a custom design tile, and Load More.
+  Filters come from Shopify's Search & Discovery app (collection.filters).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign shape_filter = nil
+  for f in collection.filters
+    assign fl = f.label | downcase
+    if fl contains 'shape'
+      assign shape_filter = f
+      break
+    endif
+  endfor
+  assign active_count = 0
+  for f in collection.filters
+    if f.type == 'price_range'
+      if f.min_value.value != nil or f.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: f.active_values.size
+    endif
+  endfor
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign clear_url = collection.url | append: '?sort_by=' | append: sort_by
+-%}
+{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'mn-collection.js' | asset_url }}" defer="defer"></script>
+
+<div class="mn mn-cgrid" data-mn-collection>
+  {%- if s.show_shapes and section.blocks.size > 0 -%}
+    <section class="mn-shapes" aria-labelledby="mn-shapes-{{ section.id }}">
+      <div class="mn-wrap">
+        <h2 class="mn-shapes__title" id="mn-shapes-{{ section.id }}">{{ s.shapes_heading }}</h2>
+        <div class="mn-shapes__row">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign shape = block.settings.shape
+              assign shape_l = shape | downcase
+              assign url = block.settings.link
+              assign is_on = false
+              if shape_filter
+                for v in shape_filter.values
+                  assign vl = v.label | downcase
+                  if vl == shape_l or vl contains shape_l
+                    if v.active
+                      assign is_on = true
+                      assign url = v.url_to_remove
+                    else
+                      assign url = v.url_to_add
+                    endif
+                    break
+                  endif
+                endfor
+              endif
+              if url == blank
+                assign handle = shape | handleize
+                assign url = collection.url | append: '/' | append: handle
+                if current_tags contains handle or current_tags contains shape
+                  assign is_on = true
+                  assign url = collection.url
+                endif
+              endif
+            -%}
+            <a class="mn-shape{% if is_on %} is-on{% endif %}" href="{{ url }}"{% if is_on %} aria-current="true"{% endif %} {{ block.shopify_attributes }}>
+              {% render 'mn-shape-icon', shape: shape, size: 44 %}
+              <span>{{ block.settings.label | default: shape }}</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
+
+  {%- paginate collection.products by s.per_page -%}
+  <section class="mn-listing" id="mn-listing">
+    <div class="mn-filterbar mn-show-mobile-flex">
+      <button type="button" class="mn-filterbar__btn" data-mn-open-filters aria-controls="mn-filters" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        Filter{% if active_count > 0 %}<span class="mn-filterbar__count">{{ active_count }}</span>{% endif %}
+      </button>
+      <label class="mn-filterbar__sort">
+        <span>Sort</span>
+        <select aria-label="Sort by" data-mn-sort>
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+          {%- endfor -%}
+        </select>
+      </label>
+    </div>
+
+    <div class="mn-wrap">
+      <div class="mn-toolbar">
+        <div class="mn-toolbar__left">
+          <span class="mn-toolbar__count">Showing <strong>{{ collection.products_count }} {% if collection.products_count == 1 %}{{ s.item_singular }}{% else %}{{ s.item_plural }}{% endif %}</strong></span>
+          {%- if active_count > 0 -%}
+            <span class="mn-toolbar__sep mn-hide-mobile" aria-hidden="true"></span>
+            <div class="mn-chips">
+              {%- for f in collection.filters -%}
+                {%- if f.type == 'price_range' -%}
+                  {%- if f.min_value.value != nil or f.max_value.value != nil -%}
+                    <a class="mn-chip" href="{{ f.url_to_remove }}" aria-label="Remove filter: price">
+                      {{ f.min_value.value | default: 0 | money_without_trailing_zeros }}–{{ f.max_value.value | default: f.range_max | money_without_trailing_zeros }}
+                      <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M2 2l8 8M10 2l-8 8"/></svg>
+                    </a>
+                  {%- endif -%}
+                {%- else -%}
+                  {%- for v in f.active_values -%}
+                    <a class="mn-chip" href="{{ v.url_to_remove }}" aria-label="Remove filter: {{ v.label | escape }}">
+                      {%- assign fl = f.label | downcase -%}{% if fl contains 'shape' %}{{ f.label }}: {% endif %}{{ v.label }}
+                      <svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false"><path d="M2 2l8 8M10 2l-8 8"/></svg>
+                    </a>
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endfor -%}
+              <a class="mn-chips__clear" href="{{ clear_url }}">Clear all</a>
+            </div>
+          {%- endif -%}
+        </div>
+        <label class="mn-sort mn-hide-mobile">
+          <span>Sort by</span>
+          <select data-mn-sort>
+            {%- for option in collection.sort_options -%}
+              <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </label>
+      </div>
+
+      <div class="mn-layout">
+        <aside class="mn-filters" id="mn-filters" aria-label="Filters" data-mn-filters>
+          <form id="mn-filter-form" class="mn-filters__form" action="{{ collection.url }}" method="get" data-mn-filter-form>
+            <div class="mn-filters__head">
+              <h2 class="mn-filters__title"><span class="mn-hide-mobile">{{ s.filter_heading }}</span><span class="mn-show-mobile">{{ s.filter_heading_mobile }}</span></h2>
+              <button type="button" class="mn-filters__close mn-show-mobile-flex" data-mn-close-filters aria-label="Close filters">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5L5 19"/></svg>
+              </button>
+            </div>
+
+            <div class="mn-filters__body">
+              <details class="mn-facet mn-facet--sort" open>
+                <summary>Sort by<span class="mn-facet__toggle" aria-hidden="true"></span></summary>
+                <div class="mn-facet__chips">
+                  {%- for option in collection.sort_options -%}
+                    <label class="mn-pill">
+                      <input type="radio" name="sort_by" value="{{ option.value | escape }}"{% if option.value == sort_by %} checked{% endif %}>
+                      <span>{{ option.name | escape }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </details>
+
+              {%- for f in collection.filters -%}
+                {%- liquid
+                  assign fl = f.label | downcase
+                  if s.show_shapes and fl contains 'shape'
+                    continue
+                  endif
+                  assign is_open = false
+                  if forloop.index <= s.open_filters or f.active_values.size > 0
+                    assign is_open = true
+                  endif
+                  assign kind = 'check'
+                  if fl contains 'metal' or fl contains 'colour' or fl contains 'color'
+                    assign kind = 'metal'
+                  elsif fl contains 'carat' or fl contains 'karat' or fl contains 'purity' or fl contains 'stone'
+                    assign kind = 'pill'
+                  elsif f.presentation == 'swatch'
+                    assign kind = 'metal'
+                  endif
+                -%}
+                <details class="mn-facet"{% if is_open %} open{% endif %}>
+                  <summary>{{ f.label }}<span class="mn-facet__toggle" aria-hidden="true"></span></summary>
+                  {%- case f.type -%}
+                    {%- when 'price_range' -%}
+                      <div class="mn-facet__price">
+                        <label>Min
+                          <input type="number" inputmode="numeric" name="{{ f.min_value.param_name }}" min="0" max="{{ f.range_max | money_without_currency | remove: ',' }}"
+                            {% if f.min_value.value %}value="{{ f.min_value.value | money_without_currency | remove: ',' }}"{% endif %}
+                            placeholder="{{ cart.currency.symbol }}0">
+                        </label>
+                        <label>Max
+                          <input type="number" inputmode="numeric" name="{{ f.max_value.param_name }}" min="0" max="{{ f.range_max | money_without_currency | remove: ',' }}"
+                            {% if f.max_value.value %}value="{{ f.max_value.value | money_without_currency | remove: ',' }}"{% endif %}
+                            placeholder="{{ cart.currency.symbol }}{{ f.range_max | money_without_currency | remove: ',' }}">
+                        </label>
+                      </div>
+                    {%- else -%}
+                      {%- if kind == 'metal' -%}
+                        <div class="mn-facet__metals">
+                          {%- for v in f.values -%}
+                            {%- liquid
+                              assign vl = v.label | downcase
+                              assign hex = v.swatch.color | default: '#DDC8B3'
+                              if vl contains 'yellow'
+                                assign hex = '#E3C27A'
+                              elsif vl contains 'rose'
+                                assign hex = '#E7B9A4'
+                              elsif vl contains 'white'
+                                assign hex = '#E5E4E2'
+                              elsif vl contains 'platinum'
+                                assign hex = '#D9D9D6'
+                              endif
+                            -%}
+                            <label class="mn-metal{% if v.count == 0 and v.active == false %} is-empty{% endif %}">
+                              <input type="checkbox" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}>
+                              <span class="mn-metal__dot" style="background: {{ hex }};"></span>
+                              <span class="mn-metal__name">{{ v.label }}</span>
+                            </label>
+                          {%- endfor -%}
+                        </div>
+                      {%- elsif kind == 'pill' -%}
+                        <div class="mn-facet__chips">
+                          {%- for v in f.values -%}
+                            <label class="mn-pill{% if v.count == 0 and v.active == false %} is-empty{% endif %}">
+                              <input type="checkbox" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}>
+                              <span>{{ v.label }}</span>
+                            </label>
+                          {%- endfor -%}
+                        </div>
+                      {%- else -%}
+                        <div class="mn-facet__list">
+                          {%- for v in f.values -%}
+                            <label class="mn-check{% if v.count == 0 and v.active == false %} is-empty{% endif %}">
+                              <input type="checkbox" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}>
+                              <span>{{ v.label }}</span>
+                            </label>
+                          {%- endfor -%}
+                        </div>
+                      {%- endif -%}
+                  {%- endcase -%}
+                </details>
+              {%- else -%}
+                {%- if request.design_mode -%}
+                  <p class="mn-filters__note">Filters appear here once you add them in the Search &amp; Discovery app (Metal, Stone, Setting Style, Carat, Price, Band Style, Shape).</p>
+                {%- endif -%}
+              {%- endfor -%}
+              {%- if shape_filter -%}
+                {%- for v in shape_filter.active_values -%}
+                  <input type="hidden" name="{{ v.param_name }}" value="{{ v.value }}" class="mn-keep-desktop">
+                {%- endfor -%}
+              {%- endif -%}
+            </div>
+
+            <div class="mn-filters__foot mn-show-mobile-flex">
+              <a class="mn-btn mn-btn--line" href="{{ clear_url }}">Clear all</a>
+              <button type="submit" class="mn-btn mn-btn--wine">{{ s.apply_label }}</button>
+            </div>
+          </form>
+        </aside>
+
+        <div class="mn-results">
+          <div class="mn-grid" id="mn-grid" data-mn-grid>
+            {%- for product in collection.products -%}
+              {% render 'mn-ring-card', product: product %}
+              {%- if s.show_tile and paginate.current_page == 1 -%}
+                {%- if forloop.index == s.tile_position -%}
+                  {%- render 'mn-custom-tile', s: s, cls: 'mn-tile--desktop' -%}
+                {%- endif -%}
+                {%- if forloop.index == s.tile_position_mobile -%}
+                  {%- render 'mn-custom-tile', s: s, cls: 'mn-tile--mobile' -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- else -%}
+              <div class="mn-empty">
+                <p>No rings match these filters yet.</p>
+                <a class="mn-btn mn-btn--wine" href="{{ clear_url }}">Clear all filters</a>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            {%- liquid
+              assign seen = paginate.current_offset | plus: collection.products.size
+              assign pct = seen | times: 100 | divided_by: paginate.items
+            -%}
+            <div class="mn-more-wrap" data-mn-more-wrap>
+              <span class="mn-more-wrap__text">You've seen <span data-mn-seen>{{ seen }}</span> of {{ paginate.items }} {{ s.item_plural }}</span>
+              <div class="mn-progress" aria-hidden="true"><span data-mn-progress style="width: {{ pct }}%;"></span></div>
+              {%- if paginate.next -%}
+                <a class="mn-btn mn-btn--wine" href="{{ paginate.next.url }}" data-mn-more data-total="{{ paginate.items }}">{{ s.load_more_label }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+  {%- endpaginate -%}
+  <div class="mn-filters__backdrop" data-mn-close-filters hidden></div>
+</div>
+
+{% schema %}
+{
+  "name": "Moonarth ring grid",
+  "settings": [
+    { "type": "header", "content": "Shop by shape" },
+    { "type": "checkbox", "id": "show_shapes", "label": "Show shape row", "default": true },
+    { "type": "text", "id": "shapes_heading", "label": "Shape row heading", "default": "Shop by shape" },
+    { "type": "paragraph", "content": "Each shape links to the Shape filter value with the same name. Without a Shape filter, it links to products tagged with the shape (for example the tag \"oval\")." },
+    { "type": "header", "content": "Products" },
+    { "type": "range", "id": "per_page", "label": "Rings per page", "min": 6, "max": 48, "step": 1, "default": 12 },
+    { "type": "text", "id": "item_singular", "label": "Item name (one)", "default": "ring" },
+    { "type": "text", "id": "item_plural", "label": "Item name (many)", "default": "rings" },
+    { "type": "text", "id": "load_more_label", "label": "Load more button", "default": "Load More Rings" },
+    { "type": "header", "content": "Filters" },
+    { "type": "text", "id": "filter_heading", "label": "Filter heading", "default": "Filter" },
+    { "type": "text", "id": "filter_heading_mobile", "label": "Filter heading on mobile", "default": "Filter & Sort" },
+    { "type": "range", "id": "open_filters", "label": "Filter groups open on load", "min": 0, "max": 8, "step": 1, "default": 5 },
+    { "type": "text", "id": "apply_label", "label": "Mobile apply button", "default": "Show Rings" },
+    { "type": "header", "content": "Custom design tile" },
+    { "type": "checkbox", "id": "show_tile", "label": "Show custom design tile", "default": true },
+    { "type": "range", "id": "tile_position", "label": "Show after ring number (desktop)", "min": 1, "max": 12, "step": 1, "default": 5 },
+    { "type": "range", "id": "tile_position_mobile", "label": "Show after ring number (mobile)", "min": 2, "max": 12, "step": 2, "default": 6 },
+    { "type": "text", "id": "tile_eyebrow", "label": "Small line", "default": "Custom design" },
+    { "type": "text", "id": "tile_heading", "label": "Heading", "default": "Can't find the one? Design your own." },
+    { "type": "text", "id": "tile_heading_mobile", "label": "Heading on mobile", "default": "Can't find the one?" },
+    { "type": "textarea", "id": "tile_text", "label": "Text", "default": "Share a sketch or a photo. Our designers in India turn it into a ring made only for you." },
+    { "type": "text", "id": "tile_button", "label": "Button label", "default": "Start Designing" },
+    { "type": "url", "id": "tile_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "shape",
+      "name": "Shape",
+      "settings": [
+        { "type": "select", "id": "shape", "label": "Shape", "options": [
+          { "value": "Round", "label": "Round" }, { "value": "Oval", "label": "Oval" }, { "value": "Emerald", "label": "Emerald" },
+          { "value": "Pear", "label": "Pear" }, { "value": "Cushion", "label": "Cushion" }, { "value": "Elongated Cushion", "label": "Elongated cushion" },
+          { "value": "Princess", "label": "Princess" }, { "value": "Radiant", "label": "Radiant" }, { "value": "Marquise", "label": "Marquise" },
+          { "value": "Asscher", "label": "Asscher" }, { "value": "Heart", "label": "Heart" }
+        ], "default": "Round" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Leave blank to use the shape name" },
+        { "type": "url", "id": "link", "label": "Custom link", "info": "Optional. Overrides the automatic filter link." }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Moonarth ring grid" }]
+}
+{% endschema %}

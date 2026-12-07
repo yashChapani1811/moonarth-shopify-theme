@@ -1,0 +1,51 @@
+{%- assign s = section.settings -%}
+{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+<section class="mn mn-section mn-guides">
+  <div class="mn-wrap">
+    <div class="mn-head mn-center">
+      {%- if s.eyebrow != blank -%}<span class="mn-eyebrow mn-hide-mobile">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="mn-title">{{ s.heading }}</h2>
+    </div>
+    <div class="mn-guides__row">
+      {%- for block in section.blocks -%}
+        <a class="mn-guide" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+          {%- case block.settings.icon -%}
+            {%- when 'ring' -%}
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>
+            {%- when 'sparkle' -%}
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg>
+            {%- else -%}
+              {% render 'mn-icon', name: 'diamond', size: 36 %}
+          {%- endcase -%}
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+          <span class="mn-guide__cta">{{ block.settings.cta }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth guides",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Need help choosing?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Guides to Find the One" }
+  ],
+  "blocks": [
+    {
+      "type": "guide",
+      "name": "Guide",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "ring", "label": "Ring" }, { "value": "diamond", "label": "Diamond" }, { "value": "sparkle", "label": "Sparkle" } ], "default": "diamond" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Guide title" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "cta", "label": "Link label", "default": "Learn more" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Moonarth guides" }]
+}
+{% endschema %}

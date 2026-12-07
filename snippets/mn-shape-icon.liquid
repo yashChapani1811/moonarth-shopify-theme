@@ -1,0 +1,33 @@
+{%- comment -%}
+  Diamond shape outline, seen from above. Params: shape (name), size
+{%- endcomment -%}
+{%- liquid
+  assign key = shape | downcase | strip
+  case key
+    when 'round'
+      assign d = 'M7 20a13 13 0 1 0 26 0a13 13 0 1 0-26 0z'
+    when 'oval'
+      assign d = 'M11 20a9 14 0 1 0 18 0a9 14 0 1 0-18 0z'
+    when 'emerald'
+      assign d = 'M14 5h12l4 4v22l-4 4H14l-4-4V9zM14 9h12v22H14z'
+    when 'pear'
+      assign d = 'M20 5c5 7 10 13 10 20a10 10 0 0 1-20 0c0-7 5-13 10-20z'
+    when 'cushion'
+      assign d = 'M12 8h16q4 0 4 4v16q0 4-4 4H12q-4 0-4-4V12q0-4 4-4z'
+    when 'elongated', 'elongated cushion'
+      assign d = 'M14 5h12q5 0 5 5v20q0 5-5 5H14q-5 0-5-5V10q0-5 5-5z'
+    when 'princess'
+      assign d = 'M8 8h24v24H8zM8 8l24 24M32 8L8 32'
+    when 'radiant'
+      assign d = 'M13 5h14l4 4v22l-4 4H13l-4-4V9zM13 5l7 15 7-15M13 35l7-15 7 15'
+    when 'marquise'
+      assign d = 'M20 4c8 6 8 26 0 32c-8-6-8-26 0-32z'
+    when 'asscher'
+      assign d = 'M14 8h12l6 6v12l-6 6H14l-6-6V14zM15 13h10v14H15z'
+    when 'heart'
+      assign d = 'M20 34S6 25 6 15a7 7 0 0 1 14-3a7 7 0 0 1 14 3c0 10-14 19-14 19z'
+    else
+      assign d = 'M7 20a13 13 0 1 0 26 0a13 13 0 1 0-26 0z'
+  endcase
+-%}
+<svg width="{{ size | default: 44 }}" height="{{ size | default: 44 }}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ d }}"/></svg>

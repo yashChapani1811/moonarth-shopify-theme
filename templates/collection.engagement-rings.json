@@ -1,0 +1,206 @@
+{
+  "sections": {
+    "banner": {
+      "type": "mn-collection-hero",
+      "settings": {
+        "eyebrow": "The Engagement Collection",
+        "heading": "",
+        "text": "Lab-grown diamond and moissanite rings in solid gold, designed in India and made to order for you. Choose a shape to begin.",
+        "text_mobile": "Lab-grown diamond and moissanite rings in solid gold, made to order for you."
+      }
+    },
+    "grid": {
+      "type": "mn-collection-grid",
+      "blocks": {
+        "shape_1": {
+          "type": "shape",
+          "settings": {
+            "shape": "Round"
+          }
+        },
+        "shape_2": {
+          "type": "shape",
+          "settings": {
+            "shape": "Oval"
+          }
+        },
+        "shape_3": {
+          "type": "shape",
+          "settings": {
+            "shape": "Emerald"
+          }
+        },
+        "shape_4": {
+          "type": "shape",
+          "settings": {
+            "shape": "Pear"
+          }
+        },
+        "shape_5": {
+          "type": "shape",
+          "settings": {
+            "shape": "Cushion"
+          }
+        },
+        "shape_6": {
+          "type": "shape",
+          "settings": {
+            "shape": "Elongated Cushion",
+            "label": "Elongated"
+          }
+        },
+        "shape_7": {
+          "type": "shape",
+          "settings": {
+            "shape": "Princess"
+          }
+        },
+        "shape_8": {
+          "type": "shape",
+          "settings": {
+            "shape": "Radiant"
+          }
+        },
+        "shape_9": {
+          "type": "shape",
+          "settings": {
+            "shape": "Marquise"
+          }
+        },
+        "shape_10": {
+          "type": "shape",
+          "settings": {
+            "shape": "Asscher"
+          }
+        }
+      },
+      "block_order": [
+        "shape_1",
+        "shape_2",
+        "shape_3",
+        "shape_4",
+        "shape_5",
+        "shape_6",
+        "shape_7",
+        "shape_8",
+        "shape_9",
+        "shape_10"
+      ],
+      "settings": {
+        "show_shapes": true,
+        "shapes_heading": "Shop by shape",
+        "per_page": 12,
+        "item_singular": "ring",
+        "item_plural": "rings",
+        "load_more_label": "Load More Rings",
+        "filter_heading": "Filter",
+        "filter_heading_mobile": "Filter & Sort",
+        "open_filters": 5,
+        "apply_label": "Show Rings",
+        "show_tile": true,
+        "tile_position": 5,
+        "tile_position_mobile": 6,
+        "tile_eyebrow": "Custom design",
+        "tile_heading": "Can't find the one? Design your own.",
+        "tile_heading_mobile": "Can't find the one?",
+        "tile_text": "Share a sketch or a photo. Our designers in India turn it into a ring made only for you.",
+        "tile_button": "Start Designing",
+        "tile_link": "/pages/custom-design"
+      }
+    },
+    "guides": {
+      "type": "mn-guides",
+      "settings": {
+        "eyebrow": "Need help choosing?",
+        "heading": "Guides to Find the One"
+      },
+      "blocks": {
+        "g1": {
+          "type": "guide",
+          "settings": {
+            "icon": "ring",
+            "title": "Ring Size Guide",
+            "text": "Find her size at home with a printable sizer or a ring she already wears.",
+            "cta": "Find your size",
+            "link": "/pages/ring-size-guide"
+          }
+        },
+        "g2": {
+          "type": "guide",
+          "settings": {
+            "icon": "diamond",
+            "title": "Lab-Grown Diamonds",
+            "text": "Real diamonds with the same sparkle and hardness, grown in a lab.",
+            "cta": "Learn about diamonds",
+            "link": "/pages/lab-grown-diamonds"
+          }
+        },
+        "g3": {
+          "type": "guide",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Moissanite",
+            "text": "Brilliant, durable and a beautiful choice for every day.",
+            "cta": "Discover moissanite",
+            "link": "/pages/moissanite"
+          }
+        }
+      },
+      "block_order": [
+        "g1",
+        "g2",
+        "g3"
+      ]
+    },
+    "faq": {
+      "type": "mn-faq",
+      "settings": {
+        "heading": "Engagement Ring FAQs",
+        "button_label": "View All FAQs",
+        "button_link": "/pages/faq"
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take to make my ring?",
+            "answer": "<p>Every ring is made to order in 7–14 days, then shipped to you free and fully insured, anywhere in the world.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Are lab-grown diamonds real diamonds?",
+            "answer": "<p>Yes. Lab-grown diamonds are chemically, physically and optically the same as mined diamonds. The only difference is where they were formed.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Should I choose a diamond or moissanite?",
+            "answer": "<p>Diamonds are the hardest gemstone and have a classic white sparkle. Moissanite is nearly as hard, shows more rainbow fire and costs less. Both are made to last a lifetime.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What if I don’t know her ring size?",
+            "answer": "<p>Use our Ring Size Guide to measure at home. [YOUR RESIZING POLICY]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
+    }
+  },
+  "order": [
+    "banner",
+    "grid",
+    "guides",
+    "faq"
+  ]
+}

@@ -1,0 +1,39 @@
+{%- assign s = section.settings -%}
+{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+<section class="mn mn-section mn-faq">
+  <div class="mn-wrap mn-faq__wrap">
+    <h2 class="mn-title mn-center mn-faq__title">{{ s.heading }}</h2>
+    <div class="mn-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="mn-faq__item" {{ block.shopify_attributes }}>
+          <summary><span>{{ block.settings.question }}</span><span class="mn-faq__plus" aria-hidden="true"></span></summary>
+          <div class="mn-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+    {%- if s.button_label != blank -%}
+      <div class="mn-center mn-faq__more mn-hide-mobile"><a class="mn-btn mn-btn--wine" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth FAQ",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Engagement Ring FAQs" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "View All FAQs" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Moonarth FAQ" }]
+}
+{% endschema %}

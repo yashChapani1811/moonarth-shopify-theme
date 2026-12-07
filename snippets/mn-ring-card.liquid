@@ -1,0 +1,73 @@
+{%- comment -%}
+  Collection ring card. Params: product
+  Metal swatches come from the product option named Metal, Colour or Color.
+{%- endcomment -%}
+{%- liquid
+  assign metal_opt = nil
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname contains 'metal' or oname contains 'colour' or oname contains 'color'
+      assign metal_opt = option
+      break
+    endif
+  endfor
+  assign sel_variant = product.selected_or_first_available_variant
+  assign img = sel_variant.featured_media | default: product.featured_media
+  assign badge = ''
+  if product.compare_at_price > product.price
+    assign badge = 'Sale'
+  elsif product.tags contains 'bestseller' or product.tags contains 'Bestseller'
+    assign badge = 'Bestseller'
+  elsif product.tags contains 'new' or product.tags contains 'New'
+    assign badge = 'New'
+  endif
+  assign subtitle = product.metafields.custom.subtitle.value | default: product.type
+-%}
+<article class="mn-ring" data-mn-card>
+  <a href="{{ sel_variant.url | default: product.url }}" class="mn-ring__media mn-media mn-ratio-11 mn-ph" data-mn-link>
+    {%- if img != blank -%}
+      {{ img | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 50vw', widths: '360, 540, 720, 900', alt: product.title, class: 'mn-ring__img' }}
+    {%- else -%}
+      {% render 'mn-ring-placeholder', size: 120 %}
+    {%- endif -%}
+    {%- if badge != '' -%}<span class="mn-ring__badge">{{ badge }}</span>{%- endif -%}
+  </a>
+  <div class="mn-ring__row">
+    <div class="mn-ring__swatches">
+      {%- if metal_opt -%}
+        {%- assign midx = metal_opt.position | minus: 1 -%}
+        {%- assign sel_metal = sel_variant.options[midx] -%}
+        {%- for value in metal_opt.values limit: 4 -%}
+          {%- liquid
+            assign vl = value.name | downcase
+            assign hex = value.swatch.color | default: '#DDC8B3'
+            if vl contains 'yellow'
+              assign hex = '#E3C27A'
+            elsif vl contains 'rose'
+              assign hex = '#E7B9A4'
+            elsif vl contains 'white'
+              assign hex = '#E5E4E2'
+            elsif vl contains 'platinum'
+              assign hex = '#D9D9D6'
+            endif
+            assign v = value.variant | default: sel_variant
+            assign vimg = v.featured_media | default: product.featured_media
+            assign is_on = false
+            if value.name == sel_metal
+              assign is_on = true
+            endif
+          -%}
+          <button type="button" class="mn-ring__swatch" aria-label="{{ value.name | escape }}" aria-pressed="{{ is_on }}" data-mn-swatch data-url="{{ v.url | default: product.url }}"{% if vimg != blank %} data-img="{{ vimg | image_url: width: 900 }}"{% endif %}>
+            <span style="background: {{ hex }};"></span>
+          </button>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <button type="button" class="mn-ring__wish" aria-label="Add {{ product.title | escape }} to wishlist" aria-pressed="false" data-mn-wish="{{ product.handle }}">
+      {% render 'mn-icon', name: 'heart', size: 20 %}
+    </button>
+  </div>
+  <h3 class="mn-ring__name"><a href="{{ sel_variant.url | default: product.url }}" data-mn-link>{{ product.title }}</a></h3>
+  {%- if subtitle != blank -%}<div class="mn-ring__sub">{{ subtitle }}</div>{%- endif -%}
+  <div class="mn-ring__price">{% if product.price_varies %}From {% endif %}{{ product.price_min | money }}</div>
+</article>
