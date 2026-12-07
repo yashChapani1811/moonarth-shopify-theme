@@ -177,14 +177,14 @@
                     {%- when 'price_range' -%}
                       <div class="mn-facet__price">
                         <label>Min
-                          <input type="number" inputmode="numeric" name="{{ f.min_value.param_name }}" min="0" max="{{ f.range_max | money_without_currency | remove: ',' }}"
-                            {% if f.min_value.value %}value="{{ f.min_value.value | money_without_currency | remove: ',' }}"{% endif %}
+                          <input type="number" inputmode="numeric" name="{{ f.min_value.param_name }}" min="0" max="{{ f.range_max | divided_by: 100 }}"
+                            {% if f.min_value.value %}value="{{ f.min_value.value | divided_by: 100 }}"{% endif %}
                             placeholder="{{ cart.currency.symbol }}0">
                         </label>
                         <label>Max
-                          <input type="number" inputmode="numeric" name="{{ f.max_value.param_name }}" min="0" max="{{ f.range_max | money_without_currency | remove: ',' }}"
-                            {% if f.max_value.value %}value="{{ f.max_value.value | money_without_currency | remove: ',' }}"{% endif %}
-                            placeholder="{{ cart.currency.symbol }}{{ f.range_max | money_without_currency | remove: ',' }}">
+                          <input type="number" inputmode="numeric" name="{{ f.max_value.param_name }}" min="0" max="{{ f.range_max | divided_by: 100 }}"
+                            {% if f.max_value.value %}value="{{ f.max_value.value | divided_by: 100 }}"{% endif %}
+                            placeholder="{{ cart.currency.symbol }}{{ f.range_max | divided_by: 100 }}">
                         </label>
                       </div>
                     {%- else -%}
