@@ -1,0 +1,35 @@
+{%- comment -%}
+  SEO text block. Shows the collection description written in
+  Shopify admin (Products > Collections > Description), so every
+  collection that uses this template gets its own SEO copy.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- assign body = collection.description -%}
+{%- if body == blank -%}{%- assign body = s.fallback -%}{%- endif -%}
+{%- if body != blank -%}
+{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+<section class="mn mn-section mn-cseo">
+  <div class="mn-wrap mn-cseo__wrap">
+    <div class="mn-cseo__body{% if s.collapse %} is-collapsed{% endif %}" id="mn-cseo-{{ section.id }}">
+      {{ body }}
+    </div>
+    {%- if s.collapse -%}
+      <button type="button" class="mn-cseo__toggle" aria-expanded="false" aria-controls="mn-cseo-{{ section.id }}"
+        onclick="var b=document.getElementById('mn-cseo-{{ section.id }}');var o=b.classList.toggle('is-collapsed');this.setAttribute('aria-expanded',!o);this.textContent=o?'{{ s.more_label | escape }}':'{{ s.less_label | escape }}';">{{ s.more_label }}</button>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Moonarth collection text",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the collection description from Shopify admin. Write it there so each collection has its own text." },
+    { "type": "checkbox", "id": "collapse", "label": "Show the first part with a Read more button", "default": true },
+    { "type": "text", "id": "more_label", "label": "Read more label", "default": "Read more" },
+    { "type": "text", "id": "less_label", "label": "Read less label", "default": "Read less" },
+    { "type": "richtext", "id": "fallback", "label": "Text if the collection has no description" }
+  ],
+  "presets": [{ "name": "Moonarth collection text" }]
+}
+{% endschema %}

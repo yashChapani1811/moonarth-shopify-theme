@@ -5,7 +5,7 @@
       "settings": {
         "eyebrow": "The Engagement Collection",
         "heading": "",
-        "text": "Lab-grown diamond and moissanite rings in solid gold, designed in India and made to order for you. Choose a shape to begin.",
+        "text": "Lab-grown diamond and moissanite engagement rings in solid 14K gold, designed in India and made to order for you. Choose a shape to begin.",
         "text_mobile": "Lab-grown diamond and moissanite rings in solid gold, made to order for you."
       }
     },
@@ -157,35 +157,64 @@
       "settings": {
         "heading": "Engagement Ring FAQs",
         "button_label": "View All FAQs",
-        "button_link": "/pages/faq"
+        "button_link": "/pages/faq",
+        "faq_schema": true
       },
       "blocks": {
         "q1": {
           "type": "question",
           "settings": {
-            "question": "How long does it take to make my ring?",
-            "answer": "<p>Every ring is made to order in 7–14 days, then shipped to you free and fully insured, anywhere in the world.</p>"
+            "question": "How long does it take to make my engagement ring?",
+            "answer": "<p>Every Moonarth ring is made to order in 7 to 14 days. Once it is finished, we ship it to you anywhere in the world.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "Are lab-grown diamonds real diamonds?",
-            "answer": "<p>Yes. Lab-grown diamonds are chemically, physically and optically the same as mined diamonds. The only difference is where they were formed.</p>"
+            "answer": "<p>Yes. Lab-grown diamonds are chemically, physically and optically the same as mined diamonds. They have the same hardness and sparkle. The only difference is that they are grown in a lab instead of mined from the ground.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "Should I choose a diamond or moissanite?",
-            "answer": "<p>Diamonds are the hardest gemstone and have a classic white sparkle. Moissanite is nearly as hard, shows more rainbow fire and costs less. Both are made to last a lifetime.</p>"
+            "question": "Should I choose a lab-grown diamond or moissanite?",
+            "answer": "<p>A lab-grown diamond is the hardest gemstone and has a classic white sparkle. Moissanite is nearly as hard, shows more rainbow fire and costs less, so you can choose a larger stone. Both are made to last a lifetime.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
+            "question": "Which metals can I choose?",
+            "answer": "<p>Every engagement ring is made in solid 14K gold. You can choose yellow gold, white gold or rose gold on each design.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Which diamond shape is right for me?",
+            "answer": "<p>Round brilliant gives the most sparkle. Oval, pear and marquise look larger for their carat weight and make the finger look longer. Emerald and Asscher cuts have a calm, elegant shine. Use the shape buttons above to see every ring in the shape you love.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
             "question": "What if I don’t know her ring size?",
-            "answer": "<p>Use our Ring Size Guide to measure at home. [YOUR RESIZING POLICY]</p>"
+            "answer": "<p>Use our Ring Size Guide to measure at home with a printable sizer or a ring she already wears. If you are still unsure, contact us before you order and we will help you choose.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship engagement rings worldwide?",
+            "answer": "<p>Yes. Moonarth rings are designed in India and shipped worldwide. See our Shipping &amp; Returns page for delivery times and costs to your country.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "Can I design my own engagement ring?",
+            "answer": "<p>Yes. Send us a sketch or a photo of a ring you love, and our designers in India will create a ring made only for you.</p>"
           }
         }
       },
@@ -193,14 +222,27 @@
         "q1",
         "q2",
         "q3",
-        "q4"
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8"
       ]
+    },
+    "seo": {
+      "type": "mn-collection-seo",
+      "settings": {
+        "collapse": true,
+        "more_label": "Read more",
+        "less_label": "Read less"
+      }
     }
   },
   "order": [
     "banner",
     "grid",
     "guides",
+    "seo",
     "faq"
   ]
 }
