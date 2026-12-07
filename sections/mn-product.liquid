@@ -1,0 +1,372 @@
+{%- comment -%}
+  Moonarth ring product page (design V1.0.1, tab 3).
+  Options are matched by name: Metal / Colour, Carat, and Size. Any other option shows as buttons.
+  Without a Size option, the ring size is asked as a line item property.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign current = product.selected_or_first_available_variant
+  assign metal_i = -1
+  assign carat_i = -1
+  assign size_i = -1
+  for option in product.options_with_values
+    assign oname = option.name | downcase
+    if oname contains 'metal' or oname contains 'colour' or oname contains 'color'
+      assign metal_i = forloop.index0
+    elsif oname contains 'carat' or oname == 'ct' or oname contains 'stone size'
+      assign carat_i = forloop.index0
+    elsif oname contains 'size'
+      assign size_i = forloop.index0
+    endif
+  endfor
+
+  assign badge = ''
+  if product.compare_at_price > product.price
+    assign badge = 'Sale'
+  elsif product.tags contains 'bestseller' or product.tags contains 'Bestseller'
+    assign badge = 'Bestseller'
+  elsif product.tags contains 'new' or product.tags contains 'New'
+    assign badge = 'New'
+  endif
+
+  assign subtitle = product.metafields.custom.subtitle.value | default: product.type
+
+  assign shape = product.metafields.custom.shape.value
+  if shape == blank
+    assign shape_list = 'Round,Oval,Emerald,Pear,Cushion,Elongated Cushion,Princess,Radiant,Marquise,Asscher,Heart' | split: ','
+    for sh in shape_list
+      assign sh_h = sh | handleize
+      for tag in product.tags
+        assign th = tag | handleize
+        if th == sh_h
+          assign shape = sh
+        endif
+      endfor
+    endfor
+  endif
+
+  assign stone = product.metafields.custom.stone.value
+  if stone == blank
+    for tag in product.tags
+      assign th = tag | handleize
+      if th == 'lab-grown-diamond' or th == 'lab-diamond' or th == 'lab-grown'
+        assign stone = 'Lab-grown diamond'
+      elsif th == 'moissanite'
+        assign stone = 'Moissanite'
+      endif
+    endfor
+  endif
+
+  assign setting = product.metafields.custom.setting.value
+  if setting == blank
+    assign setting_list = 'solitaire,halo,hidden-halo,pave,three-stone,trilogy,vintage,bezel,cathedral,toi-et-moi,cluster' | split: ','
+    for st in setting_list
+      for tag in product.tags
+        assign th = tag | handleize
+        if th == st
+          assign setting = tag | replace: '-', ' ' | capitalize
+        endif
+      endfor
+    endfor
+  endif
+
+  assign band_width = product.metafields.custom.band_width.value
+  assign certificate = product.metafields.custom.certificate.value
+
+  assign crumb_col = collection
+  if crumb_col == blank and s.collection != blank
+    assign crumb_col = s.collection
+  endif
+  assign shapes_url = s.shapes_link | default: crumb_col.url | default: routes.all_products_collection_url
+
+  assign first_media = current.featured_media | default: product.featured_media
+  assign media_count = product.media.size
+-%}
+{{ 'mn-product.css' | asset_url | stylesheet_tag }}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
+<div class="mnpd" data-mnpd data-section="{{ section.id }}" data-url="{{ product.url }}">
+  <nav class="mnpd-crumbs mnp-wrap" aria-label="Breadcrumb">
+    <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>
+    {%- if crumb_col != blank -%}<a href="{{ crumb_col.url }}">{{ crumb_col.title }}</a><span aria-hidden="true">/</span>{%- endif -%}
+    <span aria-current="page">{{ product.title }}</span>
+  </nav>
+
+  <section class="mnpd-main mnp-wrap">
+    {%- comment -%} Gallery {%- endcomment -%}
+    <div class="mnpd-gallery">
+      <div class="mnpd-thumbs" role="group" aria-label="Product photos">
+        {%- if media_count > 0 -%}
+          {%- for media in product.media limit: 8 -%}
+            <button type="button" class="mnpd-thumb mnp-ph" data-mnpd-thumb="{{ media.id }}" aria-label="Show photo {{ forloop.index }} of {{ media_count | at_most: 8 }}" aria-pressed="{% if media.id == first_media.id %}true{% else %}false{% endif %}">
+              {{ media.preview_image | image_url: width: 200 | image_tag: loading: 'lazy', alt: '', widths: '100, 200' }}
+            </button>
+          {%- endfor -%}
+        {%- else -%}
+          {%- assign views = 'Front|M12 15a5 5 0 1 0 0.01 0zM9 7l2-3h2l2 3-3 4z,Top view|M12 4a5 7 0 1 0 0.01 0zM12 7l2 4-2 4-2-4z,Side profile|M3 14h18M6 14l3-6h6l3 6M9 8l3 6 3-6,On hand|M8 21V11a2 2 0 0 1 4 0v-6a2 2 0 0 1 4 0v10M12 11v-1M16 13a2 2 0 0 1 4 0v3a5 5 0 0 1-5 5h-3,360° video|M12 4a8 8 0 1 0 8 8M20 4v4h-4M10 9l5 3-5 3z' | split: ',' -%}
+          {%- for v in views -%}
+            {%- assign vp = v | split: '|' -%}
+            <button type="button" class="mnpd-thumb mnp-ph" data-mnpd-ph="{{ vp[0] }}" aria-label="Show {{ vp[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#B8936A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ vp[1] }}"/></svg>
+            </button>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <div class="mnpd-stage">
+        <div class="mnpd-hero mnp-ph" data-mnpd-hero>
+          {%- if media_count > 0 -%}
+            {%- for media in product.media limit: 8 -%}
+              <div class="mnpd-slide{% if media.id == first_media.id %} is-on{% endif %}" data-mnpd-slide="{{ media.id }}">
+                {%- if forloop.index == 1 or media.id == first_media.id -%}
+                  {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 55vw, 100vw', widths: '400, 600, 800, 1000, 1200, 1400', alt: media.alt | default: product.title }}
+                {%- else -%}
+                  {{ media.preview_image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 55vw, 100vw', widths: '400, 600, 800, 1000, 1200, 1400', alt: media.alt | default: product.title }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          {%- else -%}
+            <svg class="mnpd-hero__art" width="220" height="220" viewBox="0 0 120 120" fill="none" stroke="#B8936A" stroke-width="1.2" aria-hidden="true"><circle cx="60" cy="76" r="28"/><path d="M46 44a14 10 0 1 0 28 0a14 10 0 1 0-28 0z"/><path d="M52 52l8 10 8-10"/></svg>
+            <span class="mnpd-hero__label">Photo · <span data-mnpd-view>Front</span> · <span data-mnpd-metal-name>{% if metal_i > -1 %}{{ current.options[metal_i] }}{% endif %}</span></span>
+          {%- endif -%}
+          {%- if badge != '' -%}<span class="mnpd-badge">{{ badge }}</span>{%- endif -%}
+          <button type="button" class="mnpd-heart" aria-label="Add {{ product.title | escape }} to wishlist" aria-pressed="false" data-mn-wish="{{ product.handle }}">{% render 'mn-icon', name: 'heart', size: 22 %}</button>
+          {%- assign dots = media_count | at_most: 8 -%}{%- if dots == 0 -%}{%- assign dots = 5 -%}{%- endif -%}
+          {%- if dots > 1 -%}
+            <div class="mnpd-dots" aria-hidden="true">
+              {%- for i in (1..dots) -%}<span class="{% if forloop.first %}is-on{% endif %}"></span>{%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="mnpd-duo">
+          {%- for i in (1..2) -%}
+            {%- assign m = product.media[i] -%}
+            {%- if m -%}
+              <div class="mnpd-duo__item mnp-img">{{ m.preview_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 27vw, 50vw', widths: '400, 600, 900', alt: m.alt | default: product.title }}</div>
+            {%- elsif media_count == 0 -%}
+              <div class="mnpd-duo__item mnp-ph"><span class="mnp-ph__label">{% if i == 1 %}Photo · On hand{% else %}Photo · Side profile{% endif %}</span></div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="mnpd-rail" role="group" aria-label="Product photos">
+        {%- if media_count > 0 -%}
+          {%- for media in product.media limit: 8 -%}
+            <button type="button" class="mnpd-thumb mnp-ph" data-mnpd-thumb="{{ media.id }}" aria-label="Show photo {{ forloop.index }}" aria-pressed="{% if media.id == first_media.id %}true{% else %}false{% endif %}">{{ media.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}</button>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for v in views -%}
+            {%- assign vp = v | split: '|' -%}
+            <button type="button" class="mnpd-thumb mnp-ph" data-mnpd-ph="{{ vp[0] }}" aria-label="Show {{ vp[0] }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B8936A" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ vp[1] }}"/></svg></button>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- comment -%} Details {%- endcomment -%}
+    <div class="mnpd-info">
+      <div class="mnpd-head">
+        {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        <h1 class="mnpd-title">{{ product.title }}</h1>
+        {%- if subtitle != blank -%}<p class="mnpd-sub">{{ subtitle }}</p>{%- endif -%}
+      </div>
+
+      <div class="mnpd-pricebar">
+        <span class="mnpd-price" data-mnpd-price>{{ current.price | money }}</span>
+        {%- if current.compare_at_price > current.price -%}<s class="mnpd-compare" data-mnpd-compare>{{ current.compare_at_price | money }}</s>{%- endif -%}
+        {%- if s.lead_time != blank -%}<span class="mnpd-lead"><span class="mnp-hide-m">{{ s.lead_time }}</span><span class="mnp-show-m">{{ s.lead_time_mobile | default: s.lead_time }}</span></span>{%- endif -%}
+      </div>
+
+      {%- if shape != blank -%}
+        <div class="mnpd-shape">
+          <div class="mnpd-shape__l">
+            <span class="mnpd-label">Shape</span>
+            <span class="mnpd-chip">{% render 'mn-shape-icon', shape: shape, size: 20 %}{{ shape }}</span>
+          </div>
+          <a class="mnpd-ulink" href="{{ shapes_url }}"><span class="mnp-hide-m">See other shapes</span><span class="mnp-show-m">Other shapes</span></a>
+        </div>
+      {%- endif -%}
+
+      {%- form 'product', product, id: 'mnpd-form', class: 'mnpd-form', data-mnpd-form: '' -%}
+        <input type="hidden" name="id" value="{{ current.id }}" data-mnpd-id>
+
+        {%- for option in product.options_with_values -%}
+          {%- assign oi = forloop.index0 -%}
+          {%- if oi == size_i -%}{%- continue -%}{%- endif -%}
+          <fieldset class="mnpd-opt{% if oi == carat_i %} mnpd-opt--carat{% elsif oi == metal_i %} mnpd-opt--metal{% endif %}" data-mnpd-option="{{ oi }}">
+            <legend class="mnpd-label">{{ option.name }}: <span class="mnpd-legend-v" data-mnpd-legend="{{ oi }}">{{ option.selected_value }}</span></legend>
+            <div class="mnpd-opt__grid">
+              {%- for value in option.values -%}
+                {%- liquid
+                  assign vname = value.name | default: value
+                  assign is_on = false
+                  if vname == current.options[oi]
+                    assign is_on = true
+                  endif
+                  assign vl = vname | downcase
+                  assign hex = value.swatch.color | default: '#DDC8B3'
+                  if vl contains 'yellow'
+                    assign hex = '#E3C27A'
+                  elsif vl contains 'rose'
+                    assign hex = '#E7B9A4'
+                  elsif vl contains 'white'
+                    assign hex = '#E5E4E2'
+                  elsif vl contains 'platinum'
+                    assign hex = '#D9D9D6'
+                  endif
+                  assign short = vname | remove: '14K ' | remove: '18K ' | remove: '9K ' | remove: ' Gold' | remove: '14k ' | remove: '18k ' | remove: ' gold'
+                -%}
+                <button type="button" class="mnpd-btn" aria-pressed="{{ is_on }}" data-mnpd-value="{{ vname | escape }}" aria-label="{{ vname | escape }}">
+                  {%- if oi == metal_i -%}
+                    <span class="mnpd-swatch" style="background: {{ hex }};"></span><span>{{ short }}</span>
+                  {%- elsif oi == carat_i -%}
+                    <span class="mnpd-btn__main">{{ vname }}</span><span class="mnpd-btn__price" data-mnpd-carat-price="{{ vname | escape }}"></span>
+                  {%- else -%}
+                    <span>{{ vname }}</span>
+                  {%- endif -%}
+                </button>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+
+        <div class="mnpd-size">
+          <div class="mnpd-size__top">
+            <label class="mnpd-label" for="mnpd-size-{{ section.id }}">Ring size</label>
+            {%- if s.size_guide_link != blank -%}<a class="mnpd-ulink" href="{{ s.size_guide_link }}">Size guide</a>{%- endif -%}
+          </div>
+          {%- if size_i > -1 -%}
+            {%- assign size_opt = product.options_with_values[size_i] -%}
+            <select id="mnpd-size-{{ section.id }}" class="mnpd-select" data-mnpd-size-option="{{ size_i }}">
+              {%- for value in size_opt.values -%}
+                {%- assign vname = value.name | default: value -%}
+                <option value="{{ vname | escape }}"{% if vname == current.options[size_i] %} selected{% endif %}>{{ vname }}</option>
+              {%- endfor -%}
+            </select>
+          {%- else -%}
+            {%- assign sizes = s.ring_sizes | newline_to_br | split: '<br />' -%}
+            <select id="mnpd-size-{{ section.id }}" class="mnpd-select" name="properties[Ring size]" required data-mnpd-size-prop>
+              <option value="">Select your size</option>
+              {%- for sz in sizes -%}{%- assign szs = sz | strip -%}{%- if szs != blank -%}<option value="{{ szs | escape }}">{{ szs }}</option>{%- endif -%}{%- endfor -%}
+              {%- if s.unknown_size != blank -%}<option value="{{ s.unknown_size | escape }}">{{ s.unknown_size }}</option>{%- endif -%}
+            </select>
+          {%- endif -%}
+          <p class="mnpd-error" data-mnpd-size-error hidden>Please choose a ring size.</p>
+        </div>
+
+        <div class="mnpd-cta">
+          <button type="submit" class="mn-btn mn-btn--wine mnpd-add" data-mnpd-add{% unless current.available %} disabled{% endunless %}>
+            <span data-mnpd-add-label>{% if current.available %}Add to Cart · {{ current.price | money }}{% else %}Sold out{% endif %}</span>
+          </button>
+          <button type="button" class="mnpd-wish mnp-hide-m" aria-label="Add {{ product.title | escape }} to wishlist" aria-pressed="false" data-mn-wish="{{ product.handle }}">{% render 'mn-icon', name: 'heart', size: 22 %}</button>
+        </div>
+        <button type="button" class="mn-btn mn-btn--line mnpd-wish-m mnp-show-m" aria-pressed="false" data-mn-wish="{{ product.handle }}">{% render 'mn-icon', name: 'heart', size: 18 %}<span>Add to Wishlist</span></button>
+        {%- if s.consult_label != blank -%}<a class="mnpd-consult" href="{{ s.consult_link | default: '#' }}">{{ s.consult_label }}</a>{%- endif -%}
+      {%- endform -%}
+
+      {%- assign trust = section.blocks | where: 'type', 'trust' -%}
+      {%- if trust.size > 0 -%}
+        <div class="mnpd-trust">
+          {%- for block in trust -%}
+            <div class="mnpd-trust__item" {{ block.shopify_attributes }}>{%- render 'mn-line-icon', name: block.settings.icon, size: 26 -%}<span>{{ block.settings.text }}</span></div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      <div class="mnpd-acc">
+        <details open>
+          <summary>{{ s.details_title }}<span class="mnpd-acc__icon" aria-hidden="true"></span></summary>
+          <dl class="mnpd-spec">
+            {%- if shape != blank -%}<dt>Shape</dt><dd>{{ shape }}</dd>{%- endif -%}
+            {%- if stone != blank -%}<dt>Stone</dt><dd>{{ stone }}</dd>{%- endif -%}
+            {%- if carat_i > -1 -%}<dt>Carat</dt><dd data-mnpd-legend="{{ carat_i }}">{{ current.options[carat_i] }}</dd>{%- endif -%}
+            {%- if metal_i > -1 -%}<dt>Metal</dt><dd>Solid <span data-mnpd-legend="{{ metal_i }}">{{ current.options[metal_i] }}</span></dd>{%- endif -%}
+            {%- if setting != blank -%}<dt>Setting</dt><dd>{{ setting }}</dd>{%- endif -%}
+            {%- if band_width != blank -%}<dt>Band width</dt><dd>{{ band_width }}{% unless band_width contains 'mm' %} mm{% endunless %}</dd>{%- endif -%}
+            {%- if certificate != blank -%}<dt>Certificate</dt><dd>{{ certificate }}</dd>{%- endif -%}
+          </dl>
+        </details>
+        {%- if product.description != blank -%}
+          <details>
+            <summary>Description<span class="mnpd-acc__icon" aria-hidden="true"></span></summary>
+            <div class="mnpd-acc__body rte">{{ product.description }}</div>
+          </details>
+        {%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'accordion' -%}
+            <details {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }}<span class="mnpd-acc__icon" aria-hidden="true"></span></summary>
+              <div class="mnpd-acc__body rte">{{ block.settings.content }}{% if block.settings.page != blank %}{{ block.settings.page.content }}{% endif %}</div>
+            </details>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} Mobile sticky Add to Cart {%- endcomment -%}
+  <div class="mnpd-sticky" data-mnpd-sticky aria-hidden="true">
+    <div class="mnpd-sticky__row">
+      <div class="mnpd-sticky__img mnp-ph">
+        {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}<svg width="28" height="28" viewBox="0 0 120 120" fill="none" stroke="#B8936A" stroke-width="3" aria-hidden="true"><circle cx="60" cy="76" r="28"/><path d="M46 44a14 10 0 1 0 28 0a14 10 0 1 0-28 0z"/></svg>{%- endif -%}
+      </div>
+      <div class="mnpd-sticky__txt">
+        <div class="mnpd-sticky__name">{{ product.title }}</div>
+        <div class="mnpd-sticky__sum" data-mnpd-summary>{{ current.title | replace: ' / ', ' · ' }}</div>
+      </div>
+      <span class="mnpd-sticky__price" data-mnpd-price>{{ current.price | money }}</span>
+    </div>
+    <button type="button" class="mn-btn mn-btn--wine mnpd-sticky__btn" data-mnpd-sticky-add tabindex="-1"{% unless current.available %} disabled{% endunless %}>Add to Cart</button>
+  </div>
+
+  <script type="application/json" data-mnpd-json>
+    {
+      "options": {{ product.options | json }},
+      "sizeIndex": {{ size_i }},
+      "metalIndex": {{ metal_i }},
+      "caratIndex": {{ carat_i }},
+      "variants": [
+        {%- for v in product.variants -%}
+          {"id": {{ v.id }}, "options": {{ v.options | json }}, "available": {{ v.available | json }}, "price": {{ v.price | money | json }}, "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %}, "media": {{ v.featured_media.id | default: 'null' }}, "title": {{ v.title | json }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<script src="{{ 'mn-product.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Moonarth ring details",
+  "class": "mnpd-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above the name", "default": "Engagement Ring" },
+    { "type": "collection", "id": "collection", "label": "Breadcrumb collection", "info": "Used when the ring is opened outside a collection" },
+    { "type": "url", "id": "shapes_link", "label": "\"See other shapes\" link" },
+    { "type": "text", "id": "lead_time", "label": "Delivery note", "default": "Made to order · Ships in 7–14 days" },
+    { "type": "text", "id": "lead_time_mobile", "label": "Delivery note on mobile", "default": "Made to order · 7–14 days" },
+    { "type": "header", "content": "Ring size" },
+    { "type": "textarea", "id": "ring_sizes", "label": "Ring sizes", "info": "One per line. Used when the product has no Size option", "default": "US 3 · UK F\nUS 3.5 · UK G\nUS 4 · UK H\nUS 4.5 · UK I\nUS 5 · UK J½\nUS 5.5 · UK K½\nUS 6 · UK L½\nUS 6.5 · UK M½\nUS 7 · UK N½\nUS 7.5 · UK O½\nUS 8 · UK P½\nUS 8.5 · UK Q½\nUS 9 · UK R½" },
+    { "type": "text", "id": "unknown_size", "label": "\"Don't know the size\" option", "default": "I don't know her size yet" },
+    { "type": "url", "id": "size_guide_link", "label": "Size guide link", "default": "/pages/ring-size-guide" },
+    { "type": "header", "content": "Help" },
+    { "type": "text", "id": "consult_label", "label": "Consultation link label", "default": "Book a virtual consultation" },
+    { "type": "url", "id": "consult_link", "label": "Consultation link" },
+    { "type": "text", "id": "details_title", "label": "Ring details heading", "default": "Your ring" }
+  ],
+  "blocks": [
+    { "type": "trust", "name": "Promise", "limit": 3, "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "options": [{ "value": "truck", "label": "Delivery truck" }, { "value": "clock", "label": "Clock" }, { "value": "diamond", "label": "Diamond" }, { "value": "shield", "label": "Shield" }, { "value": "certificate", "label": "Certificate" }, { "value": "return", "label": "Return" }, { "value": "globe", "label": "Globe" }], "default": "truck" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Free insured worldwide shipping" }
+    ] },
+    { "type": "accordion", "name": "Accordion", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Shipping & Returns" },
+      { "type": "richtext", "id": "content", "label": "Text" },
+      { "type": "page", "id": "page", "label": "Or show a page" }
+    ] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+{%- assign s = section.settings -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-shapes-sec{% if s.border_top %} mnp-border-t{% endif %}">
+  <div class="mnp-wrap">
+    <div class="mnp-head--split">
+      <div>{%- render 'mn-sec-head', s: s -%}</div>
+      {%- if s.link_label != blank -%}<a class="mnp-link" href="{{ s.link | default: routes.all_products_collection_url }}">{{ s.link_label }}</a>{%- endif -%}
+    </div>
+    <div class="mnp-shapes mnp-rail-m">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign url = block.settings.link
+          if url == blank
+            assign base = s.base_url | default: '/collections/engagement-rings'
+            assign tag = block.settings.tag | default: block.settings.shape | handleize
+            assign url = base | append: '/' | append: tag
+          endif
+        -%}
+        <a class="mnp-shape" href="{{ url }}" {{ block.shopify_attributes }}>
+          {%- render 'mn-shape-icon', shape: block.settings.shape, size: 52 -%}
+          <span class="mnp-shape__n">{{ block.settings.label | default: block.settings.shape }}</span>
+          {%- if block.settings.note != blank -%}<span class="mnp-shape__note">{{ block.settings.note }}</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth shop by shape",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Find your shape" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by Shape" },
+    { "type": "text", "id": "heading_mobile", "label": "Heading on mobile" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all engagement rings" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "text", "id": "base_url", "label": "Collection path for shape links", "default": "/collections/engagement-rings", "info": "Each shape opens this collection filtered by its tag" },
+    { "type": "checkbox", "id": "border_top", "label": "Line above section", "default": false }
+  ],
+  "blocks": [
+    { "type": "shape", "name": "Shape", "settings": [
+      { "type": "select", "id": "shape", "label": "Shape", "options": [
+        { "value": "Round", "label": "Round" }, { "value": "Oval", "label": "Oval" }, { "value": "Emerald", "label": "Emerald" }, { "value": "Pear", "label": "Pear" }, { "value": "Cushion", "label": "Cushion" }, { "value": "Elongated Cushion", "label": "Elongated cushion" }, { "value": "Princess", "label": "Princess" }, { "value": "Radiant", "label": "Radiant" }, { "value": "Marquise", "label": "Marquise" }, { "value": "Asscher", "label": "Asscher" }, { "value": "Heart", "label": "Heart" }
+      ], "default": "Round" },
+      { "type": "text", "id": "label", "label": "Label", "info": "Leave blank to use the shape name" },
+      { "type": "text", "id": "note", "label": "Short note", "default": "Most sparkle" },
+      { "type": "text", "id": "tag", "label": "Product tag to filter by", "default": "round" },
+      { "type": "url", "id": "link", "label": "Custom link", "info": "Overrides the tag filter" }
+    ] }
+  ],
+  "presets": [{ "name": "Moonarth shop by shape" }]
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+{%- assign s = section.settings -%}
+{%- assign pname = product.title | default: 'This ring' -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-stone mn-velvet">
+  <div class="mnp-wrap">
+    <div class="mnp-stone__row">
+      <div class="mnp-stone__copy">
+        {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        <h2 class="mnp-h2">{{ s.heading }}</h2>
+        {%- if s.text != blank -%}
+          <p class="mnp-stone__text{% if s.text_mobile != blank %} mnp-hide-m{% endif %}">{{ s.text | replace: '[ring]', pname }}</p>
+          {%- if s.text_mobile != blank -%}<p class="mnp-stone__text mnp-show-m">{{ s.text_mobile | replace: '[ring]', pname }}</p>{%- endif -%}
+        {%- endif -%}
+        {%- if s.button != blank -%}<a class="mn-btn mn-btn--cream" href="{{ s.button_link | default: '#' }}">{{ s.button }}</a>{%- endif -%}
+      </div>
+      <div class="mnp-stone__cards">
+        {%- for block in section.blocks -%}
+          <div class="mnp-stone__card" {{ block.shopify_attributes }}>
+            <h3>{{ block.settings.title }}</h3>
+            <p{% if block.settings.text_mobile != blank %} class="mnp-hide-m"{% endif %}>{{ block.settings.text }}</p>
+            {%- if block.settings.text_mobile != blank -%}<p class="mnp-show-m">{{ block.settings.text_mobile }}</p>{%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      {%- if s.button != blank -%}<a class="mn-btn mn-btn--cream mnp-stone__btn-m" href="{{ s.button_link | default: '#' }}">{{ s.button }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth stone choice",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Choose your stone" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Diamond or Moissanite?" },
+    { "type": "textarea", "id": "text", "label": "Text", "info": "Write [ring] to show the product name" },
+    { "type": "textarea", "id": "text_mobile", "label": "Text on mobile" },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Compare the stones" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Stone", "limit": 3, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Lab-Grown Diamond" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "textarea", "id": "text_mobile", "label": "Text on mobile" }
+    ] }
+  ],
+  "presets": [{ "name": "Moonarth stone choice", "blocks": [{ "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

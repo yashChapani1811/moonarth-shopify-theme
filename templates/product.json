@@ -1,103 +1,62 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "mn-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
-          "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
-          }
-        },
-        "title": {
-          "type": "title"
-        },
-        "price": {
-          "type": "price"
-        },
-        "variant_picker": {
-          "type": "variant_picker",
-          "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
-          }
-        },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
-          "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
-          }
-        },
-        "description": {
-          "type": "description"
-        },
-        "share": {
-          "type": "share",
-          "settings": {
-            "share_label": "Share"
-          }
-        }
+        "trust_1": { "type": "trust", "settings": { "icon": "truck", "text": "Free insured worldwide shipping" } },
+        "trust_2": { "type": "trust", "settings": { "icon": "clock", "text": "Made to order in 7–14 days" } },
+        "trust_3": { "type": "trust", "settings": { "icon": "diamond", "text": "Solid 14K gold" } },
+        "acc_ship": { "type": "accordion", "settings": { "title": "Shipping & Returns", "content": "<p>Free, fully insured shipping worldwide. Each ring is made to order in 7–14 days before it ships. [YOUR RETURNS POLICY]</p>" } },
+        "acc_care": { "type": "accordion", "settings": { "title": "Care", "content": "<p>Clean with warm water, mild soap and a soft brush. Take it off for the gym, swimming and housework, and store it on its own to avoid scratches.</p>" } }
       },
-      "block_order": [
-        "vendor",
-        "title",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description",
-        "share"
-      ],
+      "block_order": ["trust_1", "trust_2", "trust_3", "acc_ship", "acc_care"],
       "settings": {
-        "enable_sticky_info": true,
-        "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "stacked",
-        "media_size": "large",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "image_zoom": "lightbox",
-        "mobile_thumbnails": "hide",
-        "hide_variants": true,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 12
+        "eyebrow": "Engagement Ring",
+        "collection": "engagement-rings",
+        "shapes_link": "/collections/engagement-rings",
+        "lead_time": "Made to order · Ships in 7–14 days",
+        "lead_time_mobile": "Made to order · 7–14 days",
+        "unknown_size": "I don't know her size yet",
+        "size_guide_link": "/pages/ring-size-guide",
+        "consult_label": "Book a virtual consultation",
+        "consult_link": "/pages/contact",
+        "details_title": "Your ring"
       }
     },
-    "disclosures": {
-      "type": "disclosures",
+    "stone": {
+      "type": "mn-stone-band",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "title": "Lab-Grown Diamond", "text": "A real diamond, grown in a lab. The same hardness and classic white sparkle as a mined diamond.", "text_mobile": "A real diamond, grown in a lab, with a classic white sparkle." } },
+        "c2": { "type": "card", "settings": { "title": "Moissanite", "text": "Nearly as hard as diamond, with more rainbow fire, at a gentler price.", "text_mobile": "Nearly as hard as diamond, with more rainbow fire." } }
+      },
+      "block_order": ["c1", "c2"],
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 0
+        "eyebrow": "Choose your stone",
+        "heading": "Diamond or Moissanite?",
+        "text": "[ring] can be made with either stone. Both are made to last a lifetime. Our team can help you choose.",
+        "text_mobile": "[ring] can be made with either stone. Both are made to last a lifetime.",
+        "button": "Compare the stones",
+        "button_link": "/pages/moissanite#vs-diamond"
       }
     },
-    "related-products": {
-      "type": "related-products",
-      "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
-      }
+    "steps": {
+      "type": "mn-steps",
+      "blocks": {
+        "s1": { "type": "step", "settings": { "title": "Choose your ring", "text": "Pick your metal, carat and size. Our team can help you by chat or video call." } },
+        "s2": { "type": "step", "settings": { "title": "Crafted in India", "text": "Our jewellers set your stone and finish your ring by hand in 7–14 days." } },
+        "s3": { "type": "step", "settings": { "title": "Delivered to you", "text": "Your ring arrives free and fully insured, in a Moonarth box, anywhere in the world." } }
+      },
+      "block_order": ["s1", "s2", "s3"],
+      "settings": { "eyebrow": "Made to order", "heading": "From Our Bench to Your Hand", "heading_mobile": "From Our Bench to You" }
+    },
+    "reviews": {
+      "type": "mn-product-reviews",
+      "settings": { "heading": "Reviews", "button": "Write a review", "show_placeholder": true, "placeholder": "[REVIEWS APP WIDGET] · Star rating and customer reviews for this ring appear here." }
+    },
+    "related": {
+      "type": "mn-related",
+      "settings": { "heading": "You May Also Love", "limit": 4, "collection": "engagement-rings" }
     }
   },
-  "order": [
-    "main",
-    "disclosures",
-    "related-products"
-  ]
+  "order": ["main", "stone", "steps", "reviews", "related"]
 }

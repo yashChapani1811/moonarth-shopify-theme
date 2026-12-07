@@ -1,0 +1,595 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-guide-hero",
+      "settings": {
+        "crumb": "Lab-Grown Diamonds",
+        "eyebrow": "The Moonarth guide",
+        "heading": "Lab-Grown Diamonds",
+        "text": "Real diamonds, grown above ground. Each one has the same carbon crystal, hardness and fire as a mined diamond, is graded on the same 4Cs and comes with its own certificate. Here is everything you need to choose yours with confidence.",
+        "text_mobile": "Real diamonds, grown above ground. The same carbon crystal, hardness and fire as a mined diamond, graded on the same 4Cs and certified.",
+        "image_label": "Photo · Loose lab-grown diamond, macro",
+        "image_label_mobile": "Photo · Loose lab diamond, macro",
+        "art": "diamond",
+        "button_1": "Shop Engagement Rings",
+        "link_1": "/collections/engagement-rings",
+        "button_2": "Learn the 4Cs",
+        "link_2": "#four-cs"
+      }
+    },
+    "facts": {
+      "type": "mn-facts",
+      "settings": {
+        "style": "light"
+      },
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "icon": "diamond",
+            "title": "A real diamond",
+            "text": "Pure carbon, 10 on the hardness scale"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "icon": "shield",
+            "title": "Independently certified",
+            "text": "Graded by [CERTIFYING LAB]"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "icon": "origin",
+            "title": "Traceable origin",
+            "text": "Grown in a lab, never mined"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "icon": "value",
+            "title": "More diamond for your budget",
+            "text": "Usually far less than mined"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    },
+    "what": {
+      "type": "mn-media-text",
+      "settings": {
+        "layout": "standard",
+        "image_side": "left",
+        "background": "ivory",
+        "image_label": "Photo · Diamond crystal growing in the lab",
+        "eyebrow": "What they are",
+        "heading": "What Is a Lab-Grown Diamond?",
+        "body": "<p>A lab-grown diamond is a real diamond. It is made of pure carbon atoms locked in the same crystal structure as a diamond from the earth. The only difference is where it formed: in a controlled lab over a few weeks, instead of deep underground over millions of years.</p><p>It is not a simulant like cubic zirconia or moissanite. Even a trained jeweller can't tell the two apart by eye. Only specialist lab equipment can show where a diamond was grown.</p>",
+        "body_mobile": "<p>A lab-grown diamond is a real diamond: pure carbon in the same crystal structure as a diamond from the earth. It forms in a controlled lab over a few weeks, instead of underground over millions of years.</p><p>It is not a simulant like cubic zirconia or moissanite. Only specialist lab equipment can tell where a diamond was grown.</p>"
+      },
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "CVD method",
+            "text": "Chemical Vapour Deposition. A thin diamond seed sits in a chamber of carbon-rich gas, and the diamond grows on it layer by layer.",
+            "text_mobile": "A diamond seed grows layer by layer in a chamber of carbon-rich gas."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "HPHT method",
+            "text": "High Pressure, High Temperature. A press recreates the heat and pressure deep inside the earth to turn carbon into diamond.",
+            "text_mobile": "A press recreates the heat and pressure deep inside the earth."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    },
+    "fourcs": {
+      "type": "mn-explainer",
+      "settings": {
+        "eyebrow": "Know your diamond",
+        "heading": "The 4Cs, Explained",
+        "text": "Every lab-grown diamond is graded on the same four qualities as a mined diamond. Together they decide how it looks and what it costs.",
+        "text_mobile": "Lab-grown diamonds are graded on the same four qualities as mined diamonds.",
+        "tip_label": "Our advice:",
+        "mobile_tab_cols": "4",
+        "anchor": "four-cs"
+      },
+      "blocks": {
+        "t1": {
+          "type": "tab",
+          "settings": {
+            "name": "Cut",
+            "image_label": "Illustration · Cut",
+            "title": "Cut: the source of sparkle",
+            "body": "Cut grades how well the facets are angled and finished to return light to your eye. It matters more than any other C, because a well-cut diamond looks brighter and often larger than a poorly cut one of the same weight.",
+            "scale_label": "Cut grades",
+            "scale_type": "grades",
+            "grades": "Ideal, Excellent, Very Good, Good, Fair",
+            "highlight": "Ideal, Excellent",
+            "left": "Most brilliant",
+            "right": "Less light return",
+            "tip": "Choose Excellent or Ideal. It is the one C we never compromise on."
+          }
+        },
+        "t2": {
+          "type": "tab",
+          "settings": {
+            "name": "Colour",
+            "image_label": "Illustration · Colour",
+            "title": "Colour: how white it looks",
+            "body": "Diamonds are graded from D, completely colourless, to Z, which has a light yellow or brown tint. Most people cannot see a difference between neighbouring grades once the diamond is set in a ring.",
+            "scale_label": "Colour grades",
+            "scale_type": "grades",
+            "grades": "D, E, F, G, H, I, J, K–Z",
+            "highlight": "D, E, F, G",
+            "left": "Colourless",
+            "right": "Faint tint",
+            "tip": "D–G looks icy white in white gold or platinum. In yellow or rose gold, G–H gives the same look for less. Our standard: [MINIMUM COLOUR GRADE] or better."
+          }
+        },
+        "t3": {
+          "type": "tab",
+          "settings": {
+            "name": "Clarity",
+            "image_label": "Illustration · Clarity",
+            "title": "Clarity: how clean it is",
+            "body": "Clarity measures the tiny marks inside a diamond, called inclusions, and on its surface. Most can only be seen under 10x magnification. A stone that looks clean to the naked eye is called eye-clean.",
+            "scale_label": "Clarity grades",
+            "scale_type": "grades",
+            "grades": "FL, IF, VVS1, VVS2, VS1, VS2, SI1, SI2, I",
+            "highlight": "VVS1, VVS2, VS1, VS2",
+            "left": "Flawless",
+            "right": "Visible inclusions",
+            "tip": "VS1 or VS2 is eye-clean and great value. Our standard: [MINIMUM CLARITY GRADE] or better."
+          }
+        },
+        "t4": {
+          "type": "tab",
+          "settings": {
+            "name": "Carat",
+            "image_label": "Illustration · Carat",
+            "title": "Carat: weight, not size",
+            "body": "Carat is the weight of a diamond. One carat is 0.2 grams. How big a diamond looks also depends on its cut and shape: ovals, pears and marquise shapes spread their weight out and look larger face-up than a round of the same carat.",
+            "scale_label": "Popular centre stone weights",
+            "scale_type": "grades",
+            "grades": "0.5 ct, 1 ct, 1.5 ct, 2 ct, 2.5 ct, 3 ct",
+            "highlight": "1 ct, 1.5 ct, 2 ct",
+            "left": "Delicate",
+            "right": "Statement",
+            "tip": "Lab-grown diamonds let you go bigger for your budget. 1–2 ct is our most popular range."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "compare": {
+      "type": "mn-compare",
+      "settings": {
+        "eyebrow": "Side by side",
+        "heading": "Lab-Grown vs Mined Diamonds",
+        "heading_mobile": "Lab-Grown vs Mined",
+        "col_1": "Lab-Grown Diamond",
+        "col_1_mobile": "Lab-grown",
+        "col_2": "Mined Diamond",
+        "col_2_mobile": "Mined",
+        "mobile_cols": "2",
+        "first_strong": false,
+        "footnote_lead": "Love the look but want a different stone?",
+        "footnote": "Compare with moissanite",
+        "footnote_link": "/pages/moissanite"
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "What it is",
+            "v1": "Pure carbon diamond crystal",
+            "v2": "Pure carbon diamond crystal"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Hardness",
+            "v1": "10 on the Mohs scale",
+            "v2": "10 on the Mohs scale"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "label": "Sparkle and look",
+            "v1": "Identical to the eye",
+            "v2": "Identical to the eye"
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "label": "How it forms",
+            "v1": "Grown in a lab in weeks",
+            "v2": "Formed underground over millions of years"
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "label": "Origin",
+            "v1": "Fully traceable",
+            "v2": "Can be hard to trace"
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "label": "Grading",
+            "v1": "Same 4Cs, certified by [CERTIFYING LAB]",
+            "v2": "Same 4Cs, certified by GIA or IGI"
+          }
+        },
+        "r7": {
+          "type": "row",
+          "settings": {
+            "label": "Price",
+            "v1": "Usually far lower for the same size",
+            "v2": "Higher for the same size"
+          }
+        },
+        "r8": {
+          "type": "row",
+          "settings": {
+            "label": "Resale value",
+            "v1": "Low. Buy it to wear and love",
+            "v2": "Some resale value, usually below the price paid"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8"
+      ]
+    },
+    "cert": {
+      "type": "mn-cert",
+      "settings": {
+        "eyebrow": "Certification",
+        "heading": "Every Diamond, Certified",
+        "text": "Each Moonarth centre stone of [MINIMUM CARAT] ct and above comes with a grading report from [CERTIFYING LAB, e.g. IGI]. It records the diamond's 4Cs, measurements and growth method, and a matching number is laser-inscribed on the stone's girdle.",
+        "text_mobile": "Centre stones of [MINIMUM CARAT] ct and above come with a grading report from [CERTIFYING LAB]. A matching number is laser-inscribed on the diamond.",
+        "button": "How to read a certificate",
+        "card_title": "Grading report · Sample",
+        "card_logo_text": "[LAB LOGO]"
+      },
+      "blocks": {
+        "x1": {
+          "type": "check",
+          "settings": {
+            "text": "Grading report with every certified centre stone"
+          }
+        },
+        "x2": {
+          "type": "check",
+          "settings": {
+            "text": "Report number laser-inscribed on the diamond"
+          }
+        },
+        "x3": {
+          "type": "check",
+          "settings": {
+            "text": "Look up any report online on the lab’s website"
+          }
+        },
+        "x4": {
+          "type": "report_row",
+          "settings": {
+            "label": "Shape",
+            "value": "Oval brilliant"
+          }
+        },
+        "x5": {
+          "type": "report_row",
+          "settings": {
+            "label": "Carat weight",
+            "value": "1.50 ct"
+          }
+        },
+        "x6": {
+          "type": "report_row",
+          "settings": {
+            "label": "Colour",
+            "value": "F"
+          }
+        },
+        "x7": {
+          "type": "report_row",
+          "settings": {
+            "label": "Clarity",
+            "value": "VS1"
+          }
+        },
+        "x8": {
+          "type": "report_row",
+          "settings": {
+            "label": "Cut",
+            "value": "Excellent"
+          }
+        },
+        "x9": {
+          "type": "report_row",
+          "settings": {
+            "label": "Growth method",
+            "value": "CVD"
+          }
+        },
+        "x10": {
+          "type": "report_row",
+          "settings": {
+            "label": "Measurements",
+            "value": "[L × W × D] mm"
+          }
+        },
+        "x11": {
+          "type": "report_row",
+          "settings": {
+            "label": "Report no.",
+            "value": "[REPORT NUMBER]"
+          }
+        }
+      },
+      "block_order": [
+        "x1",
+        "x2",
+        "x3",
+        "x4",
+        "x5",
+        "x6",
+        "x7",
+        "x8",
+        "x9",
+        "x10",
+        "x11"
+      ]
+    },
+    "shapes": {
+      "type": "mn-shape-links",
+      "settings": {
+        "eyebrow": "Find your shape",
+        "heading": "Shop Lab Diamonds by Shape",
+        "heading_mobile": "Shop by Shape",
+        "link_label": "View all engagement rings",
+        "link": "/collections/engagement-rings",
+        "base_url": "/collections/engagement-rings",
+        "border_top": false
+      },
+      "blocks": {
+        "s1": {
+          "type": "shape",
+          "settings": {
+            "shape": "Round",
+            "label": "",
+            "note": "Most sparkle",
+            "tag": "round"
+          }
+        },
+        "s2": {
+          "type": "shape",
+          "settings": {
+            "shape": "Oval",
+            "label": "",
+            "note": "Looks larger",
+            "tag": "oval"
+          }
+        },
+        "s3": {
+          "type": "shape",
+          "settings": {
+            "shape": "Emerald",
+            "label": "",
+            "note": "Clean lines",
+            "tag": "emerald"
+          }
+        },
+        "s4": {
+          "type": "shape",
+          "settings": {
+            "shape": "Pear",
+            "label": "",
+            "note": "Soft and elegant",
+            "tag": "pear"
+          }
+        },
+        "s5": {
+          "type": "shape",
+          "settings": {
+            "shape": "Cushion",
+            "label": "",
+            "note": "Vintage glow",
+            "tag": "cushion"
+          }
+        },
+        "s6": {
+          "type": "shape",
+          "settings": {
+            "shape": "Elongated Cushion",
+            "label": "Elongated cushion",
+            "note": "Slimming",
+            "tag": "elongated-cushion"
+          }
+        },
+        "s7": {
+          "type": "shape",
+          "settings": {
+            "shape": "Princess",
+            "label": "",
+            "note": "Modern square",
+            "tag": "princess"
+          }
+        },
+        "s8": {
+          "type": "shape",
+          "settings": {
+            "shape": "Radiant",
+            "label": "",
+            "note": "Brilliant fire",
+            "tag": "radiant"
+          }
+        },
+        "s9": {
+          "type": "shape",
+          "settings": {
+            "shape": "Marquise",
+            "label": "",
+            "note": "Long and bold",
+            "tag": "marquise"
+          }
+        },
+        "s10": {
+          "type": "shape",
+          "settings": {
+            "shape": "Asscher",
+            "label": "",
+            "note": "Art Deco",
+            "tag": "asscher"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    "rings": {
+      "type": "mn-featured-rings",
+      "settings": {
+        "heading": "Lab Diamond Engagement Rings",
+        "heading_mobile": "Lab Diamond Rings",
+        "collection": "engagement-rings",
+        "tag": "lab-grown-diamond",
+        "limit": 4,
+        "button": "Shop all lab diamond rings",
+        "button_link": "/collections/engagement-rings"
+      }
+    },
+    "faq": {
+      "type": "mn-faq",
+      "settings": {
+        "heading": "Lab-Grown Diamond FAQ",
+        "heading_mobile": "Lab Diamond FAQ",
+        "style": "sans",
+        "button_label": "",
+        "faq_schema": true
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Are lab-grown diamonds real diamonds?",
+            "answer": "<p>Yes. They have the same chemical makeup, crystal structure, hardness and optical properties as mined diamonds. They are not simulants like cubic zirconia or moissanite.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can anyone tell my diamond is lab-grown?",
+            "answer": "<p>Not by eye, not even a jeweller. Only specialist equipment can identify where a diamond formed. The grading report and the laser inscription on the girdle state that it is lab-grown.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Will a lab-grown diamond last forever?",
+            "answer": "<p>Yes. It scores 10 on the Mohs hardness scale, the same as a mined diamond, and will not cloud, fade or change colour over time.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Why do lab-grown diamonds cost less?",
+            "answer": "<p>They are grown in weeks with a shorter, more efficient supply chain than mining. The diamond itself is no lower in quality: it is graded on exactly the same 4Cs.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Are lab-grown diamonds better for the planet?",
+            "answer": "<p>They avoid large-scale mining, and their origin is fully traceable. Their energy footprint depends on how the lab is powered. [ADD YOUR SUPPLIER’S SUSTAINABILITY DETAILS]</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Do your lab-grown diamonds come with a certificate?",
+            "answer": "<p>Every centre stone of [MINIMUM CARAT] ct and above comes with a grading report from [CERTIFYING LAB]. You can check the report number on the lab’s website.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ]
+    },
+    "consult": {
+      "type": "mn-consult",
+      "settings": {
+        "heading": "Need Help Choosing?",
+        "text": "Talk to our diamond team by video call or chat. We'll help you balance the 4Cs with your budget, with no pressure to buy.",
+        "text_mobile": "Talk to our diamond team by video call or chat, with no pressure to buy.",
+        "button_1": "Book a virtual consultation",
+        "button_1_mobile": "Book a consultation",
+        "link_1": "/pages/contact",
+        "button_2": "Design your own ring",
+        "link_2": "/pages/custom-design"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "facts",
+    "what",
+    "fourcs",
+    "compare",
+    "cert",
+    "shapes",
+    "rings",
+    "faq",
+    "consult"
+  ]
+}

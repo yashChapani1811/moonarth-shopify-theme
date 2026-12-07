@@ -1,0 +1,14 @@
+{%- comment -%}
+  Section heading. Params: s (settings with eyebrow, heading, heading_mobile, text, text_mobile), cls, size ('', 'sm', 'lg', 'xl'), tag
+{%- endcomment -%}
+{%- assign t = tag | default: 'h2' -%}
+{%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+{%- if s.heading != blank -%}
+  <{{ t }} class="mnp-h2{% if size != blank %} mnp-h2--{{ size }}{% endif %} {{ cls }}">
+    {%- if s.heading_mobile != blank -%}<span class="mnp-hide-m">{{ s.heading }}</span><span class="mnp-show-m">{{ s.heading_mobile }}</span>{%- else -%}{{ s.heading }}{%- endif -%}
+  </{{ t }}>
+{%- endif -%}
+{%- if s.text != blank -%}
+  <p class="mnp-lead{% if s.text_mobile != blank %} mnp-hide-m{% endif %}">{{ s.text }}</p>
+  {%- if s.text_mobile != blank -%}<p class="mnp-lead mnp-show-m">{{ s.text_mobile }}</p>{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,745 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-guide-hero",
+      "settings": {
+        "crumb": "Moissanite",
+        "eyebrow": "The Moonarth guide",
+        "heading": "Moissanite",
+        "text": "First found in the dust of a fallen meteorite, now crafted in the lab. Moissanite is a gemstone of its own, with more fire than a diamond, hardness made for everyday wear and a price that leaves room for the life you are planning together.",
+        "text_mobile": "First found in a fallen meteorite, now crafted in the lab. More fire than a diamond, made for everyday wear, at a fraction of the price.",
+        "image_label": "Photo · Moissanite catching rainbow light, macro",
+        "image_label_mobile": "Photo · Moissanite, rainbow light",
+        "art": "sparkle",
+        "button_1": "Shop Moissanite Rings",
+        "link_1": "/collections/engagement-rings/moissanite",
+        "button_2": "Moissanite vs Diamond",
+        "link_2": "#vs-diamond"
+      }
+    },
+    "facts": {
+      "type": "mn-facts",
+      "settings": {
+        "style": "light"
+      },
+      "blocks": {
+        "f1": {
+          "type": "fact",
+          "settings": {
+            "icon": "diamond",
+            "title": "More fire than diamond",
+            "text": "Vivid rainbow sparkle in every light",
+            "text_mobile": "Vivid rainbow sparkle"
+          }
+        },
+        "f2": {
+          "type": "fact",
+          "settings": {
+            "icon": "shield",
+            "title": "9.25 on the hardness scale",
+            "text": "Durable enough for everyday wear",
+            "title_mobile": "9.25 hardness",
+            "text_mobile": "Made for everyday wear"
+          }
+        },
+        "f3": {
+          "type": "fact",
+          "settings": {
+            "icon": "certificate",
+            "title": "Top-grade, certified",
+            "text": "Colourless [D–E–F] grade, with certificate",
+            "text_mobile": "Colourless [D–E–F] grade"
+          }
+        },
+        "f4": {
+          "type": "fact",
+          "settings": {
+            "icon": "value",
+            "title": "A fraction of the price",
+            "text": "Of a diamond of the same size",
+            "text_mobile": "Of a diamond the same size"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ]
+    },
+    "what": {
+      "type": "mn-media-text",
+      "settings": {
+        "layout": "standard",
+        "image_side": "left",
+        "background": "ivory",
+        "image_label": "Photo · Rough moissanite crystal beside a cut stone",
+        "eyebrow": "What it is",
+        "heading": "What Is Moissanite?",
+        "body": "<p>Moissanite is a gemstone made of silicon carbide. Its story starts in 1893, when the French chemist Henri Moissan found tiny sparkling crystals in a meteorite crater in Arizona. In nature it is so rare that it could never be used in jewellery.</p><p>Every moissanite in fine jewellery today is created in a lab, then cut and polished by hand like any precious stone. It is not a diamond and does not pretend to be one. It is its own gem, loved for its colourless look and its bright, rainbow sparkle.</p>",
+        "body_mobile": "<p>Moissanite is a gemstone made of silicon carbide. Henri Moissan first found it in 1893, in a meteorite crater in Arizona. In nature it is far too rare for jewellery.</p><p>Every moissanite in fine jewellery today is created in a lab, then cut and polished by hand. It is not a diamond and never pretends to be. It is its own gem.</p>"
+      },
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "A gem in its own right",
+            "text": "Silicon carbide, not carbon. It has its own optical character and its own grading, separate from diamonds.",
+            "text_mobile": "Silicon carbide, not carbon, with its own optical character and grading."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Not a simulant",
+            "text": "Unlike cubic zirconia or glass, moissanite is hard and durable enough to be worn every day for a lifetime.",
+            "text_mobile": "Unlike cubic zirconia, it is hard enough to wear every day for a lifetime."
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2"
+      ]
+    },
+    "sparkle": {
+      "type": "mn-explainer",
+      "settings": {
+        "eyebrow": "Why people choose it",
+        "heading": "Brilliance, Fire & Hardness",
+        "text": "How moissanite compares with other popular stones on the four qualities that matter most in an engagement ring.",
+        "text_mobile": "How moissanite compares with other popular stones.",
+        "tip_label": "Good to know:",
+        "mobile_tab_cols": "2",
+        "anchor": "sparkle"
+      },
+      "blocks": {
+        "t1": {
+          "type": "tab",
+          "settings": {
+            "name": "Brilliance",
+            "image_label": "Illustration · Light returning through the facets",
+            "title": "Brilliance: the white sparkle",
+            "body": "Brilliance is the white light a stone sends back to your eye. It depends on how strongly the stone bends light, called its refractive index. Moissanite bends light more than any other popular gemstone, so it looks exceptionally bright.",
+            "body_mobile": "Brilliance is the white light a stone sends back to your eye. Moissanite bends light more than any other popular gemstone, so it looks exceptionally bright.",
+            "tip_mobile": "Every Moonarth moissanite is cut to an [CUT GRADE, e.g. Excellent] standard.",
+            "scale_label": "Refractive index (higher is brighter)",
+            "scale_type": "bars",
+            "bars": "Moissanite | 2.65 | 2.65 | *\nDiamond | 2.42 | 2.42\nCubic zirconia | 2.15 | 2.15\nWhite sapphire | 1.77 | 1.77",
+            "note": "Published gemmological values, rounded.",
+            "tip": "Brilliance also depends on the cut. Every Moonarth moissanite is cut to an [CUT GRADE, e.g. Excellent] standard."
+          }
+        },
+        "t2": {
+          "type": "tab",
+          "settings": {
+            "name": "Fire",
+            "image_label": "Illustration · White light splitting into rainbow flashes",
+            "title": "Fire: flashes of rainbow colour",
+            "body": "Fire is the way a stone splits white light into flashes of colour, called dispersion. Moissanite has more than twice the fire of a diamond. In sunlight you will see vivid rainbow sparks, and the effect grows with the size of the stone.",
+            "body_mobile": "Fire is how a stone splits light into colour. Moissanite has more than twice the fire of a diamond, with vivid rainbow sparks in sunlight.",
+            "tip_mobile": "For a softer, icier look, try an emerald cut or a smaller stone.",
+            "scale_label": "Dispersion (higher is more colourful)",
+            "scale_type": "bars",
+            "bars": "Moissanite | 0.104 | 0.104 | *\nCubic zirconia | 0.060 | 0.060\nDiamond | 0.044 | 0.044\nWhite sapphire | 0.018 | 0.018",
+            "note": "Published gemmological values, rounded.",
+            "tip": "Love a softer, icier look? A smaller centre stone or a step cut like emerald shows less rainbow fire."
+          }
+        },
+        "t3": {
+          "type": "tab",
+          "settings": {
+            "name": "Hardness",
+            "image_label": "Illustration · Mohs hardness scale",
+            "title": "Hardness: made for every day",
+            "body": "On the Mohs scale of hardness moissanite scores 9.25, second only to diamond among gemstones used in jewellery. It resists scratches and chips from daily life far better than softer stones, and it will not cloud or lose its sparkle over time.",
+            "body_mobile": "Moissanite scores 9.25 on the Mohs scale, second only to diamond among jewellery gems. It resists scratches and will not cloud or lose its sparkle.",
+            "tip_mobile": "It handles heat well, so resizing and repairs are safe.",
+            "scale_label": "Mohs hardness (out of 10)",
+            "scale_type": "bars",
+            "bars": "Diamond | 10 | 10\nMoissanite | 9.25 | 9.25 | *\nSapphire | 9 | 9\nCubic zirconia | 8–8.5 | 8.25",
+            "note": "Mohs is a ranking of scratch resistance, not a straight-line scale.",
+            "tip": "Moissanite also handles heat well, so a jeweller can resize or repair your ring safely."
+          }
+        },
+        "t4": {
+          "type": "tab",
+          "settings": {
+            "name": "Size",
+            "image_label": "Illustration · Moissanite and diamond of the same size",
+            "title": "Size: measured in millimetres",
+            "body": "Moissanite is lighter than diamond, so a stone that looks the same size weighs less. That is why moissanite is sold by its millimetre size, with a \"diamond equivalent weight\" (DEW) to show which diamond carat it looks like.",
+            "body_mobile": "Moissanite is lighter than diamond, so it is sold by millimetre size, with a diamond equivalent weight (DEW) to show the carat it looks like.",
+            "tip_mobile": "1.5–2 ct DEW is our most popular range. [CONFIRM]",
+            "scale_label": "Round brilliant, face-up size",
+            "scale_type": "bars",
+            "bars": "1.0 ct DEW | 6.5 mm | 6.5\n1.5 ct DEW | 7.5 mm | 7.5 | *\n2.0 ct DEW | 8.0 mm | 8.0\n3.0 ct DEW | 9.0 mm | 9.0",
+            "note": "Approximate sizes. Exact measurements are listed on each ring.",
+            "tip": "Going bigger costs far less with moissanite than with diamond. 1.5–2 ct DEW is our most popular range. [CONFIRM]"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "compare": {
+      "type": "mn-compare",
+      "settings": {
+        "eyebrow": "Side by side",
+        "heading": "Moissanite vs Diamond",
+        "text": "Both are beautiful, lasting choices. Here is an honest look at how they differ, so you can pick the one that feels right.",
+        "col_1": "Moissanite",
+        "col_2": "Lab-Grown Diamond",
+        "col_2_mobile": "Diamond",
+        "col_3": "Mined Diamond",
+        "mobile_cols": "2",
+        "mobile_note": "Diamond column covers both lab-grown and mined diamonds.",
+        "first_strong": true,
+        "footnote_lead": "Prefer a real diamond?",
+        "footnote": "Read our lab-grown diamond guide",
+        "footnote_link": "/pages/lab-grown-diamonds",
+        "anchor": "vs-diamond"
+      },
+      "blocks": {
+        "r1": {
+          "type": "row",
+          "settings": {
+            "label": "What it is",
+            "v1": "Silicon carbide gemstone",
+            "v2": "Pure carbon diamond",
+            "v3": "Pure carbon diamond",
+            "v1_mobile": "Silicon carbide gemstone",
+            "v2_mobile": "Pure carbon"
+          }
+        },
+        "r2": {
+          "type": "row",
+          "settings": {
+            "label": "Hardness",
+            "v1": "9.25 on the Mohs scale",
+            "v2": "10",
+            "v3": "10",
+            "v1_mobile": "9.25 Mohs",
+            "v2_mobile": "10 Mohs"
+          }
+        },
+        "r3": {
+          "type": "row",
+          "settings": {
+            "label": "Brilliance",
+            "v1": "Higher (RI 2.65)",
+            "v2": "RI 2.42",
+            "v3": "RI 2.42",
+            "v1_mobile": "",
+            "v2_mobile": ""
+          }
+        },
+        "r4": {
+          "type": "row",
+          "settings": {
+            "label": "Fire",
+            "v1": "More than twice a diamond’s",
+            "v2": "Classic white sparkle",
+            "v3": "Classic white sparkle",
+            "v1_mobile": "Over twice a diamond’s",
+            "v2_mobile": ""
+          }
+        },
+        "r5": {
+          "type": "row",
+          "settings": {
+            "label": "Look",
+            "v1": "Colourless, with stronger rainbow flashes",
+            "v2": "Colourless to near-colourless",
+            "v3": "Colourless to near-colourless",
+            "v1_mobile": "Colourless, stronger rainbow flashes",
+            "v2_mobile": ""
+          }
+        },
+        "r6": {
+          "type": "row",
+          "settings": {
+            "label": "Sizing",
+            "v1": "Millimetres and DEW",
+            "v2": "Carat weight",
+            "v3": "Carat weight",
+            "v1_mobile": "",
+            "v2_mobile": ""
+          }
+        },
+        "r7": {
+          "type": "row",
+          "settings": {
+            "label": "Grading",
+            "v1": "Colour, clarity, cut. Certificate from [PROVIDER]",
+            "v2": "4Cs, certified by [CERTIFYING LAB]",
+            "v3": "4Cs, usually GIA or IGI",
+            "v1_mobile": "Certificate from [PROVIDER]",
+            "v2_mobile": "4Cs, IGI or GIA"
+          }
+        },
+        "r8": {
+          "type": "row",
+          "settings": {
+            "label": "Price",
+            "v1": "Lowest for the same size",
+            "v2": "Mid",
+            "v3": "Highest",
+            "v1_mobile": "",
+            "v2_mobile": "Lab-grown mid, mined highest"
+          }
+        },
+        "r9": {
+          "type": "row",
+          "settings": {
+            "label": "Resale value",
+            "v1": "Low. Buy it to wear and love",
+            "v2": "Low",
+            "v3": "Some, usually below the price paid",
+            "v1_mobile": "Low. Buy it to love",
+            "v2_mobile": "Low to some"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3",
+        "r4",
+        "r5",
+        "r6",
+        "r7",
+        "r8",
+        "r9"
+      ]
+    },
+    "grades": {
+      "type": "mn-cert",
+      "settings": {
+        "eyebrow": "Grades & certification",
+        "heading": "How We Grade Our Moissanite",
+        "text": "Moissanite is graded for colour, clarity and cut, much like a diamond. We only set our top grade, and every centre stone comes with a certificate from [GRADING CERTIFICATE PROVIDER] and our own [WARRANTY LENGTH, e.g. lifetime] warranty.",
+        "text_mobile": "We only set our top grade. Every centre stone comes with a certificate from [GRADING CERTIFICATE PROVIDER] and a [WARRANTY LENGTH] warranty.",
+        "card_title": "Moissanite certificate · Sample",
+        "card_title_mobile": "Certificate · Sample",
+        "card_logo_text": "[PROVIDER LOGO]"
+      },
+      "blocks": {
+        "x1": {
+          "type": "grade",
+          "settings": {
+            "label": "Colour",
+            "value": "[D–E–F]",
+            "text": "Colourless. No warm tint, even in white gold.",
+            "text_mobile": "Colourless, no warm tint."
+          }
+        },
+        "x2": {
+          "type": "grade",
+          "settings": {
+            "label": "Clarity",
+            "value": "[VVS1]",
+            "text": "Clean under magnification, flawless to the eye.",
+            "text_mobile": "Flawless to the eye."
+          }
+        },
+        "x3": {
+          "type": "grade",
+          "settings": {
+            "label": "Cut",
+            "value": "[Excellent]",
+            "text": "Hand-polished for maximum brilliance.",
+            "text_mobile": "Hand-polished for brilliance."
+          }
+        },
+        "x4": {
+          "type": "check",
+          "settings": {
+            "text": "Certificate with every centre stone"
+          }
+        },
+        "x5": {
+          "type": "check",
+          "settings": {
+            "text": "[WARRANTY LENGTH] warranty against colour change and cloudiness"
+          }
+        },
+        "x6": {
+          "type": "check",
+          "settings": {
+            "text": "Report number to look up online [CONFIRM WITH PROVIDER]"
+          }
+        },
+        "x7": {
+          "type": "report_row",
+          "settings": {
+            "label": "Shape",
+            "value": "Oval brilliant",
+            "label_mobile": ""
+          }
+        },
+        "x8": {
+          "type": "report_row",
+          "settings": {
+            "label": "Size",
+            "value": "9 × 7 mm",
+            "label_mobile": ""
+          }
+        },
+        "x9": {
+          "type": "report_row",
+          "settings": {
+            "label": "Diamond equiv. weight",
+            "value": "1.50 ct DEW",
+            "label_mobile": "Equiv. weight"
+          }
+        },
+        "x10": {
+          "type": "report_row",
+          "settings": {
+            "label": "Colour",
+            "value": "D",
+            "label_mobile": ""
+          }
+        },
+        "x11": {
+          "type": "report_row",
+          "settings": {
+            "label": "Clarity",
+            "value": "VVS1",
+            "label_mobile": ""
+          }
+        },
+        "x12": {
+          "type": "report_row",
+          "settings": {
+            "label": "Cut",
+            "value": "Excellent",
+            "label_mobile": ""
+          }
+        },
+        "x13": {
+          "type": "report_row",
+          "settings": {
+            "label": "Material",
+            "value": "Lab-created moissanite",
+            "label_mobile": ""
+          }
+        },
+        "x14": {
+          "type": "report_row",
+          "settings": {
+            "label": "Report no.",
+            "value": "[REPORT NUMBER]",
+            "label_mobile": ""
+          }
+        }
+      },
+      "block_order": [
+        "x1",
+        "x2",
+        "x3",
+        "x4",
+        "x5",
+        "x6",
+        "x7",
+        "x8",
+        "x9",
+        "x10",
+        "x11",
+        "x12",
+        "x13",
+        "x14"
+      ]
+    },
+    "care": {
+      "type": "mn-icon-cards",
+      "settings": {
+        "eyebrow": "Keep it sparkling",
+        "heading": "Caring for Your Moissanite",
+        "text": "Moissanite is easy to live with. Like any stone, it picks up lotion and everyday oils, which dull its sparkle. A few minutes of care brings it straight back.",
+        "text_mobile": "Lotion and everyday oils dull any stone. A few minutes of care brings the sparkle straight back."
+      },
+      "blocks": {
+        "k1": {
+          "type": "card",
+          "settings": {
+            "icon": "drop",
+            "title": "Clean it gently",
+            "text": "Soak in warm water with a drop of mild soap, then brush behind the stone with a soft toothbrush. Rinse and pat dry.",
+            "text_mobile": "Warm water, mild soap and a soft toothbrush."
+          }
+        },
+        "k2": {
+          "type": "card",
+          "settings": {
+            "icon": "waves",
+            "title": "Ultrasonic is fine",
+            "text": "Moissanite itself is safe in an ultrasonic cleaner. If your ring has pavé or other small stones, check with us first.",
+            "text_mobile": "Safe for the stone. Ask us first for pavé rings."
+          }
+        },
+        "k3": {
+          "type": "card",
+          "settings": {
+            "icon": "box",
+            "title": "Store it apart",
+            "text": "Keep it in its own soft pouch or box compartment, so it does not scratch softer pieces or get scratched by a diamond.",
+            "text_mobile": "Its own soft pouch, away from other pieces."
+          }
+        },
+        "k4": {
+          "type": "card",
+          "settings": {
+            "icon": "check-clock",
+            "title": "Check the setting",
+            "text": "Have the claws checked once a year. [FREE CHECK-UPS AND CLEANING OFFER, if any]",
+            "text_mobile": "Claws checked yearly. [CHECK-UP OFFER]"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ]
+    },
+    "shapes": {
+      "type": "mn-shape-links",
+      "settings": {
+        "eyebrow": "Find your shape",
+        "heading": "Shop Moissanite by Shape",
+        "heading_mobile": "Shop by Shape",
+        "link_label": "View all engagement rings",
+        "link": "/collections/engagement-rings",
+        "base_url": "/collections/engagement-rings",
+        "border_top": true
+      },
+      "blocks": {
+        "s1": {
+          "type": "shape",
+          "settings": {
+            "shape": "Round",
+            "label": "",
+            "note": "Most sparkle",
+            "tag": "round"
+          }
+        },
+        "s2": {
+          "type": "shape",
+          "settings": {
+            "shape": "Oval",
+            "label": "",
+            "note": "Looks larger",
+            "tag": "oval"
+          }
+        },
+        "s3": {
+          "type": "shape",
+          "settings": {
+            "shape": "Emerald",
+            "label": "",
+            "note": "Clean lines",
+            "tag": "emerald"
+          }
+        },
+        "s4": {
+          "type": "shape",
+          "settings": {
+            "shape": "Pear",
+            "label": "",
+            "note": "Soft and elegant",
+            "tag": "pear"
+          }
+        },
+        "s5": {
+          "type": "shape",
+          "settings": {
+            "shape": "Cushion",
+            "label": "",
+            "note": "Vintage glow",
+            "tag": "cushion"
+          }
+        },
+        "s6": {
+          "type": "shape",
+          "settings": {
+            "shape": "Elongated Cushion",
+            "label": "Elongated cushion",
+            "note": "Slimming",
+            "tag": "elongated-cushion"
+          }
+        },
+        "s7": {
+          "type": "shape",
+          "settings": {
+            "shape": "Princess",
+            "label": "",
+            "note": "Modern square",
+            "tag": "princess"
+          }
+        },
+        "s8": {
+          "type": "shape",
+          "settings": {
+            "shape": "Radiant",
+            "label": "",
+            "note": "Brilliant fire",
+            "tag": "radiant"
+          }
+        },
+        "s9": {
+          "type": "shape",
+          "settings": {
+            "shape": "Marquise",
+            "label": "",
+            "note": "Long and bold",
+            "tag": "marquise"
+          }
+        },
+        "s10": {
+          "type": "shape",
+          "settings": {
+            "shape": "Asscher",
+            "label": "",
+            "note": "Art Deco",
+            "tag": "asscher"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    "rings": {
+      "type": "mn-featured-rings",
+      "settings": {
+        "heading": "Moissanite Engagement Rings",
+        "heading_mobile": "Moissanite Rings",
+        "collection": "engagement-rings",
+        "tag": "moissanite",
+        "limit": 4,
+        "button": "Shop all moissanite rings",
+        "button_link": "/collections/engagement-rings/moissanite"
+      }
+    },
+    "faq": {
+      "type": "mn-faq",
+      "settings": {
+        "heading": "Moissanite FAQ",
+        "style": "sans",
+        "button_label": "",
+        "faq_schema": true
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Is moissanite a real gemstone or a fake diamond?",
+            "answer": "<p>Moissanite is a real gemstone with its own name, chemistry and grading. It is not a diamond and is never sold as one. It is also not a simulant like cubic zirconia: it is far harder and brighter, and it lasts a lifetime.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Does moissanite look like a diamond?",
+            "answer": "<p>At a glance, yes: both are colourless and very bright. Look closer and moissanite shows more rainbow fire, especially in sunlight and in larger stones. Many people choose it for exactly that extra sparkle.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Will my moissanite get cloudy or change colour?",
+            "answer": "<p>No. Top-grade moissanite does not cloud, fade or change colour over time. If it looks dull, it simply needs a clean. Our [WARRANTY LENGTH] warranty covers colour change and cloudiness.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Is moissanite durable enough for an engagement ring?",
+            "answer": "<p>Yes. At 9.25 on the Mohs scale it is harder than sapphire, ruby and every other popular gem except diamond. It is made to be worn every day.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Will moissanite pass a diamond tester?",
+            "answer": "<p>It can pass a basic thermal diamond tester, because it conducts heat in a similar way. Newer testers that also measure electrical conductivity tell the two apart. Every Moonarth moissanite is sold and certified as moissanite.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Why is moissanite cheaper than diamond?",
+            "answer": "<p>Moissanite is created in a lab from silicon carbide, which costs far less to produce than a diamond. You get a hard, brilliant stone, often a larger one, for a fraction of the price.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "What size moissanite should I choose?",
+            "answer": "<p>Moissanite is sized in millimetres, with a diamond equivalent weight (DEW) to compare. A 6.5 mm round looks like a 1 ct diamond, and a 7.5 mm round like 1.5 ct. Our Ring Size Guide and team can help you compare on the hand.</p>"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "Is your moissanite ethically made?",
+            "answer": "<p>Yes. Our moissanite is lab-created, so no mining is involved. [ADD YOUR SUPPLIER AND SOURCING DETAILS]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6",
+        "q7",
+        "q8"
+      ]
+    },
+    "consult": {
+      "type": "mn-consult",
+      "settings": {
+        "heading": "Still Deciding?",
+        "text": "Not sure whether moissanite or a lab-grown diamond suits you best? Our team will show you both side by side on a video call, with no pressure to buy.",
+        "text_mobile": "See moissanite and lab-grown diamonds side by side on a video call, with no pressure to buy.",
+        "button_1": "Book a virtual consultation",
+        "button_1_mobile": "Book a consultation",
+        "link_1": "/pages/contact",
+        "button_2": "Design your own ring",
+        "link_2": "/pages/custom-design"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "facts",
+    "what",
+    "sparkle",
+    "compare",
+    "grades",
+    "care",
+    "shapes",
+    "rings",
+    "faq",
+    "consult"
+  ]
+}

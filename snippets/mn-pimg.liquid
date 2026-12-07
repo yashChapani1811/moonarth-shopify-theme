@@ -1,0 +1,24 @@
+{%- comment -%}
+  Image or soft placeholder. Params: image, label (placeholder text), cls, sizes, art ('diamond' | 'sparkle' | 'ring' | blank), eager
+{%- endcomment -%}
+{%- if image != blank -%}
+  <div class="mnp-img {{ cls }}">
+    {%- if eager -%}
+      {{ image | image_url: width: 1800 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: sizes, widths: '400, 600, 900, 1200, 1500, 1800', alt: image.alt | default: '' }}
+    {%- else -%}
+      {{ image | image_url: width: 1800 | image_tag: loading: 'lazy', sizes: sizes, widths: '400, 600, 900, 1200, 1500, 1800', alt: image.alt | default: '' }}
+    {%- endif -%}
+  </div>
+{%- else -%}
+  <div class="mnp-ph {{ cls }}">
+    {%- case art -%}
+      {%- when 'diamond' -%}
+        <svg width="200" height="200" viewBox="0 0 120 120" fill="none" stroke="#B8936A" stroke-width="1.1" aria-hidden="true"><path d="M30 46l14-18h32l14 18-30 46z"/><path d="M30 46h60M44 28l8 18 8-18 8 18 8-18M52 46l8 46 8-46"/></svg>
+      {%- when 'sparkle' -%}
+        <svg width="200" height="200" viewBox="0 0 120 120" fill="none" stroke="#B8936A" stroke-width="1.1" aria-hidden="true"><path d="M30 46l14-18h32l14 18-30 46z"/><path d="M30 46h60M44 28l8 18 8-18 8 18 8-18M52 46l8 46 8-46"/><path d="M96 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM18 74l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z"/></svg>
+      {%- when 'ring' -%}
+        <svg width="96" height="96" viewBox="0 0 120 120" fill="none" stroke="#B8936A" stroke-width="1.6" aria-hidden="true"><circle cx="60" cy="76" r="28"/><path d="M44 44l8-9h16l8 9-16 18z"/><path d="M44 44h32"/></svg>
+    {%- endcase -%}
+    {%- if label != blank -%}<span class="mnp-ph__label"{% if art != blank %} style="position:absolute;bottom:0;left:0;right:0;"{% endif %}>{{ label }}</span>{%- endif -%}
+  </div>
+{%- endif -%}

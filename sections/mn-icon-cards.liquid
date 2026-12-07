@@ -1,0 +1,40 @@
+{%- assign s = section.settings -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-sec"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="mnp-wrap">
+    <div class="mnp-head mnp-head--center mnp-head--left-m">{%- render 'mn-sec-head', s: s -%}</div>
+    <div class="mnp-icards" style="--cols: {{ section.blocks.size | at_most: 4 | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        <div class="mnp-icard" {{ block.shopify_attributes }}>
+          {%- render 'mn-line-icon', name: block.settings.icon, size: 32 -%}
+          <h3>{{ block.settings.title }}</h3>
+          <p{% if block.settings.text_mobile != blank %} class="mnp-hide-m"{% endif %}>{{ block.settings.text }}</p>
+          {%- if block.settings.text_mobile != blank -%}<p class="mnp-show-m">{{ block.settings.text_mobile }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth icon cards",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Keep it sparkling" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Caring for Your Ring" },
+    { "type": "text", "id": "heading_mobile", "label": "Heading on mobile" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "textarea", "id": "text_mobile", "label": "Intro on mobile" },
+    { "type": "text", "id": "anchor", "label": "Section ID (for # links)" }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Card", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "options": [{"value":"diamond","label":"Diamond"},{"value":"diamond-detail","label":"Diamond (detailed)"},{"value":"shield","label":"Shield with tick"},{"value":"origin","label":"Location pin"},{"value":"value","label":"Value / price"},{"value":"certificate","label":"Certificate ribbon"},{"value":"truck","label":"Delivery truck"},{"value":"clock","label":"Clock"},{"value":"drop","label":"Water drop"},{"value":"waves","label":"Waves"},{"value":"box","label":"Box"},{"value":"check-clock","label":"Check-up clock"},{"value":"star","label":"Star"},{"value":"rings","label":"Gold ring"},{"value":"pen","label":"Pen / made by hand"},{"value":"globe","label":"Globe"},{"value":"leaf","label":"Leaf"},{"value":"recycle","label":"Recycle"},{"value":"return","label":"Return arrow"},{"value":"resize","label":"Resize"},{"value":"heart","label":"Heart"},{"value":"chat","label":"Chat"}], "default": "drop" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Clean it gently" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "textarea", "id": "text_mobile", "label": "Text on mobile" }
+    ] }
+  ],
+  "presets": [{ "name": "Moonarth icon cards", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

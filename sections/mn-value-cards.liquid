@@ -1,0 +1,42 @@
+{%- assign s = section.settings -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-sec mnp-bg-light mnp-border-y mnp-vals-sec">
+  <div class="mnp-wrap">
+    <div class="mnp-head mnp-head--center">{%- render 'mn-sec-head', s: s -%}</div>
+    <div class="mnp-vals" style="--cols: {{ section.blocks.size | at_most: 5 | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        <a class="mnp-val" href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>
+          {%- render 'mn-line-icon', name: block.settings.icon, size: 36, stroke: 1.1 -%}
+          <div class="mnp-val__body">
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.text }}</p>
+          </div>
+          {%- if block.settings.link_label != blank -%}<span class="mnp-val__l">{{ block.settings.link_label }}</span>{%- endif -%}
+          {%- render 'mn-line-icon', name: 'arrow', size: 18, stroke: 1.4, class: 'mnp-val__arrow' -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth value cards",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "What we stand for" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Five Promises in Every Piece" },
+    { "type": "text", "id": "heading_mobile", "label": "Heading on mobile" },
+    { "type": "textarea", "id": "text", "label": "Intro", "info": "Hidden on mobile" }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Card", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "options": [{"value":"diamond","label":"Diamond"},{"value":"diamond-detail","label":"Diamond (detailed)"},{"value":"shield","label":"Shield with tick"},{"value":"origin","label":"Location pin"},{"value":"value","label":"Value / price"},{"value":"certificate","label":"Certificate ribbon"},{"value":"truck","label":"Delivery truck"},{"value":"clock","label":"Clock"},{"value":"drop","label":"Water drop"},{"value":"waves","label":"Waves"},{"value":"box","label":"Box"},{"value":"check-clock","label":"Check-up clock"},{"value":"star","label":"Star"},{"value":"rings","label":"Gold ring"},{"value":"pen","label":"Pen / made by hand"},{"value":"globe","label":"Globe"},{"value":"leaf","label":"Leaf"},{"value":"recycle","label":"Recycle"},{"value":"return","label":"Return arrow"},{"value":"resize","label":"Resize"},{"value":"heart","label":"Heart"},{"value":"chat","label":"Chat"}], "default": "diamond-detail" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Value" },
+      { "type": "textarea", "id": "text", "label": "Text" },
+      { "type": "text", "id": "link_label", "label": "Link label" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "presets": [{ "name": "Moonarth value cards", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

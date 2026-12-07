@@ -1,0 +1,37 @@
+{%- assign s = section.settings -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-featured">
+  <div class="mnp-wrap">
+    <h2 class="mnp-h2 mnp-h2--sm mnp-featured__title">{%- if s.heading_mobile != blank -%}<span class="mnp-hide-m">{{ s.heading }}</span><span class="mnp-show-m">{{ s.heading_mobile }}</span>{%- else -%}{{ s.heading }}{%- endif -%}</h2>
+    <div class="mnp-pgrid mnp-rail-m">
+      {%- if s.collection != blank and s.collection.products_count > 0 -%}
+        {%- assign shown = 0 -%}
+        {%- for product in s.collection.products limit: 50 -%}
+          {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
+          {%- if s.tag == blank or product.tags contains s.tag -%}
+            {%- render 'mn-pcard', product: product -%}
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}{%- render 'mn-pcard', product: nil -%}{%- endfor -%}
+      {%- endif -%}
+    </div>
+    {%- if s.button != blank -%}<div class="mnp-featured__more"><a class="mn-btn mn-btn--wine" href="{{ s.button_link | default: s.collection.url | default: '#' }}">{{ s.button }}</a></div>{%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth featured rings",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Lab Diamond Engagement Rings" },
+    { "type": "text", "id": "heading_mobile", "label": "Heading on mobile" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "tag", "label": "Only show products with this tag", "info": "For example lab-grown-diamond or moissanite" },
+    { "type": "range", "id": "limit", "label": "Number of rings", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Shop all rings" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Moonarth featured rings" }]
+}
+{% endschema %}

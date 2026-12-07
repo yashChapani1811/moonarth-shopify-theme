@@ -1,0 +1,73 @@
+{%- assign s = section.settings -%}
+{%- assign stats = section.blocks | where: 'type', 'stat' -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-ov mnp-ov--{{ s.align }}{% if s.hero %} mnp-ov--hero{% endif %}{% if stats.size > 0 %} mnp-ov--stats{% else %} mnp-ov--fixed{% endif %}{% if s.tone == 'alt' %} mnp-ov--alt{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %} style="--h: {{ s.height }}px; --hm: {{ s.height_mobile }}px;">
+  {%- assign load = 'lazy' -%}{%- if s.hero -%}{%- assign load = 'eager' -%}{%- endif -%}
+  {%- if s.image != blank -%}
+    <div class="mnp-ov__bg{% if s.image_mobile != blank %} mnp-hide-m{% endif %}">{{ s.image | image_url: width: 2400 | image_tag: loading: load, sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', alt: s.image.alt | default: '' }}</div>
+  {%- endif -%}
+  {%- if s.image_mobile != blank -%}
+    <div class="mnp-ov__bg mnp-show-m">{{ s.image_mobile | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '100vw', widths: '450, 750, 1000, 1200', alt: s.image_mobile.alt | default: '' }}</div>
+  {%- endif -%}
+  {%- if s.image == blank and s.caption != blank -%}<span class="mnp-ov__caption">{{ s.caption }}</span>{%- endif -%}
+  <div class="mnp-ov__shade" aria-hidden="true"></div>
+  <div class="mnp-wrap mnp-ov__inner">
+    {%- if s.hero -%}<nav class="mnp-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ s.crumb | default: page.title }}</span></nav>{%- endif -%}
+    <div class="mnp-ov__copy">
+      {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      {%- if s.hero -%}
+        <h1 class="mnp-h1">{{ s.heading | default: page.title }}</h1>
+      {%- else -%}
+        <h2 class="mnp-h2 mnp-h2--xl">{{ s.heading }}</h2>
+      {%- endif -%}
+      {%- if s.body != blank -%}
+        <div class="mnp-ov__text{% if s.body_mobile != blank %} mnp-hide-m{% endif %}">{{ s.body }}</div>
+        {%- if s.body_mobile != blank -%}<div class="mnp-ov__text mnp-show-m">{{ s.body_mobile }}</div>{%- endif -%}
+      {%- endif -%}
+      {%- if stats.size > 0 -%}
+        <dl class="mnp-stats">
+          {%- for block in stats -%}<div class="mnp-stat" {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd>{{ block.settings.value }}</dd></div>{%- endfor -%}
+        </dl>
+      {%- endif -%}
+      {%- if s.button_1 != blank or s.button_2 != blank -%}
+        <div class="mnp-btns">
+          {%- if s.button_1 != blank -%}<a class="mn-btn mn-btn--cream" href="{{ s.link_1 | default: '#' }}">{{ s.button_1 }}</a>{%- endif -%}
+          {%- if s.button_2 != blank -%}<a class="mn-btn mn-btn--ghost" href="{{ s.link_2 | default: '#' }}">{%- if s.button_2_mobile != blank -%}<span class="mnp-hide-m">{{ s.button_2 }}</span><span class="mnp-show-m">{{ s.button_2_mobile }}</span>{%- else -%}{{ s.button_2 }}{%- endif -%}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Photo with text over it",
+  "settings": [
+    { "type": "checkbox", "id": "hero", "label": "Use as page hero (breadcrumb and main heading)", "default": false },
+    { "type": "text", "id": "crumb", "label": "Breadcrumb label", "info": "Hero only. Leave blank to use the page title" },
+    { "type": "select", "id": "align", "label": "Text position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }, { "value": "center", "label": "Centre" }], "default": "left" },
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Photo on mobile", "info": "Optional. Use a portrait photo" },
+    { "type": "text", "id": "caption", "label": "Placeholder label", "info": "Shown until you add a photo" },
+    { "type": "select", "id": "tone", "label": "Placeholder colour", "options": [{ "value": "main", "label": "Wine" }, { "value": "alt", "label": "Deep wine" }], "default": "main" },
+    { "type": "range", "id": "height", "label": "Height on desktop", "min": 400, "max": 900, "step": 20, "unit": "px", "default": 640, "info": "Not used when the section has numbers" },
+    { "type": "range", "id": "height_mobile", "label": "Height on mobile", "min": 400, "max": 800, "step": 20, "unit": "px", "default": 580 },
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Photo with text" },
+    { "type": "richtext", "id": "body", "label": "Text" },
+    { "type": "richtext", "id": "body_mobile", "label": "Text on mobile" },
+    { "type": "text", "id": "button_1", "label": "First button" },
+    { "type": "url", "id": "link_1", "label": "First button link" },
+    { "type": "text", "id": "button_2", "label": "Second button" },
+    { "type": "text", "id": "button_2_mobile", "label": "Second button on mobile" },
+    { "type": "url", "id": "link_2", "label": "Second button link" },
+    { "type": "text", "id": "anchor", "label": "Section ID (for # links)" }
+  ],
+  "blocks": [
+    { "type": "stat", "name": "Number", "limit": 4, "settings": [
+      { "type": "text", "id": "value", "label": "Number", "default": "25+" },
+      { "type": "text", "id": "label", "label": "Label", "default": "Years of goldsmithing" }
+    ] }
+  ],
+  "presets": [{ "name": "Photo with text over it" }]
+}
+{% endschema %}

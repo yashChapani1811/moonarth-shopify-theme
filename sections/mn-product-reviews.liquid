@@ -1,0 +1,32 @@
+{%- assign s = section.settings -%}
+{%- assign apps = section.blocks | where: 'type', '@app' -%}
+{%- if apps.size > 0 or request.design_mode or s.show_placeholder -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-reviews" id="reviews">
+  <div class="mnp-wrap">
+    <div class="mnp-head--split">
+      <h2 class="mnp-h2">{{ s.heading }}</h2>
+      {%- if s.button != blank -%}<a class="mn-btn mn-btn--line" href="{{ s.button_link | default: '#reviews' }}">{{ s.button }}</a>{%- endif -%}
+    </div>
+    {%- if apps.size > 0 -%}
+      {%- for block in section.blocks -%}{% render block %}{%- endfor -%}
+    {%- else -%}
+      <div class="mnp-reviews__ph">{{ s.placeholder }}</div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Moonarth reviews",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Reviews" },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Write a review" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "show_placeholder", "label": "Show the placeholder box in the live store", "default": true, "info": "Turn off once you add a reviews app block" },
+    { "type": "text", "id": "placeholder", "label": "Placeholder text", "default": "[REVIEWS APP WIDGET] · Star rating and customer reviews for this ring appear here." }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Moonarth reviews" }]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{%- assign s = section.settings -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-story"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="mnp-wrap">
+    <div class="mnp-story__row">
+      <div class="mnp-story__copy">
+        {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        <h2 class="mnp-h2 mnp-h2--lg">{%- if s.heading_mobile != blank -%}<span class="mnp-hide-m">{{ s.heading }}</span><span class="mnp-show-m">{{ s.heading_mobile }}</span>{%- else -%}{{ s.heading }}{%- endif -%}</h2>
+        <div class="mnp-rte">
+          <div{% if s.body_mobile != blank %} class="mnp-hide-m"{% endif %}>{{ s.body }}</div>
+          {%- if s.body_mobile != blank -%}<div class="mnp-show-m">{{ s.body_mobile }}</div>{%- endif -%}
+        </div>
+        {%- if s.quote != blank -%}
+          <figure class="mnp-quote">
+            {%- if s.portrait != blank -%}
+              <div class="mnp-quote__img">{{ s.portrait | image_url: width: 160 | image_tag: loading: 'lazy', alt: s.portrait.alt | default: '' }}</div>
+            {%- else -%}
+              <div class="mnp-quote__img mnp-ph"><span class="mnp-ph__label">Photo</span></div>
+            {%- endif -%}
+            <div>
+              <blockquote><span{% if s.quote_mobile != blank %} class="mnp-hide-m"{% endif %}>“{{ s.quote }}”</span>{% if s.quote_mobile != blank %}<span class="mnp-show-m">“{{ s.quote_mobile }}”</span>{% endif %}</blockquote>
+              {%- if s.author != blank -%}<figcaption>{{ s.author }}</figcaption>{%- endif -%}
+            </div>
+          </figure>
+        {%- endif -%}
+      </div>
+      <div class="mnp-story__media">
+        <div class="mnp-collage">
+          {%- render 'mn-pimg', image: s.image_1, label: s.label_1, cls: 'mnp-collage__a', sizes: '(min-width: 990px) 25vw, 50vw' -%}
+          {%- render 'mn-pimg', image: s.image_2, label: s.label_2, cls: 'mnp-collage__b', sizes: '(min-width: 990px) 25vw, 50vw' -%}
+          {%- render 'mn-pimg', image: s.image_3, label: s.label_3, cls: 'mnp-collage__c', sizes: '(min-width: 990px) 25vw, 50vw' -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth brand story",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "How it began" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our story" },
+    { "type": "text", "id": "heading_mobile", "label": "Heading on mobile" },
+    { "type": "richtext", "id": "body", "label": "Text" },
+    { "type": "richtext", "id": "body_mobile", "label": "Text on mobile" },
+    { "type": "header", "content": "Founder quote" },
+    { "type": "image_picker", "id": "portrait", "label": "Founder photo" },
+    { "type": "text", "id": "quote", "label": "Quote" },
+    { "type": "text", "id": "quote_mobile", "label": "Quote on mobile" },
+    { "type": "text", "id": "author", "label": "Name and role" },
+    { "type": "header", "content": "Photos" },
+    { "type": "image_picker", "id": "image_1", "label": "Tall photo" },
+    { "type": "text", "id": "label_1", "label": "Tall photo placeholder label" },
+    { "type": "image_picker", "id": "image_2", "label": "Top photo" },
+    { "type": "text", "id": "label_2", "label": "Top photo placeholder label" },
+    { "type": "image_picker", "id": "image_3", "label": "Bottom photo" },
+    { "type": "text", "id": "label_3", "label": "Bottom photo placeholder label" },
+    { "type": "text", "id": "anchor", "label": "Section ID (for # links)", "default": "story" }
+  ],
+  "presets": [{ "name": "Moonarth brand story" }]
+}
+{% endschema %}

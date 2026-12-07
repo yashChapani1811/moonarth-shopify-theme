@@ -1,0 +1,36 @@
+{%- assign s = section.settings -%}
+{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+<section class="mnp mnp-facts{% if s.style == 'velvet' %} mnp-facts--velvet mn-velvet{% else %} mnp-bg-light{% endif %}">
+  <div class="mnp-wrap">
+    <div class="mnp-facts__row" style="--cols: {{ section.blocks.size | at_most: 4 | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        <div class="mnp-fact" {{ block.shopify_attributes }}>
+          {%- render 'mn-line-icon', name: block.settings.icon, size: 30 -%}
+          <div>
+            <div class="mnp-fact__t">{%- if block.settings.title_mobile != blank -%}<span class="mnp-hide-m">{{ block.settings.title }}</span><span class="mnp-show-m">{{ block.settings.title_mobile }}</span>{%- else -%}{{ block.settings.title }}{%- endif -%}</div>
+            {%- if block.settings.text != blank -%}<div class="mnp-fact__b">{%- if block.settings.text_mobile != blank -%}<span class="mnp-hide-m">{{ block.settings.text }}</span><span class="mnp-show-m">{{ block.settings.text_mobile }}</span>{%- else -%}{{ block.settings.text }}{%- endif -%}</div>{%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Moonarth quick facts",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "light", "label": "Light" }, { "value": "velvet", "label": "Wine velvet" }], "default": "light" }
+  ],
+  "blocks": [
+    { "type": "fact", "name": "Fact", "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "options": [{"value":"diamond","label":"Diamond"},{"value":"diamond-detail","label":"Diamond (detailed)"},{"value":"shield","label":"Shield with tick"},{"value":"origin","label":"Location pin"},{"value":"value","label":"Value / price"},{"value":"certificate","label":"Certificate ribbon"},{"value":"truck","label":"Delivery truck"},{"value":"clock","label":"Clock"},{"value":"drop","label":"Water drop"},{"value":"waves","label":"Waves"},{"value":"box","label":"Box"},{"value":"check-clock","label":"Check-up clock"},{"value":"star","label":"Star"},{"value":"rings","label":"Gold ring"},{"value":"pen","label":"Pen / made by hand"},{"value":"globe","label":"Globe"},{"value":"leaf","label":"Leaf"},{"value":"recycle","label":"Recycle"},{"value":"return","label":"Return arrow"},{"value":"resize","label":"Resize"},{"value":"heart","label":"Heart"},{"value":"chat","label":"Chat"}], "default": "diamond" },
+      { "type": "text", "id": "title", "label": "Title", "default": "A real diamond" },
+      { "type": "text", "id": "text", "label": "Text", "default": "Pure carbon, 10 on the hardness scale" },
+      { "type": "text", "id": "title_mobile", "label": "Title on mobile" },
+      { "type": "text", "id": "text_mobile", "label": "Text on mobile" }
+    ] }
+  ],
+  "presets": [{ "name": "Moonarth quick facts", "blocks": [{ "type": "fact" }, { "type": "fact" }, { "type": "fact" }, { "type": "fact" }] }]
+}
+{% endschema %}

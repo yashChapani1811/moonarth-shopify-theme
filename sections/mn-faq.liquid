@@ -1,8 +1,9 @@
 {%- assign s = section.settings -%}
 {{ 'mn-collection.css' | asset_url | stylesheet_tag }}
-<section class="mn mn-section mn-faq">
+{%- if s.style == 'sans' -%}{{ 'mn-pages.css' | asset_url | stylesheet_tag }}{%- endif -%}
+<section class="mn mn-section mn-faq{% if s.style == 'sans' %} mn-faq--sans{% endif %}">
   <div class="mn-wrap mn-faq__wrap">
-    <h2 class="mn-title mn-center mn-faq__title">{{ s.heading }}</h2>
+    <h2 class="mn-title mn-center mn-faq__title">{%- if s.heading_mobile != blank -%}<span class="mn-hide-mobile">{{ s.heading }}</span><span class="mn-show-mobile">{{ s.heading_mobile }}</span>{%- else -%}{{ s.heading }}{%- endif -%}</h2>
     <div class="mn-faq__list">
       {%- for block in section.blocks -%}
         <details class="mn-faq__item" {{ block.shopify_attributes }}>
@@ -38,6 +39,8 @@
   "name": "Moonarth FAQ",
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading", "default": "Engagement Ring FAQs" },
+    { "type": "text", "id": "heading_mobile", "label": "Heading on mobile" },
+    { "type": "select", "id": "style", "label": "Style", "options": [{ "value": "serif", "label": "Serif questions (collection pages)" }, { "value": "sans", "label": "Sans questions, light background (guide pages)" }], "default": "serif" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "View All FAQs" },
     { "type": "url", "id": "button_link", "label": "Button link" },
     { "type": "checkbox", "id": "faq_schema", "label": "Add FAQ data for Google search results", "default": true }
