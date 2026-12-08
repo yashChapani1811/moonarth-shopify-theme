@@ -1,6 +1,7 @@
 {%- assign s = section.settings -%}
 {%- assign topics = section.blocks | where: 'type', 'topic' -%}
 {%- assign questions = section.blocks | where: 'type', 'question' -%}
+{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
 {{ 'mn-pages.css' | asset_url | stylesheet_tag }}
 <div class="mnp mnp-fq" data-mnp-faq>
   <div class="mnp-wrap mnp-fq__grid">
