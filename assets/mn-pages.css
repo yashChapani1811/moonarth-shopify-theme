@@ -2,6 +2,7 @@
 
 /* ---------- Shared type ---------- */
 .mnp { color: var(--mn-wine); }
+.mnp.mn-velvet, .mnp.mnp-dark { color: var(--mn-cream); }
 .mnp-wrap { max-width: 136rem; margin: 0 auto; padding: 0 4rem; box-sizing: border-box; }
 .mnp-wrap--1200 { max-width: 128rem; }
 .mnp-wrap--1100 { max-width: 118rem; }
