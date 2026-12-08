@@ -3,13 +3,49 @@
     "main": {
       "type": "mn-product",
       "blocks": {
-        "trust_1": { "type": "trust", "settings": { "icon": "truck", "text": "Free insured worldwide shipping" } },
-        "trust_2": { "type": "trust", "settings": { "icon": "clock", "text": "Made to order in 7–14 days" } },
-        "trust_3": { "type": "trust", "settings": { "icon": "diamond", "text": "Solid 14K gold" } },
-        "acc_ship": { "type": "accordion", "settings": { "title": "Shipping & Returns", "content": "<p>Free, fully insured shipping worldwide. Each ring is made to order in 7–14 days before it ships. [YOUR RETURNS POLICY]</p>" } },
-        "acc_care": { "type": "accordion", "settings": { "title": "Care", "content": "<p>Clean with warm water, mild soap and a soft brush. Take it off for the gym, swimming and housework, and store it on its own to avoid scratches.</p>" } }
+        "trust_1": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "text": "Free insured worldwide shipping"
+          }
+        },
+        "trust_2": {
+          "type": "trust",
+          "settings": {
+            "icon": "clock",
+            "text": "Made to order in 7–14 days"
+          }
+        },
+        "trust_3": {
+          "type": "trust",
+          "settings": {
+            "icon": "diamond",
+            "text": "Solid 14K gold"
+          }
+        },
+        "acc_ship": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & Returns",
+            "content": "<p>Free, fully insured shipping worldwide. Each ring is made to order in 7–14 days before it ships. [YOUR RETURNS POLICY]</p>"
+          }
+        },
+        "acc_care": {
+          "type": "accordion",
+          "settings": {
+            "title": "Care",
+            "content": "<p>Clean with warm water, mild soap and a soft brush. Take it off for the gym, swimming and housework, and store it on its own to avoid scratches.</p>"
+          }
+        }
       },
-      "block_order": ["trust_1", "trust_2", "trust_3", "acc_ship", "acc_care"],
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "acc_ship",
+        "acc_care"
+      ],
       "settings": {
         "eyebrow": "Engagement Ring",
         "collection": "engagement-rings",
@@ -26,10 +62,27 @@
     "stone": {
       "type": "mn-stone-band",
       "blocks": {
-        "c1": { "type": "card", "settings": { "title": "Lab-Grown Diamond", "text": "A real diamond, grown in a lab. The same hardness and classic white sparkle as a mined diamond.", "text_mobile": "A real diamond, grown in a lab, with a classic white sparkle." } },
-        "c2": { "type": "card", "settings": { "title": "Moissanite", "text": "Nearly as hard as diamond, with more rainbow fire, at a gentler price.", "text_mobile": "Nearly as hard as diamond, with more rainbow fire." } }
+        "c1": {
+          "type": "card",
+          "settings": {
+            "title": "Lab-Grown Diamond",
+            "text": "A real diamond, grown in a lab. The same hardness and classic white sparkle as a mined diamond.",
+            "text_mobile": "A real diamond, grown in a lab, with a classic white sparkle."
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "title": "Moissanite",
+            "text": "Nearly as hard as diamond, with more rainbow fire, at a gentler price.",
+            "text_mobile": "Nearly as hard as diamond, with more rainbow fire."
+          }
+        }
       },
-      "block_order": ["c1", "c2"],
+      "block_order": [
+        "c1",
+        "c2"
+      ],
       "settings": {
         "eyebrow": "Choose your stone",
         "heading": "Diamond or Moissanite?",
@@ -42,21 +95,62 @@
     "steps": {
       "type": "mn-steps",
       "blocks": {
-        "s1": { "type": "step", "settings": { "title": "Choose your ring", "text": "Pick your metal, carat and size. Our team can help you by chat or video call." } },
-        "s2": { "type": "step", "settings": { "title": "Crafted in India", "text": "Our jewellers set your stone and finish your ring by hand in 7–14 days." } },
-        "s3": { "type": "step", "settings": { "title": "Delivered to you", "text": "Your ring arrives free and fully insured, in a Moonarth box, anywhere in the world." } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Choose your ring",
+            "text": "Pick your metal, carat and size. Our team can help you by chat or video call."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Crafted in India",
+            "text": "Our jewellers set your stone and finish your ring by hand in 7–14 days."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Delivered to you",
+            "text": "Your ring arrives free and fully insured, in a Moonarth box, anywhere in the world."
+          }
+        }
       },
-      "block_order": ["s1", "s2", "s3"],
-      "settings": { "eyebrow": "Made to order", "heading": "From Our Bench to Your Hand", "heading_mobile": "From Our Bench to You" }
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "eyebrow": "Made to order",
+        "heading": "From Our Bench to Your Hand",
+        "heading_mobile": "From Our Bench to You"
+      }
     },
     "reviews": {
       "type": "mn-product-reviews",
-      "settings": { "heading": "Reviews", "button": "Write a review", "show_placeholder": true, "placeholder": "[REVIEWS APP WIDGET] · Star rating and customer reviews for this ring appear here." }
+      "settings": {
+        "heading": "Reviews",
+        "button": "Write a review",
+        "show_placeholder": true,
+        "placeholder": "[REVIEWS APP WIDGET] · Star rating and customer reviews for this ring appear here."
+      }
     },
     "related": {
       "type": "mn-related",
-      "settings": { "heading": "You May Also Love", "limit": 4, "collection": "engagement-rings" }
+      "settings": {
+        "heading": "You May Also Love",
+        "limit": 4,
+        "collection": "engagement-rings"
+      }
     }
   },
-  "order": ["main", "stone", "steps", "reviews", "related"]
+  "order": [
+    "main",
+    "stone",
+    "steps",
+    "reviews",
+    "related"
+  ]
 }
