@@ -329,10 +329,10 @@
 .mnp-ov--hero.mnp-ov--center .mnp-h1 { font-size: 6.8rem; margin: 1.6rem 0 2rem; }
 .mnp-ov--hero.mnp-ov--center .mnp-ov__text { margin: 0 auto 3.2rem; max-width: 60rem; }
 .mnp-ov--hero .mnp-ov__copy { max-width: 66rem; }
-.mnp-tips { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8rem 3.2rem; margin-top: 2.8rem; }
-.mnp-tip { border-top: 1px solid rgba(221,200,179,.45); padding-top: 1.8rem; }
-.mnp-tip h3 { font-family: var(--font-heading-family); font-weight: 700; font-size: 2.4rem; margin: 0 0 .8rem; color: var(--mn-ivory); }
-.mnp-tip p { font-size: 1.6rem; line-height: 1.65; margin: 0; }
+.mnp-otips { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8rem 3.2rem; margin-top: 2.8rem; }
+.mnp-otip { border-top: 1px solid rgba(221,200,179,.45); padding-top: 1.8rem; }
+.mnp-otip h3 { font-family: var(--font-heading-family); font-weight: 700; font-size: 2.4rem; margin: 0 0 .8rem; color: var(--mn-ivory); }
+.mnp-otip p { font-size: 1.6rem; line-height: 1.65; margin: 0; }
 .mnp-ov--tips.mnp-ov--right .mnp-ov__copy { max-width: 62rem; }
 .mnp-ov--tips .mnp-h2 { margin-bottom: 0; }
 .mnp-search { position: relative; width: 100%; display: flex; align-items: center; gap: 1.2rem; background: var(--mn-ivory); border-radius: 8px; padding: 0 .8rem 0 2rem; height: 6rem; max-width: 62rem; margin: 0 auto; color: var(--mn-wine); box-sizing: border-box; }
@@ -754,10 +754,10 @@
   .mnp-ov--hero.mnp-ov--center .mnp-ov__caption { text-align: left; }
   .mnp-search { height: 5.2rem; padding: 0 1.6rem; gap: 1rem; max-width: none; }
   .mnp-search__status { text-align: left; }
-  .mnp-tips { grid-template-columns: 1fr; gap: 1.6rem; margin-top: .8rem; }
-  .mnp-tip { padding-top: 1.4rem; }
-  .mnp-tip h3 { font-size: 2.1rem; margin-bottom: .6rem; }
-  .mnp-tip p { font-size: 1.5rem; line-height: 1.6; }
+  .mnp-otips { grid-template-columns: 1fr; gap: 1.6rem; margin-top: .8rem; }
+  .mnp-otip { padding-top: 1.4rem; }
+  .mnp-otip h3 { font-size: 2.1rem; margin-bottom: .6rem; }
+  .mnp-otip p { font-size: 1.5rem; line-height: 1.6; }
   .mnp-ov--tips .mnp-h2 { margin-bottom: 1.4rem; }
 
   .mnp-vals-sec--links { padding: 5.2rem 0 4.4rem; }

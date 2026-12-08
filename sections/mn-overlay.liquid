@@ -31,8 +31,8 @@
         </dl>
       {%- endif -%}
       {%- if tips.size > 0 -%}
-        <div class="mnp-tips">
-          {%- for block in tips -%}<div class="mnp-tip" {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>{%- endfor -%}
+        <div class="mnp-otips">
+          {%- for block in tips -%}<div class="mnp-otip" {{ block.shopify_attributes }}><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>{%- endfor -%}
         </div>
       {%- endif -%}
       {%- if s.search -%}
