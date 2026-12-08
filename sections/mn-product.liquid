@@ -235,7 +235,7 @@
         <div class="mnpd-size">
           <div class="mnpd-size__top">
             <label class="mnpd-label" for="mnpd-size-{{ section.id }}">Ring size</label>
-            {%- if s.size_guide_link != blank -%}<a class="mnpd-ulink" href="{{ s.size_guide_link }}">Size guide</a>{%- endif -%}
+            <a class="mnpd-ulink" href="{{ s.size_guide_link | default: '/pages/ring-size-guide' }}">Size guide</a>
           </div>
           {%- if size_i > -1 -%}
             {%- assign size_opt = product.options_with_values[size_i] -%}
@@ -392,8 +392,7 @@
     {
       "type": "url",
       "id": "size_guide_link",
-      "label": "Size guide link",
-      "default": "/pages/ring-size-guide"
+      "label": "Size guide link","info": "Leave blank to use /pages/ring-size-guide"
     },
     {
       "type": "header",
