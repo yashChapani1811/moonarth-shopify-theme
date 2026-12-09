@@ -156,7 +156,7 @@
 .mnp-checks svg { flex: 0 0 2rem; color: var(--mn-gold); }
 .mnp-report { flex: 1 1 46rem; min-width: 0; background: var(--mn-ivory-light); color: var(--mn-wine); border-radius: 8px; padding: 3.6rem; box-shadow: 0 24px 60px rgba(10,2,4,.35); box-sizing: content-box; }
 .mnp-report__head { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; border-bottom: 1px solid var(--mn-cream); padding-bottom: 1.8rem; margin-bottom: 1.8rem; font-size: 1.2rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
-.mnp-report__logo { color: var(--mn-wine-mid); letter-spacing: 0; text-transform: none; font-weight: 400; }
+.mnp-report__logo { color: var(--mn-wine-mid); }
 .mnp-report__logo img { max-height: 2.8rem; width: auto; display: block; }
 .mnp-report dl { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 2.4rem; margin: 0; font-size: 1.5rem; }
 .mnp-report dt { font-size: 1.2rem; letter-spacing: .1em; text-transform: uppercase; color: var(--mn-wine-mid); }
@@ -596,7 +596,7 @@
   .mnp-cmp-m__head { display: grid; grid-template-columns: repeat(var(--mc, 2), minmax(0,1fr)); background: var(--mn-wine); color: var(--mn-ivory); border-radius: 8px 8px 0 0; }
   .mnp-cmp-m__head div { padding: 1.2rem 1.4rem; font-family: var(--font-heading-family); font-size: 1.9rem; font-weight: 700; }
   .mnp-cmp-m__row { border-bottom: 1px solid var(--mn-cream); padding: 1.2rem 0; }
-  .mnp-cmp-m__row:nth-child(odd) { background: var(--mn-ivory-light); }
+  .mnp-cmp-m__row:nth-child(even) { background: var(--mn-ivory-light); }
   .mnp-cmp-m__k { font-size: 1.1rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; padding: 0 1.4rem .6rem; }
   .mnp-cmp-m__v { display: grid; grid-template-columns: repeat(var(--mc, 2), minmax(0,1fr)); font-size: 1.4rem; line-height: 1.45; }
   .mnp-cmp-m__v div { padding: 0 1.4rem; }
@@ -632,7 +632,7 @@
   .mnp-icard p { font-size: 1.3rem; line-height: 1.5; }
   .mnp-head--left-m { text-align: left; }
 
-  .mnp-rail-m { display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: none; margin: 0 -2rem; padding: 0 2rem; scroll-snap-type: x proximity; }
+  .mnp-rail-m { display: flex; gap: 1rem; overflow-x: auto; scrollbar-width: none; margin: 0 -2rem; padding: 0 2rem; scroll-snap-type: x proximity; scroll-padding-inline: 2rem; }
   .mnp-rail-m::-webkit-scrollbar { display: none; }
   .mnp-rail-m > * { scroll-snap-align: start; }
   .mnp-shapes-sec { padding: 4.8rem 0 2.4rem; }
@@ -650,8 +650,7 @@
   .mnp-pcard__sub { display: none; }
   .mnp-pcard__price { font-size: 1.5rem; }
   .mnp-featured { padding: 2.4rem 0 4.8rem; }
-  .mnp-featured { padding: 4.8rem 0 9.6rem; }
-.mnp-featured__title { text-align: left; font-size: 2.6rem; margin: 0 0 1.8rem; }
+  .mnp-featured__title { text-align: left; font-size: 2.6rem; margin: 0 0 1.8rem; }
   .mnp-featured__more { margin-top: 2.4rem; }
   .mnp-featured__more .mn-btn { width: 100%; min-height: 5.2rem; padding: 0 1.6rem; }
 
