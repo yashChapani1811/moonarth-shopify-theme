@@ -18,6 +18,7 @@
           "type": "announcement",
           "settings": {
             "text": "Free worldwide shipping on all orders \u00b7 Made to order in 7\u201314 days",
+            "text_mobile": "Free worldwide shipping",
             "text_alignment": "center",
             "color_scheme": "scheme-4",
             "link": ""

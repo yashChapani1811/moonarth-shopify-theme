@@ -100,9 +100,8 @@
                       >
                     {%- endif -%}
                     <p class="announcement-bar__message h5">
-                      {%- assign mn_ann = block.settings.text | split: ' · ' -%}
-                      {%- if mn_ann.size > 1 -%}
-                        <span>{{ mn_ann.first | escape }}<span class="mn-hide-mobile"> · {{ block.settings.text | remove_first: mn_ann.first | remove_first: ' · ' | escape }}</span></span>
+                      {%- if block.settings.text_mobile != blank -%}
+                        <span class="mn-hide-mobile">{{ block.settings.text | escape }}</span><span class="mn-show-mobile">{{ block.settings.text_mobile | escape }}</span>
                       {%- else -%}
                         <span>{{ block.settings.text | escape }}</span>
                       {%- endif -%}
@@ -173,7 +172,9 @@
   "max_blocks": 12,
   "class": "announcement-bar-section",
   "enabled_on": {
-    "groups": ["header"]
+    "groups": [
+      "header"
+    ]
   },
   "settings": [
     {
@@ -191,13 +192,13 @@
       "unit": "s",
       "label": "t:sections.announcement-bar.settings.change_slides_speed.label",
       "default": 5
-    },    
+    },
     {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:sections.all.colors.label",
       "default": "scheme-4"
-    },  
+    },
     {
       "type": "checkbox",
       "id": "show_line_separator",
@@ -210,8 +211,8 @@
     },
     {
       "type": "paragraph",
-         "content": "t:sections.announcement-bar.settings.paragraph.content"
-    },             
+      "content": "t:sections.announcement-bar.settings.paragraph.content"
+    },
     {
       "type": "checkbox",
       "id": "show_social",
@@ -244,6 +245,12 @@
           "id": "text",
           "default": "t:sections.announcement-bar.blocks.announcement.settings.text.default",
           "label": "t:sections.announcement-bar.blocks.announcement.settings.text.label"
+        },
+        {
+          "type": "text",
+          "id": "text_mobile",
+          "label": "Text on mobile",
+          "info": "Optional, shorter text for small screens"
         },
         {
           "type": "url",
