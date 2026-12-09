@@ -899,4 +899,5 @@
   .mnp-mt--eco .mnp-mt__body { margin-bottom: 0; }
   .mnp-sec:has(.mnp-cmp-m) .mnp-lead { display: none; }
   .mnp-grade { row-gap: 0; }
+  .mn-faq--sans .mn-faq__item summary { min-height: 7.6rem; }
 }
