@@ -897,4 +897,6 @@
   .mnp-stats { text-align: left; }
   .mnp-mt--eco .mnp-rte p { line-height: 1.65; }
   .mnp-mt--eco .mnp-mt__body { margin-bottom: 0; }
+  .mnp-sec:has(.mnp-cmp-m) .mnp-lead { display: none; }
+  .mnp-grade { row-gap: 0; }
 }
