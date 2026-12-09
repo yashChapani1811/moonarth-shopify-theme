@@ -29,7 +29,7 @@
             {%- for block in items -%}
               <li {{ block.shopify_attributes }}>
                 {%- render 'mn-line-icon', name: block.settings.icon, size: 28 -%}
-                <div><h3>{{ block.settings.title }}</h3><p>{{ block.settings.text }}</p></div>
+                <div><h3>{{ block.settings.title }}</h3><p{% if block.settings.text_mobile != blank %} class="mnp-hide-m"{% endif %}>{{ block.settings.text }}</p>{%- if block.settings.text_mobile != blank -%}<p class="mnp-show-m">{{ block.settings.text_mobile }}</p>{%- endif -%}</div>
               </li>
             {%- endfor -%}
           </ul>
@@ -316,6 +316,12 @@
           "type": "textarea",
           "id": "text",
           "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "text_mobile",
+          "label": "Text on mobile",
+          "info": "Optional"
         }
       ]
     }

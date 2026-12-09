@@ -9,7 +9,8 @@
           {%- render 'mn-line-icon', name: block.settings.icon, size: 36, stroke: 1.1 -%}
           <div class="mnp-val__body">
             <h3>{{ block.settings.title }}</h3>
-            <p>{{ block.settings.text }}</p>
+            <p{% if block.settings.text_mobile != blank %} class="mnp-hide-m"{% endif %}>{{ block.settings.text }}</p>
+            {%- if block.settings.text_mobile != blank -%}<p class="mnp-show-m">{{ block.settings.text_mobile }}</p>{%- endif -%}
           </div>
           {%- if block.settings.link_label != blank -%}<span class="mnp-val__l">{{ block.settings.link_label }}</span>{%- endif -%}
           {%- render 'mn-line-icon', name: 'arrow', size: 18, stroke: 1.4, class: 'mnp-val__arrow' -%}
@@ -221,6 +222,12 @@
           "type": "textarea",
           "id": "text",
           "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "text_mobile",
+          "label": "Text on mobile",
+          "info": "Optional"
         },
         {
           "type": "text",

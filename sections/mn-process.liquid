@@ -16,7 +16,8 @@
           <div class="mnp-process__body">
             <div class="mnp-process__num"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span aria-hidden="true"></span></div>
             <h3>{{ block.settings.title }}</h3>
-            <p>{{ block.settings.text }}</p>
+            <p{% if block.settings.text_mobile != blank %} class="mnp-hide-m"{% endif %}>{{ block.settings.text }}</p>
+            {%- if block.settings.text_mobile != blank -%}<p class="mnp-show-m">{{ block.settings.text_mobile }}</p>{%- endif -%}
           </div>
         </li>
       {%- endfor -%}
@@ -28,20 +29,85 @@
   "name": "Moonarth making steps",
   "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "From sketch to doorstep" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "How Your Ring Is Made" },
-    { "type": "textarea", "id": "note", "label": "Note" },
-    { "type": "textarea", "id": "note_mobile", "label": "Note on mobile" },
-    { "type": "text", "id": "anchor", "label": "Section ID (for # links)", "default": "how-its-made" }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small line above heading",
+      "default": "From sketch to doorstep"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "How Your Ring Is Made"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note"
+    },
+    {
+      "type": "textarea",
+      "id": "note_mobile",
+      "label": "Note on mobile"
+    },
+    {
+      "type": "text",
+      "id": "anchor",
+      "label": "Section ID (for # links)",
+      "default": "how-its-made"
+    }
   ],
   "blocks": [
-    { "type": "step", "name": "Step", "settings": [
-      { "type": "image_picker", "id": "image", "label": "Photo" },
-      { "type": "text", "id": "image_label", "label": "Placeholder label" },
-      { "type": "text", "id": "title", "label": "Title", "default": "Design" },
-      { "type": "textarea", "id": "text", "label": "Text" }
-    ] }
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "text",
+          "id": "image_label",
+          "label": "Placeholder label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Design"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "textarea",
+          "id": "text_mobile",
+          "label": "Text on mobile",
+          "info": "Optional"
+        }
+      ]
+    }
   ],
-  "presets": [{ "name": "Moonarth making steps", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+  "presets": [
+    {
+      "name": "Moonarth making steps",
+      "blocks": [
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        },
+        {
+          "type": "step"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

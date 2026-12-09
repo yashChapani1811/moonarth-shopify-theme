@@ -52,7 +52,8 @@
             "title": "Lab-grown diamonds",
             "text": "Real diamonds, chemically and optically identical to mined ones, grown without digging up the earth.",
             "link_label": "Explore diamonds",
-            "link": "/pages/lab-grown-diamonds"
+            "link": "/pages/lab-grown-diamonds",
+            "text_mobile": "Real diamonds, identical to mined ones, grown without digging up the earth."
           }
         },
         "v2": {
@@ -62,7 +63,8 @@
             "title": "Moissanite",
             "text": "A brilliant gem in its own right, with more fire than a diamond and a price that leaves room for life.",
             "link_label": "Explore moissanite",
-            "link": "/pages/moissanite"
+            "link": "/pages/moissanite",
+            "text_mobile": "A brilliant gem of its own, with more fire than a diamond."
           }
         },
         "v3": {
@@ -72,7 +74,8 @@
             "title": "Solid gold only",
             "text": "Every setting is solid 14k or 18k gold or platinum. Never plated, never hollow, made to be worn for life.",
             "link_label": "Our metals",
-            "link": "/collections/engagement-rings"
+            "link": "/collections/engagement-rings",
+            "text_mobile": "Solid 14k or 18k gold or platinum. Never plated, never hollow."
           }
         },
         "v4": {
@@ -82,7 +85,8 @@
             "title": "Made to order",
             "text": "Nothing sits in a warehouse. Your piece is made for you after you order, so nothing is wasted.",
             "link_label": "How it’s made",
-            "link": "/pages/about#how-its-made"
+            "link": "/pages/about#how-its-made",
+            "text_mobile": "Made for you after you order, so nothing is wasted."
           }
         },
         "v5": {
@@ -92,7 +96,8 @@
             "title": "Shipped worldwide",
             "text": "Free, fully insured delivery to [NUMBER] countries, in discreet packaging with tracking to your door.",
             "link_label": "Shipping & returns",
-            "link": "/pages/shipping-returns"
+            "link": "/pages/shipping-returns",
+            "text_mobile": "Free, insured delivery to [NUMBER] countries, tracked to your door."
           }
         }
       },
@@ -134,7 +139,8 @@
           "settings": {
             "title": "Design",
             "text": "Each design starts as a hand sketch, then becomes a precise 3D model so every claw and curve is right.",
-            "image_label": "Photo · Sketch beside a 3D render"
+            "image_label": "Photo · Sketch beside a 3D render",
+            "text_mobile": "A hand sketch becomes a precise 3D model."
           }
         },
         "p2": {
@@ -142,7 +148,8 @@
           "settings": {
             "title": "Cast",
             "text": "Your setting is cast in solid gold or platinum, then cleaned and shaped by hand at the bench.",
-            "image_label": "Photo · Molten gold being poured"
+            "image_label": "Photo · Molten gold being poured",
+            "text_mobile": "Cast in solid gold or platinum, then shaped at the bench."
           }
         },
         "p3": {
@@ -150,7 +157,8 @@
           "settings": {
             "title": "Select",
             "text": "We hand-pick your centre stone to the grade you chose and check it against its certificate.",
-            "image_label": "Photo · Stone held in tweezers"
+            "image_label": "Photo · Stone held in tweezers",
+            "text_mobile": "Your centre stone is hand-picked and checked against its certificate."
           }
         },
         "p4": {
@@ -158,7 +166,8 @@
           "settings": {
             "title": "Set & polish",
             "text": "A master setter secures each stone, then the piece is polished until it shines from every angle.",
-            "image_label": "Photo · Setter at work under a loupe"
+            "image_label": "Photo · Setter at work under a loupe",
+            "text_mobile": "A master setter secures each stone, then it is polished to shine."
           }
         },
         "p5": {
@@ -166,7 +175,8 @@
           "settings": {
             "title": "Check & ship",
             "text": "A final quality check, a certificate and a gift box, then it is insured and on its way to you.",
-            "image_label": "Photo · Ring in its Moonarth box"
+            "image_label": "Photo · Ring in its Moonarth box",
+            "text_mobile": "Final check, certificate and gift box, then insured to your door."
           }
         }
       },
@@ -249,7 +259,8 @@
           "settings": {
             "icon": "leaf",
             "title": "No new mining for our diamonds",
-            "text": "Lab-grown diamonds and moissanite are created above ground, so no land is dug up for them."
+            "text": "Lab-grown diamonds and moissanite are created above ground, so no land is dug up for them.",
+            "text_mobile": "Lab-grown diamonds and moissanite are created above ground."
           }
         },
         "e2": {
@@ -257,7 +268,8 @@
           "settings": {
             "icon": "recycle",
             "title": "Recycled gold",
-            "text": "[CONFIRM: share of recycled gold and platinum, e.g. “100% recycled”]."
+            "text": "[CONFIRM: share of recycled gold and platinum, e.g. “100% recycled”].",
+            "text_mobile": "[CONFIRM: share of recycled gold and platinum]."
           }
         },
         "e3": {
@@ -265,7 +277,8 @@
           "settings": {
             "icon": "check-clock",
             "title": "Made only when ordered",
-            "text": "No unsold stock, no overproduction. We make exactly what our customers ask for."
+            "text": "No unsold stock, no overproduction. We make exactly what our customers ask for.",
+            "text_mobile": "No unsold stock and no overproduction."
           }
         },
         "e4": {
@@ -273,7 +286,8 @@
           "settings": {
             "icon": "box",
             "title": "Thoughtful packaging",
-            "text": "[CONFIRM: packaging materials, e.g. recycled card and plastic-free inserts]."
+            "text": "[CONFIRM: packaging materials, e.g. recycled card and plastic-free inserts].",
+            "text_mobile": "[CONFIRM: packaging materials]."
           }
         }
       },
@@ -295,7 +309,8 @@
           "settings": {
             "icon": "certificate",
             "title": "Certified stones",
-            "text": "A certificate with every centre stone"
+            "text": "A certificate with every centre stone",
+            "text_mobile": "With every centre stone"
           }
         },
         "f2": {
@@ -303,7 +318,8 @@
           "settings": {
             "icon": "shield",
             "title": "[WARRANTY LENGTH] warranty",
-            "text": "On craftsmanship and settings"
+            "text": "On craftsmanship and settings",
+            "text_mobile": "On craftsmanship"
           }
         },
         "f3": {
@@ -319,7 +335,8 @@
           "settings": {
             "icon": "resize",
             "title": "Free resizing",
-            "text": "[CONFIRM: first resize free within X days]"
+            "text": "[CONFIRM: first resize free within X days]",
+            "text_mobile": "[CONFIRM terms]"
           }
         }
       },
