@@ -737,7 +737,7 @@
   .mnp-steps .mnp-h2 { font-size: 2.4rem; letter-spacing: .04em; }
   .mnp-steps__row { display: flex; gap: 1.2rem; overflow-x: auto; scrollbar-width: none; margin: 0 -2rem; padding: 0 2rem; }
   .mnp-steps__row::-webkit-scrollbar { display: none; }
-  .mnp-step { flex: 0 0 26rem; background: var(--mn-ivory); padding: 2.4rem 2rem; text-align: left; align-items: flex-start; gap: 1rem; box-sizing: border-box; }
+  .mnp-step { flex: 0 0 26rem; background: var(--mn-ivory); padding: 2.4rem 2rem; text-align: left; align-items: flex-start; gap: 1rem; box-sizing: content-box; }
   .mnp-step__n { width: 4.4rem; height: 4.4rem; font-size: 2rem; }
   .mnp-step h3 { font-size: 2.2rem; margin: 0; }
   .mnp-step p { font-size: 1.4rem; line-height: 1.6; }
