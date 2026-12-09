@@ -358,3 +358,25 @@ a:hover .mn-media img { transform: scale(1.03); }
   .mn-footer__mobile-brand .mn-wordmark__sub { font-size: 8px; margin-top: 5px; }
   .mn-footer__copy { opacity: .85; }
 }
+
+/* UI polish: states, focus, touch targets, overflow safety (no layout change) */
+:where(.mn, .mnp, .mnpd, .mn-faq, .mn-header, .mn-footer) :is(a, button, summary, input, select, textarea, [tabindex]):focus-visible { outline: 2px solid var(--mn-gold, #B8936A); outline-offset: 2px; }
+:where(.mn, .mnp, .mnpd, .mn-faq, .mn-header, .mn-footer) :is(a, button, summary, input, select, textarea):focus:not(:focus-visible) { outline: none; }
+.mn-btn { transition: background .2s ease, color .2s ease, border-color .2s ease, transform .1s ease; }
+.mn-btn:active { transform: scale(.98); }
+.mn-btn[disabled], .mn-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
+:where(.mn, .mnp, .mnpd) img { max-width: 100%; }
+:where(.mn, .mnp, .mnpd) :is(h1, h2, h3, h4, p, li) { overflow-wrap: break-word; }
+.mn-ring__swatch, .mn-ring__wish { position: relative; -webkit-tap-highlight-color: transparent; }
+.mn-ring__name a::after { content: ""; position: absolute; inset: 0; }
+.mn-ring { position: relative; }
+.mn-ring__row { position: relative; z-index: 2; }
+.mn-ring__media { z-index: 1; }
+@media (hover: hover) { .mn-ring:hover .mn-ring__img { transform: scale(1.03); } .mn-ring__img { transition: transform .6s ease; } }
+@media screen and (max-width: 749px) {
+  .mn-ring__swatch::after { content: ""; position: absolute; inset: -.4rem 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mn-btn, .mn-ring__img { transition: none; }
+  .mn-btn:active, .mn-ring:hover .mn-ring__img { transform: none; }
+}
