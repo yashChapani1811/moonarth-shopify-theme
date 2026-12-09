@@ -380,3 +380,58 @@ a:hover .mn-media img { transform: scale(1.03); }
   .mn-btn, .mn-ring__img { transition: none; }
   .mn-btn:active, .mn-ring:hover .mn-ring__img { transform: none; }
 }
+
+/* ===== Motion (see mn-motion.js). Transform + opacity only. ===== */
+:root { --mn-ease-out: cubic-bezier(.2, .7, .2, 1); --mn-ease-soft: cubic-bezier(.25, .1, .25, 1); }
+@keyframes mnUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes mnFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mnZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance on first paint: eyebrow, title, text, buttons rise in sequence */
+  #MainContent > .shopify-section:first-child :is(.mn-eyebrow, .mnp-eyebrow, h1, .mn-chero__text, .mnp-lead, .mn-lead, .mn-hero__text, .mn-btn) {
+    animation: mnUp .8s var(--mn-ease-out) backwards;
+  }
+  #MainContent > .shopify-section:first-child :is(.mn-eyebrow, .mnp-eyebrow) { animation-delay: .05s; }
+  #MainContent > .shopify-section:first-child h1 { animation-delay: .15s; }
+  #MainContent > .shopify-section:first-child :is(.mn-chero__text, .mnp-lead, .mn-lead, .mn-hero__text) { animation-delay: .28s; }
+  #MainContent > .shopify-section:first-child .mn-btn { animation-delay: .4s; }
+  #MainContent > .shopify-section:first-child :is(.mn-hero__media, .mnp-ov__bg, .mnp-hero__media) img { animation: mnZoom 1.6s var(--mn-ease-soft) backwards; }
+  .mn-crumbs, .mnpd-crumbs { animation: mnFade .6s ease-out backwards; }
+
+  /* Scroll reveal */
+  .mn-rv { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--mn-ease-out) var(--rv-d, 0ms), transform .7s var(--mn-ease-out) var(--rv-d, 0ms); }
+  .mn-rv.is-in { opacity: 1; transform: none; }
+  .mn-rv--media.is-in img { animation: mnZoom 1.2s var(--mn-ease-soft) var(--rv-d, 0ms) backwards; }
+
+  /* Hover: gentle lift on content cards */
+  @media (hover: hover) {
+    :is(.mn-guide, .mnp-card, .mnp-icard, .mnp-ccard, .mnp-stone__card, .mnp-sizer__card) { transition: transform .3s var(--mn-ease-out), box-shadow .3s var(--mn-ease-out); }
+    :is(.mn-guide, .mnp-card, .mnp-icard, .mnp-ccard, .mnp-stone__card, .mnp-sizer__card):hover { transform: translateY(-4px); box-shadow: 0 14px 32px -18px rgba(42, 7, 12, .35); }
+    .mn-shape { transition: transform .25s var(--mn-ease-out), background-color .25s ease, color .25s ease; }
+    .mn-shape:hover { transform: translateY(-2px); }
+    .mn-ring__wish { transition: transform .2s var(--mn-ease-out); }
+    .mn-ring__wish:hover { transform: scale(1.12); }
+    .mn-btn:hover { transform: translateY(-1px); }
+    .mn-btn:active { transform: scale(.98); }
+    /* Nav: underline draws in from the left */
+    .mn-header__nav a:not([aria-current="page"]) { background: linear-gradient(currentColor, currentColor) 0 calc(100% - .1rem) / 0 1px no-repeat; transition: background-size .35s var(--mn-ease-out); }
+    .mn-header__nav a:not([aria-current="page"]):hover { text-decoration: none; background-size: 100% 1px; }
+  }
+  .mn-ring__wish[aria-pressed="true"] svg { animation: mnPop .35s var(--mn-ease-out); }
+  @keyframes mnPop { 40% { transform: scale(1.3); } }
+
+  /* FAQ / accordions: answer glides in when opened */
+  :is(.mn-faq__item, .mnpd-acc details)[open] > :not(summary) { animation: mnUp .45s var(--mn-ease-out); }
+  .mn-faq__plus, .mnpd-acc__icon { transition: transform .3s var(--mn-ease-out); }
+  :is(.mn-faq__item, .mnpd-acc details)[open] :is(.mn-faq__plus, .mnpd-acc__icon) { transform: rotate(180deg); }
+
+  /* Swatch picks and selected options settle smoothly */
+  .mn-ring__swatch span { transition: box-shadow .25s ease, transform .25s var(--mn-ease-out); }
+  .mn-ring__swatch:hover span { transform: scale(1.12); }
+  .mn-ring__img { transition: transform .6s ease, opacity .3s ease; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mn-rv { opacity: 1 !important; transform: none !important; }
+}
+@media print { .mn-rv { opacity: 1 !important; transform: none !important; } }
