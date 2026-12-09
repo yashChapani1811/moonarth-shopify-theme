@@ -233,12 +233,14 @@
 .mnp-ov--center .mnp-ov__copy { max-width: 68rem; display: flex; flex-direction: column; align-items: center; }
 .mnp-ov--center.mnp-ov--stats .mnp-ov__inner { padding-top: 12rem; padding-bottom: 12rem; }
 .mnp-ov--center.mnp-ov--stats .mnp-ov__copy { max-width: 120rem; width: 100%; }
+.mnp-ov--center.mnp-ov--stats .mnp-ov__text { max-width: 62rem; margin-bottom: 5.6rem; }
 .mnp-ov .mnp-h2 { color: var(--mn-ivory); margin: 1.4rem 0 2.2rem; }
 .mnp-ov--center .mnp-h2 { margin-bottom: 2rem; }
+@media (min-width: 750px) { .mnp-ov .mnp-h2--xl { font-size: var(--ovh, 5.2rem); } }
 .mnp-ov__text { font-size: 1.8rem; line-height: 1.7; margin: 0 0 1.6rem; }
 .mnp-ov__text p { margin: 0 0 1.6rem; }
 .mnp-ov__text p:last-child { margin: 0; }
-.mnp-ov--center .mnp-ov__text { max-width: 62rem; margin-bottom: 3.4rem; line-height: 1.65; }
+.mnp-ov--center .mnp-ov__text { max-width: 56rem; margin-bottom: 3.4rem; line-height: 1.65; }
 .mnp-ov--stats .mnp-ov__text { margin-bottom: 5.6rem; }
 .mnp-ov .mnp-btns { margin-top: 1.8rem; }
 .mnp-ov--hero .mnp-btns { margin-top: 0; }
@@ -262,7 +264,7 @@
 .mnp-quote__img { width: 6.4rem; height: 6.4rem; flex: 0 0 6.4rem; border-radius: 50%; overflow: hidden; }
 .mnp-quote__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .mnp-quote__img .mnp-ph__label { font-size: .9rem; padding: 0; letter-spacing: .1em; }
-.mnp-quote blockquote { margin: 0; font-family: var(--font-heading-family); font-style: italic; font-size: 2.2rem; font-weight: 500; line-height: 1.3; }
+.mnp-quote blockquote { border: 0; padding: 0; color: inherit; margin: 0; font-family: var(--font-heading-family); font-style: italic; font-size: 2.2rem; font-weight: 500; line-height: 1.3; }
 .mnp-quote figcaption { font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mn-wine-mid); margin-top: .6rem; }
 .mnp-collage { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
 .mnp-collage__a { grid-row: span 2; aspect-ratio: 3 / 5; }
@@ -334,7 +336,7 @@
 .mnp-ov--hero.mnp-ov--center .mnp-ov__copy { margin: auto; max-width: 76rem; padding-bottom: 4rem; text-align: center; }
 .mnp-ov--hero.mnp-ov--center .mnp-h1 { font-size: 6.8rem; margin: 1.6rem 0 2rem; }
 .mnp-ov--hero.mnp-ov--center .mnp-ov__text { margin: 0 auto 3.2rem; max-width: 60rem; }
-.mnp-ov--hero .mnp-ov__copy { max-width: 66rem; }
+.mnp-ov--hero .mnp-ov__copy { max-width: var(--ovw, 64rem); }
 .mnp-otips { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8rem 3.2rem; margin-top: 2.8rem; }
 .mnp-otip { border-top: 1px solid rgba(221,200,179,.45); padding-top: 1.8rem; }
 .mnp-otip h3 { font-family: var(--font-heading-family); font-weight: 700; font-size: 2.4rem; margin: 0 0 .8rem; color: var(--mn-ivory); }

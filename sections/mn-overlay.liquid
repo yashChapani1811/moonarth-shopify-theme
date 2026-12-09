@@ -2,7 +2,7 @@
 {%- assign stats = section.blocks | where: 'type', 'stat' -%}
 {%- assign tips = section.blocks | where: 'type', 'tip' -%}
 {{ 'mn-pages.css' | asset_url | stylesheet_tag }}
-<section class="mnp mnp-ov mnp-ov--{{ s.align }}{% if s.hero %} mnp-ov--hero{% endif %}{% if stats.size > 0 %} mnp-ov--stats{% else %} mnp-ov--fixed{% endif %}{% if s.tone == 'alt' %} mnp-ov--alt{% endif %}{% if tips.size > 0 %} mnp-ov--tips{% endif %}{% if s.search %} mnp-ov--search{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %} style="--h: {{ s.height }}px; --hm: {{ s.height_mobile }}px;">
+<section class="mnp mnp-ov mnp-ov--{{ s.align }}{% if s.hero %} mnp-ov--hero{% endif %}{% if stats.size > 0 %} mnp-ov--stats{% else %} mnp-ov--fixed{% endif %}{% if s.tone == 'alt' %} mnp-ov--alt{% endif %}{% if tips.size > 0 %} mnp-ov--tips{% endif %}{% if s.search %} mnp-ov--search{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %} style="--h: {{ s.height }}px; --hm: {{ s.height_mobile }}px; --ovw: {{ s.copy_width | default: 640 }}px;">
   {%- assign load = 'lazy' -%}{%- if s.hero -%}{%- assign load = 'eager' -%}{%- endif -%}
   {%- if s.image != blank -%}
     <div class="mnp-ov__bg{% if s.image_mobile != blank %} mnp-hide-m{% endif %}">{{ s.image | image_url: width: 2400 | image_tag: loading: load, sizes: '100vw', widths: '750, 1100, 1500, 1920, 2400', alt: s.image.alt | default: '' }}</div>
@@ -19,7 +19,7 @@
       {%- if s.hero -%}
         <h1 class="mnp-h1">{{ s.heading | default: page.title }}</h1>
       {%- else -%}
-        <h2 class="mnp-h2 mnp-h2--xl">{{ s.heading }}</h2>
+        <h2 class="mnp-h2 mnp-h2--xl"{% if s.heading_size != blank and s.heading_size != "52" %} style="--ovh: {{ s.heading_size }}px;"{% endif %}>{{ s.heading }}</h2>
       {%- endif -%}
       {%- if s.body != blank -%}
         <div class="mnp-ov__text{% if s.body_mobile != blank %} mnp-hide-m{% endif %}">{{ s.body }}</div>
@@ -69,8 +69,10 @@
     { "type": "select", "id": "tone", "label": "Placeholder colour", "options": [{ "value": "main", "label": "Wine" }, { "value": "alt", "label": "Deep wine" }], "default": "main" },
     { "type": "range", "id": "height", "label": "Height on desktop", "min": 400, "max": 900, "step": 20, "unit": "px", "default": 640, "info": "Not used when the section has numbers" },
     { "type": "range", "id": "height_mobile", "label": "Height on mobile", "min": 400, "max": 800, "step": 20, "unit": "px", "default": 580 },
+    { "type": "range", "id": "copy_width", "label": "Hero text width", "min": 480, "max": 800, "step": 20, "unit": "px", "default": 640 },
     { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Photo with text" },
+    { "type": "select", "id": "heading_size", "label": "Heading size on desktop", "options": [{ "value": "44", "label": "Small" }, { "value": "48", "label": "Medium" }, { "value": "52", "label": "Large" }, { "value": "56", "label": "Extra large" }], "default": "52" },
     { "type": "richtext", "id": "body", "label": "Text" },
     { "type": "richtext", "id": "body_mobile", "label": "Text on mobile" },
     { "type": "text", "id": "button_1", "label": "First button" },
