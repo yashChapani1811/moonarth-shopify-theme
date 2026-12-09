@@ -435,3 +435,15 @@ a:hover .mn-media img { transform: scale(1.03); }
   .mn-rv { opacity: 1 !important; transform: none !important; }
 }
 @media print { .mn-rv { opacity: 1 !important; transform: none !important; } }
+
+/* Contact form (contact + custom design pages) in brand style */
+.contact.page-width { max-width: 72rem; padding-left: 2rem; padding-right: 2rem; }
+.contact .title { font-family: var(--font-heading-family); font-weight: 600; color: var(--mn-wine); letter-spacing: .06em; text-transform: uppercase; text-align: center; font-size: clamp(2.6rem, 4vw, 4rem); margin-bottom: 3.2rem; }
+.contact .field:after, .contact .field:before { box-shadow: none !important; }
+.contact .field__input, .contact .text-area { background: var(--mn-ivory-light, #FBF7F2); border: 1px solid var(--mn-cream); border-radius: 8px; color: var(--mn-wine); font-family: var(--font-body-family); }
+.contact .field__input:focus, .contact .text-area:focus { border-color: var(--mn-wine); box-shadow: none; outline: 2px solid var(--mn-gold, #B8936A); outline-offset: 1px; }
+.contact .field__label { color: var(--mn-wine-mid, #5A2A31); }
+.contact .contact__button .button { background: var(--mn-wine); color: var(--mn-cream); border-radius: 8px; min-height: 4.8rem; padding: 0 3.2rem; font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+.contact .contact__button .button:after, .contact .contact__button .button:before { box-shadow: none !important; }
+.contact .contact__button .button:hover { background: var(--mn-wine-mid, #4A1520); }
+@media screen and (max-width: 749px) { .announcement-bar__message .mn-ann-d { display: none; } }

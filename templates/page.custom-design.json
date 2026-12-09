@@ -1,0 +1,218 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": true,
+        "crumb": "Custom Design",
+        "align": "left",
+        "caption": "Photo \u00b7 Designer sketching a ring beside loose stones",
+        "tone": "main",
+        "height": 720,
+        "height_mobile": 640,
+        "eyebrow": "Custom design",
+        "heading": "Design the Ring Only You Could Imagine",
+        "body": "<p>Share a sketch, a photo or just an idea. Our designers in India turn it into a one-of-a-kind ring in solid gold, set with lab-grown diamonds or moissanite, and ship it to you anywhere in the world.</p>",
+        "body_mobile": "<p>Share a sketch, a photo or an idea, and we'll make a ring only for you.</p>",
+        "button_1": "Start your design",
+        "link_1": "/pages/custom-design#ContactForm",
+        "button_2": "Book a consultation",
+        "link_2": "shopify://pages/contact"
+      }
+    },
+    "process": {
+      "type": "mn-process",
+      "settings": {
+        "eyebrow": "How it works",
+        "heading": "From Idea to Heirloom",
+        "note": "Fully custom designs usually take [CUSTOM LEAD TIME, e.g. 3\u20134 weeks] from approval to dispatch.",
+        "note_mobile": "Custom designs take [CUSTOM LEAD TIME] from approval.",
+        "anchor": "how-it-works"
+      },
+      "blocks": {
+        "p1": {
+          "type": "step",
+          "settings": {
+            "title": "Share your idea",
+            "text": "Send us a sketch, a photo you love or a few words about the ring you picture. Add your budget and stone preference.",
+            "image_label": "Photo \u00b7 Sketches and inspiration photos on a desk",
+            "text_mobile": "Send a sketch, photo or a few words, with your budget."
+          }
+        },
+        "p2": {
+          "type": "step",
+          "settings": {
+            "title": "See it in 3D",
+            "text": "Our designers build a precise 3D model and send you renders from every angle. Ask for as many changes as you need.",
+            "image_label": "Photo \u00b7 3D render of a ring on screen",
+            "text_mobile": "We send 3D renders and refine them with you."
+          }
+        },
+        "p3": {
+          "type": "step",
+          "settings": {
+            "title": "Approve & we make it",
+            "text": "Once you approve, your ring is cast in solid gold, your stone is hand-picked, and a master setter finishes it by hand.",
+            "image_label": "Photo \u00b7 Goldsmith at the bench",
+            "text_mobile": "Approve, and we cast, set and polish it by hand."
+          }
+        },
+        "p4": {
+          "type": "step",
+          "settings": {
+            "title": "Delivered to you",
+            "text": "Your ring is checked, certified and shipped insured to your door, anywhere in the world.",
+            "image_label": "Photo \u00b7 Ring box being wrapped",
+            "text_mobile": "Certified and shipped insured, worldwide."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ]
+    },
+    "values": {
+      "type": "mn-value-cards",
+      "settings": {
+        "eyebrow": "Why design with us",
+        "heading": "Made Only for You",
+        "text": "A custom ring should feel personal at every step, not only when it arrives."
+      },
+      "blocks": {
+        "v1": {
+          "type": "card",
+          "settings": {
+            "icon": "pen",
+            "title": "Unlimited revisions",
+            "text": "We refine your 3D design until it is exactly right, at no extra cost.",
+            "text_mobile": "Refine your design until it's right."
+          }
+        },
+        "v2": {
+          "type": "card",
+          "settings": {
+            "icon": "diamond-detail",
+            "title": "Your choice of stone",
+            "text": "Lab-grown diamond or moissanite, any shape, any size, matched to your budget.",
+            "text_mobile": "Lab-grown diamond or moissanite, any shape."
+          }
+        },
+        "v3": {
+          "type": "card",
+          "settings": {
+            "icon": "rings",
+            "title": "Solid gold only",
+            "text": "14K or 18K yellow, white or rose gold, or platinum. Never plated.",
+            "text_mobile": "Solid 14K or 18K gold or platinum."
+          }
+        },
+        "v4": {
+          "type": "card",
+          "settings": {
+            "icon": "globe",
+            "title": "Shipped worldwide",
+            "text": "Free insured shipping to your door, wherever you are.",
+            "text_mobile": "Free insured shipping worldwide."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ]
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Tell Us About Your Design",
+        "heading_size": "h2",
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "faq": {
+      "type": "mn-faq",
+      "settings": {
+        "eyebrow": "Custom questions",
+        "heading": "Custom Design FAQ",
+        "style": "serif",
+        "background": "ivory",
+        "button_label": "",
+        "footer_text": "More questions?",
+        "footer_link_label": "Read our full FAQ",
+        "footer_link": "shopify://pages/faq",
+        "faq_schema": true
+      },
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How much does a custom ring cost?",
+            "answer": "<p>It depends on the metal, the stone and the detail of the design. Custom rings start from [STARTING PRICE]. We share a full quote with your first 3D renders, before you pay anything.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take?",
+            "answer": "<p>Most custom designs are ready to ship [CUSTOM LEAD TIME, e.g. 3\u20134 weeks] after you approve the final 3D design.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "What do I need to get started?",
+            "answer": "<p>A sketch, a photo or just a description is enough. Tell us your budget, ring size and stone preference, and we'll take it from there.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change the design after seeing the renders?",
+            "answer": "<p>Yes. Revisions to your 3D design are free until you approve it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
+    },
+    "cta": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": false,
+        "align": "center",
+        "caption": "Photo \u00b7 Finished custom ring in its box",
+        "tone": "alt",
+        "height": 600,
+        "height_mobile": 540,
+        "eyebrow": "Prefer to talk it through?",
+        "heading": "Book a Free Design Consultation",
+        "heading_size": "56",
+        "body": "<p>Meet our designers by video call. Bring your ideas and we'll sketch them with you, with no pressure to buy.</p>",
+        "body_mobile": "<p>Meet our designers by video call, with no pressure to buy.</p>",
+        "button_1": "Book a consultation",
+        "link_1": "shopify://pages/contact",
+        "button_2": "Shop engagement rings",
+        "link_2": "shopify://collections/engagement-rings"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "process",
+    "values",
+    "form",
+    "faq",
+    "cta"
+  ]
+}
