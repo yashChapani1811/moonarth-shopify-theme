@@ -2,6 +2,9 @@
 
 /* ---------- Shared type ---------- */
 .mnp { color: var(--mn-wine); }
+/* Match the designs: no inherited theme letter-spacing / line-height */
+.mnp, .mnpd, .mn-faq { letter-spacing: normal; line-height: normal; }
+:where(.mnp, .mnpd, .mn-faq) :is(h1, h2, h3, h4, h5, h6) { letter-spacing: normal; line-height: normal; }
 .mnp.mn-velvet, .mnp.mnp-dark { color: var(--mn-cream); }
 .mnp-wrap { max-width: 144rem; margin: 0 auto; padding: 0 4rem; box-sizing: border-box; }
 .mnp-wrap.mnp-ov__inner { max-width: 136rem; }
@@ -86,6 +89,7 @@
 .mnp-mt__list p { font-size: 1.5rem; line-height: 1.6; margin: 0; color: var(--mn-wine-mid); }
 .mnp-mt--eco .mnp-mt__media { aspect-ratio: 5 / 6; max-height: 64rem; }
 .mnp-mt--eco { gap: 8rem; }
+.mnp-mt--eco .mnp-mt__copy { flex-basis: 52rem; }
 .mnp-mt--eco .mnp-mt__copy .mnp-h2 { margin: 1.4rem 0 2.2rem; }
 .mnp-mt--eco .mnp-rte p { line-height: 1.75; margin-bottom: 3.2rem; }
 
@@ -228,7 +232,7 @@
 .mnp-ov--center .mnp-ov__inner { justify-content: center; align-items: center; text-align: center; }
 .mnp-ov--center .mnp-ov__copy { max-width: 68rem; display: flex; flex-direction: column; align-items: center; }
 .mnp-ov--center.mnp-ov--stats .mnp-ov__inner { padding-top: 12rem; padding-bottom: 12rem; }
-.mnp-ov--center.mnp-ov--stats .mnp-ov__copy { max-width: 112rem; width: 100%; }
+.mnp-ov--center.mnp-ov--stats .mnp-ov__copy { max-width: 120rem; width: 100%; }
 .mnp-ov .mnp-h2 { color: var(--mn-ivory); margin: 1.4rem 0 2.2rem; }
 .mnp-ov--center .mnp-h2 { margin-bottom: 2rem; }
 .mnp-ov__text { font-size: 1.8rem; line-height: 1.7; margin: 0 0 1.6rem; }
@@ -241,7 +245,7 @@
 .mnp-ov--center .mnp-btns { justify-content: center; }
 .mnp-ov__caption { position: absolute; right: 4rem; bottom: 2.8rem; z-index: 2; font-size: 1.2rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(221,200,179,.75); }
 .mnp-ov--right .mnp-ov__caption { right: auto; left: 4rem; }
-.mnp-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 2.4rem; margin: 0; width: 100%; text-align: left; }
+.mnp-stats { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 2.4rem; margin: 0; width: 100%; text-align: center; }
 .mnp-stat { border-top: 1px solid rgba(221,200,179,.4); padding-top: 2.2rem; display: flex; flex-direction: column-reverse; justify-content: flex-end; }
 .mnp-stat dd { margin: 0; font-family: var(--font-heading-family); font-size: 4.8rem; font-weight: 600; color: var(--mn-ivory); line-height: 1; }
 .mnp-stat dt { font-size: 1.3rem; letter-spacing: .14em; text-transform: uppercase; margin-top: 1.2rem; }
@@ -283,7 +287,7 @@
 .mnp-process .mnp-head--split { margin-bottom: 4.8rem; gap: 2.4rem; }
 .mnp-process__note { font-size: 1.6rem; line-height: 1.6; margin: 0; max-width: 46rem; color: var(--mn-wine-mid); }
 .mnp-process__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0,1fr)); gap: 2rem; }
-.mnp-process__item { display: flex; flex-direction: column; gap: 1.6rem; }
+.mnp-process__item, .mnp-process__body { display: flex; flex-direction: column; gap: 1.6rem; }
 .mnp-process__media { aspect-ratio: 4 / 5; }
 .mnp-process__media .mnp-ph__label { font-size: 1.1rem; }
 .mnp-process__num { display: flex; align-items: center; gap: 1.2rem; }
