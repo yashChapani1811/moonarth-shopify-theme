@@ -29,6 +29,14 @@
       {{ img | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 50vw', widths: '360, 540, 720, 900', alt: product.title, class: 'mn-ring__img' }}
     {%- else -%}
       {% render 'mn-ring-placeholder', size: 120 %}
+      {%- liquid
+        assign cap = product.type
+        if metal_opt
+          assign midx0 = metal_opt.position | minus: 1
+          assign cap = sel_variant.options[midx0]
+        endif
+      -%}
+      {%- if cap != blank -%}<span class="mn-ring__cap" aria-hidden="true">Photo · {{ cap }}</span>{%- endif -%}
     {%- endif -%}
     {%- if badge != '' -%}<span class="mn-ring__badge">{{ badge }}</span>{%- endif -%}
   </a>
