@@ -794,7 +794,7 @@
   .mnp-vals-sec--links .mnp-val__arrow { display: none; }
   .mnp-vals-sec--links .mnp-val { flex-wrap: wrap; }
   .mnp-vals-sec--links .mnp-val__body { flex: 1 1 0; }
-  .mnp-vals-sec--links .mnp-val__l { margin-left: 4.6rem; margin-top: -1.4rem; }
+  .mnp-vals-sec--links .mnp-val__l { flex: 0 0 calc(100% - 4.8rem); margin-left: 4.8rem; margin-top: -1.6rem; }
   .mnp-checks-sec + .mnp-vals-sec--links { padding-top: 4rem; }
 
   .mnp-methods { padding: 5.2rem 0; }
