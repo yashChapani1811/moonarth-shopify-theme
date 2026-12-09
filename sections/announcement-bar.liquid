@@ -100,7 +100,12 @@
                       >
                     {%- endif -%}
                     <p class="announcement-bar__message h5">
-                      <span>{{ block.settings.text | escape }}</span>
+                      {%- assign mn_ann = block.settings.text | split: ' · ' -%}
+                      {%- if mn_ann.size > 1 -%}
+                        <span>{{ mn_ann.first | escape }}<span class="mn-hide-mobile"> · {{ block.settings.text | remove_first: mn_ann.first | remove_first: ' · ' | escape }}</span></span>
+                      {%- else -%}
+                        <span>{{ block.settings.text | escape }}</span>
+                      {%- endif -%}
                       {%- if block.settings.link != blank -%}
                         {{- 'icon-arrow.svg' | inline_asset_content -}}
                       {%- endif -%}
