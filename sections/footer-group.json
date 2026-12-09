@@ -10,11 +10,15 @@
           "settings": {
             "heading": "Explore",
             "label_1": "Engagement Rings",
-            "link_1": "shopify://collections/all",
+            "link_1": "shopify://collections/engagement-rings",
             "label_2": "Wedding Bands",
             "label_3": "Earrings",
             "label_4": "Necklaces",
-            "label_5": "Tennis Jewellery"
+            "label_5": "Tennis Jewellery",
+            "link_2": "shopify://collections/all",
+            "link_3": "shopify://collections/all",
+            "link_4": "shopify://collections/all",
+            "link_5": "shopify://collections/all"
           }
         },
         "col2": {
@@ -25,7 +29,10 @@
             "label_2": "Ring Size Guide",
             "label_3": "Shipping & Returns",
             "label_4": "Contact Us",
-            "link_4": "shopify://pages/contact"
+            "link_4": "shopify://pages/contact",
+            "link_1": "shopify://pages/faq",
+            "link_2": "shopify://pages/ring-size-guide",
+            "link_3": "shopify://pages/shipping-returns"
           }
         },
         "col3": {
@@ -35,7 +42,11 @@
             "label_1": "Our Story",
             "label_2": "Our Craft",
             "label_3": "Lab-Grown Diamonds",
-            "label_4": "Moissanite"
+            "label_4": "Moissanite",
+            "link_1": "shopify://pages/about",
+            "link_2": "shopify://pages/about",
+            "link_3": "shopify://pages/lab-grown-diamonds",
+            "link_4": "shopify://pages/moissanite"
           }
         }
       },

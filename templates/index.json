@@ -75,7 +75,7 @@
           "settings": {
             "title": "Engagement Rings",
             "collection": "",
-            "link": ""
+            "link": "shopify://collections/engagement-rings"
           }
         },
         "c2": {
@@ -83,7 +83,7 @@
           "settings": {
             "title": "Wedding Bands",
             "collection": "",
-            "link": ""
+            "link": "shopify://collections/all"
           }
         },
         "c3": {
@@ -91,7 +91,7 @@
           "settings": {
             "title": "Earrings",
             "collection": "",
-            "link": ""
+            "link": "shopify://collections/all"
           }
         },
         "c4": {
@@ -99,7 +99,7 @@
           "settings": {
             "title": "Bracelets",
             "collection": "",
-            "link": ""
+            "link": "shopify://collections/all"
           }
         },
         "c5": {
@@ -107,7 +107,7 @@
           "settings": {
             "title": "Necklaces",
             "collection": "",
-            "link": ""
+            "link": "shopify://collections/all"
           }
         },
         "c6": {
@@ -115,7 +115,7 @@
           "settings": {
             "title": "Tennis Jewellery",
             "collection": "",
-            "link": ""
+            "link": "shopify://collections/all"
           }
         }
       },
@@ -303,7 +303,7 @@
       "settings": {
         "heading": "Bring Us Your Inspiration",
         "handle": "@moonarthjewellery",
-        "handle_link": ""
+        "handle_link": "https://www.instagram.com/moonarthjewellery/"
       }
     },
     "closing": {

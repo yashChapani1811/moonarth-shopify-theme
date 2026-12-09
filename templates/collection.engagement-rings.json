@@ -110,7 +110,7 @@
         "tile_step_3": "Made to order and shipped worldwide",
         "tile_button": "Start Designing",
         "tile_button_mobile": "Start Custom Design",
-        "tile_link": "/pages/custom-design"
+        "tile_link": "shopify://pages/contact"
       }
     },
     "guides": {

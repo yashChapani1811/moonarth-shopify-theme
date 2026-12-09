@@ -725,7 +725,7 @@
         "button_1_mobile": "Book a consultation",
         "link_1": "/pages/contact",
         "button_2": "Design your own ring",
-        "link_2": "/pages/custom-design"
+        "link_2": "shopify://pages/contact"
       }
     }
   },

@@ -35,13 +35,14 @@
           "type": "link",
           "settings": {
             "label": "Shop",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/engagement-rings"
           }
         },
         "nav2": {
           "type": "link",
           "settings": {
-            "label": "Diamonds"
+            "label": "Diamonds",
+            "link": "shopify://pages/lab-grown-diamonds"
           }
         },
         "nav3": {
@@ -54,19 +55,22 @@
         "nav4": {
           "type": "link",
           "settings": {
-            "label": "Custom"
+            "label": "Custom",
+            "link": "shopify://pages/contact"
           }
         },
         "nav5": {
           "type": "link",
           "settings": {
-            "label": "About"
+            "label": "About",
+            "link": "shopify://pages/about"
           }
         },
         "nav6": {
           "type": "link",
           "settings": {
-            "label": "Guides"
+            "label": "Guides",
+            "link": "shopify://pages/ring-size-guide"
           }
         }
       },
@@ -81,7 +85,8 @@
       "settings": {
         "logo_name": "MOONARTH",
         "logo_sub": "JEWELLERY",
-        "show_wishlist": true
+        "show_wishlist": true,
+        "wishlist_link": "/account"
       }
     }
   },
