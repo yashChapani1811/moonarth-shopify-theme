@@ -891,3 +891,11 @@
   .mnp-ccard__t { font-family: var(--font-body-family); font-size: 1.5rem; font-weight: 500; }
   .mnp-ccard__p { font-size: 1.4rem; line-height: 1.5; margin: .4rem 0 .8rem; }
 }
+
+/* ---------- Design parity: mobile ---------- */
+@media (max-width: 749px) {
+  .mnp-process__body { display: block; }
+  .mnp-stats { text-align: left; }
+  .mnp-mt--eco .mnp-rte p { line-height: 1.65; }
+  .mnp-mt--eco .mnp-mt__body { margin-bottom: 0; }
+}
