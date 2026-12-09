@@ -1,11 +1,11 @@
 /* Moonarth ring product page (design V1.0.1, tab 3) */
 .mnpd { color: var(--mn-wine); background: var(--mn-ivory); }
 .mnpd .mn-eyebrow { margin: 0; }
-.mnpd-crumbs { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: 2rem; font-size: 1.3rem; letter-spacing: .04em; color: var(--mn-wine-mid); }
-.mnpd-crumbs a { color: var(--mn-wine-mid); text-decoration: none; }
+.mnpd-crumbs, .mnpd-crumbs.mnp-wrap { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: 2rem; font-size: 1.3rem; letter-spacing: .04em; color: var(--mn-wine-mid); }
+.mnpd-crumbs a { color: var(--mn-wine); text-decoration: none; }
 .mnpd-crumbs a:hover { text-decoration: underline; color: var(--mn-wine); }
 .mnpd-crumbs [aria-current] { color: var(--mn-wine); }
-.mnpd-main { display: flex; flex-wrap: wrap; gap: 6.4rem; align-items: flex-start; padding-top: 2.4rem; padding-bottom: 9.6rem; }
+.mnpd-main, .mnpd-main.mnp-wrap { display: flex; flex-wrap: wrap; gap: 6.4rem; align-items: flex-start; padding-top: 2.4rem; padding-bottom: 9.6rem; }
 
 /* Gallery */
 .mnpd-gallery { flex: 999 1 56rem; min-width: 0; display: flex; gap: 1.6rem; }
@@ -88,8 +88,8 @@
 
 /* Mobile (390) */
 @media screen and (max-width: 749px) {
-  .mnpd-crumbs { padding: 1.4rem 2rem 1rem; font-size: 1.2rem; gap: .8rem; letter-spacing: 0; }
-  .mnpd-main { display: block; padding: 0 0 4.4rem; }
+  .mnpd-crumbs, .mnpd-crumbs.mnp-wrap { padding: 1.4rem 2rem 1rem; font-size: 1.2rem; gap: .8rem; letter-spacing: 0; }
+  .mnpd-main, .mnpd-main.mnp-wrap { display: block; padding: 0 0 4.4rem; }
   .mnpd-main.mnp-wrap { padding-left: 0; padding-right: 0; }
   .mnpd-gallery { display: block; }
   .mnpd-thumbs, .mnpd-duo { display: none; }
