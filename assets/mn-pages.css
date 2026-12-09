@@ -154,7 +154,7 @@
 .mnp-checks { list-style: none; padding: 0; margin: 0 0 3.2rem; display: flex; flex-direction: column; gap: 1.2rem; font-size: 1.6rem; }
 .mnp-checks li { display: flex; gap: 1.2rem; align-items: center; }
 .mnp-checks svg { flex: 0 0 2rem; color: var(--mn-gold); }
-.mnp-report { flex: 1 1 46rem; min-width: 0; background: var(--mn-ivory-light); color: var(--mn-wine); border-radius: 8px; padding: 3.6rem; box-shadow: 0 24px 60px rgba(10,2,4,.35); box-sizing: border-box; }
+.mnp-report { flex: 1 1 46rem; min-width: 0; background: var(--mn-ivory-light); color: var(--mn-wine); border-radius: 8px; padding: 3.6rem; box-shadow: 0 24px 60px rgba(10,2,4,.35); box-sizing: content-box; }
 .mnp-report__head { display: flex; justify-content: space-between; align-items: center; gap: 1.2rem; border-bottom: 1px solid var(--mn-cream); padding-bottom: 1.8rem; margin-bottom: 1.8rem; font-size: 1.2rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
 .mnp-report__logo { color: var(--mn-wine-mid); letter-spacing: 0; text-transform: none; font-weight: 400; }
 .mnp-report__logo img { max-height: 2.8rem; width: auto; display: block; }
@@ -208,7 +208,9 @@
 .mn-faq--sans .mn-faq__list { border-bottom: 0; }
 .mn-faq--sans .mn-faq__item { border-top: 0; border-bottom: 1px solid var(--mn-cream); }
 .mn-faq--sans .mn-faq__item summary { font-family: var(--font-body-family); font-size: 1.7rem; font-weight: 500; min-height: 6.4rem; }
-.mn-faq--sans .mn-faq__answer { padding-bottom: 2.2rem; }
+.mn-faq--sans .mn-faq__answer { padding-bottom: 2.2rem; max-width: none; }
+.mn-faq--sans .mn-faq__wrap { max-width: 96rem; }
+@media (min-width: 750px) { .mn-faq--sans .mn-faq__item summary { padding: 0; } }
 
 /* ---------- Image overlay sections (About) ---------- */
 .mnp-ov { position: relative; overflow: hidden; color: var(--mn-cream); background: radial-gradient(ellipse at 72% 38%, #6B2A33 0%, #4A121B 30%, #2A070C 62%, #140305 100%); }
@@ -379,6 +381,8 @@
 /* ---------- Tables ---------- */
 .mnp-tbl-sec { padding: 10.4rem 0; }
 .mnp-tbl-sec__head .mnp-h2 { margin: 1.2rem 0 1.4rem; }
+@media (min-width: 750px) { .mnp-tbl-sec--split .mnp-tbl-sec__head .mnp-h2 { font-size: 3.8rem; letter-spacing: .05em; line-height: 1.08; } }
+.mn-faq__answer a { color: inherit; }
 .mnp-tbl-sec__rte { font-size: 1.7rem; line-height: 1.65; }
 .mnp-tbl-sec__rte p { margin: 0 0 1.6rem; }
 .mnp-tbl-sec__rte p:last-child { margin: 0; }
@@ -438,6 +442,7 @@
 .mnp-srow__n { font-family: var(--font-heading-family); font-weight: 700; font-size: 3.4rem; color: var(--mn-gold); line-height: 1; }
 .mnp-srow h3 { font-family: var(--font-heading-family); font-weight: 700; font-size: 2.3rem; margin: 1rem 0 .8rem; color: var(--mn-ivory); }
 .mnp-srow p { font-size: 1.5rem; line-height: 1.65; margin: 0; }
+@media (min-width: 750px) { .mnp-srow p.mnp-srow__text { font-size: 1.7rem; line-height: 1.7; } }
 
 /* ---------- Yes / no lists ---------- */
 .mnp-checks-sec { padding: 9.6rem 0 4rem; }
@@ -447,13 +452,20 @@
 .mnp-clist ul { list-style: none; margin: 0; padding: 0; }
 .mnp-clist li { display: flex; gap: 1.2rem; align-items: flex-start; padding: 1rem 0; font-size: 1.6rem; line-height: 1.55; }
 .mnp-clist li svg { flex: 0 0 2rem; color: var(--mn-wine-light); margin-top: .1rem; }
-.mnp-vals-sec--links + .mnp-vals-sec--links, .mnp-checks-sec + .mnp-vals-sec--links { padding-top: 6.4rem; }
+.shopify-section:has(.mnp-checks-sec) + .shopify-section .mnp-vals-sec--links { padding-top: 6.4rem; }
+.shopify-section:has(.mnp-checks-sec) + .shopify-section .mnp-vals-sec--links .mnp-head { margin-bottom: 4.4rem; }
 
 /* ---------- FAQ extras ---------- */
 .mn-faq--eyebrow .mn-faq__wrap { text-align: center; }
 .mn-faq--eyebrow .mn-faq__eyebrow { display: block; text-align: center; }
 .mn-faq--eyebrow .mn-faq__title { font-size: 4rem; letter-spacing: .05em; line-height: 1.08; margin: 1.2rem 0 3.6rem; }
 .mn-faq--eyebrow .mn-faq__list { text-align: left; }
+@media (min-width: 750px) {
+  .mn-faq--eyebrow .mn-faq__wrap { max-width: 104rem; }
+  .mn-faq--eyebrow .mn-faq__title { margin-bottom: 5rem; }
+  .mn-faq--eyebrow .mn-faq__item summary { min-height: 5.6rem; padding: 1.8rem 0; line-height: 1.25; }
+  .mn-faq--eyebrow .mn-faq__answer { max-width: none; padding: 0 4.8rem 2.2rem 0; }
+}
 .mn-faq--light { background: var(--mn-ivory-light); border-top: 1px solid var(--mn-cream); }
 .mn-faq__foot { text-align: center; margin: 2.8rem 0 0; font-size: 1.5rem; }
 .mn-faq__foot a { color: inherit; text-underline-offset: 4px; }
