@@ -83,7 +83,7 @@
           "settings": {
             "title": "Wedding Bands",
             "collection": "",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/wedding-bands"
           }
         },
         "c3": {
@@ -91,7 +91,7 @@
           "settings": {
             "title": "Earrings",
             "collection": "",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/earrings"
           }
         },
         "c4": {
@@ -99,7 +99,7 @@
           "settings": {
             "title": "Bracelets",
             "collection": "",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/bracelets"
           }
         },
         "c5": {
@@ -107,7 +107,7 @@
           "settings": {
             "title": "Necklaces",
             "collection": "",
-            "link": "shopify://collections/all"
+            "link": "shopify://collections/necklaces"
           }
         },
         "c6": {
