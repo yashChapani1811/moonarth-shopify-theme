@@ -143,11 +143,12 @@ a:hover .mn-media img { transform: scale(1.03); }
 .mn-wordmark__sub { font-family: var(--font-body-family); font-size: 10px; letter-spacing: .5em; margin-top: 6px; padding-left: .5em; }
 
 .mn-header { background: var(--mn-wine); border-bottom: 1px solid rgba(221,200,179,.2); color: var(--mn-cream); }
-.mn-header__inner { position: relative; max-width: 136rem; margin: 0 auto; padding: 1.8rem 4rem; display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; }
+.mn-header__inner { position: relative; max-width: 144rem; margin: 0 auto; padding: 1.8rem 4rem; display: flex; align-items: center; justify-content: space-between; gap: 2.4rem; }
 .mn-header__logo { text-decoration: none; color: var(--mn-cream); }
 .mn-header__nav { display: flex; gap: 3.6rem; }
 .mn-header__nav a, .mn-header__drawer-panel a { color: var(--mn-cream); text-decoration: none; font-family: var(--font-body-family); font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
 .mn-header__nav a:hover { text-decoration: underline; text-underline-offset: .4rem; }
+.mn-header__nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
 .mn-header__icons { display: flex; gap: .4rem; }
 .mn-icon-btn { width: 4.4rem; height: 4.4rem; display: grid; place-items: center; color: var(--mn-cream); background: none; border: 0; cursor: pointer; position: relative; list-style: none; }
 .mn-icon-btn::-webkit-details-marker { display: none; }

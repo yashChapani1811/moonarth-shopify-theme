@@ -23,7 +23,8 @@
     </a>
     <nav class="mn-header__nav" aria-label="Main">
       {%- for block in section.blocks -%}
-        <a href="{{ block.settings.link | default: '#' }}" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+        {%- assign mn_l = block.settings.link | split: '?' | first | split: '#' | first -%}
+        <a href="{{ block.settings.link | default: '#' }}"{% if mn_l != blank and mn_l != '/' and mn_l != '#' and request.path contains mn_l %} aria-current="page"{% endif %} {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
       {%- endfor -%}
     </nav>
     <div class="mn-header__icons">
