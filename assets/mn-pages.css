@@ -463,8 +463,13 @@
 @media (min-width: 750px) {
   .mn-faq--eyebrow .mn-faq__wrap { max-width: 104rem; }
   .mn-faq--eyebrow .mn-faq__title { margin-bottom: 5rem; }
-  .mn-faq--eyebrow .mn-faq__item summary { min-height: 5.6rem; padding: 1.8rem 0; line-height: 1.25; }
-  .mn-faq--eyebrow .mn-faq__answer { max-width: none; padding: 0 4.8rem 2.2rem 0; }
+  .mn-faq--eyebrow .mn-faq__answer, .mnp-fq__item .mn-faq__answer { max-width: none; padding: 0 4.8rem 2.2rem 0; font-size: 1.6rem; line-height: 1.7; }
+}
+/* Design question rows: 56px min + 18px padding top and bottom */
+.mn-faq--eyebrow .mn-faq__item summary, .mnp-fq__item summary { min-height: 9.2rem; padding: 1.8rem 0; line-height: 1.25; box-sizing: border-box; }
+@media (max-width: 749px) {
+  .mn-faq--eyebrow .mn-faq__item summary, .mnp-fq__item summary { min-height: 9.2rem; padding: 1.8rem 0; font-size: 1.8rem; line-height: 1.25; }
+  .mn-faq--eyebrow .mn-faq__answer, .mnp-fq__item .mn-faq__answer { max-width: none; padding: 0 0 2.2rem; font-size: 1.5rem; line-height: 1.7; }
 }
 .mn-faq--light { background: var(--mn-ivory-light); border-top: 1px solid var(--mn-cream); }
 .mn-faq__foot { text-align: center; margin: 2.8rem 0 0; font-size: 1.5rem; }
