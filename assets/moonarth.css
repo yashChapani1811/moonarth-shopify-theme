@@ -447,3 +447,15 @@ a:hover .mn-media img { transform: scale(1.03); }
 .contact .contact__button .button:after, .contact .contact__button .button:before { box-shadow: none !important; }
 .contact .contact__button .button:hover { background: var(--mn-wine-mid, #4A1520); }
 @media screen and (max-width: 749px) { .announcement-bar__message .mn-ann-d { display: none; } }
+
+/* Country / currency switcher */
+.mn-footer__copyline { display: inline-flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+.mn-loc { display: inline-flex; margin: 0; }
+.mn-loc__wrap { position: relative; display: inline-flex; align-items: center; }
+.mn-loc__select { appearance: none; -webkit-appearance: none; background: transparent; border: 1px solid rgba(221,200,179,.4); border-radius: 8px; color: inherit; font-family: var(--font-body-family); font-size: 1.3rem; letter-spacing: .04em; height: 3.6rem; padding: 0 3.2rem 0 1.2rem; cursor: pointer; max-width: 26rem; }
+.mn-loc__select:hover { border-color: rgba(221,200,179,.8); }
+.mn-loc__select option { color: #2A070C; background: #FBF7F2; }
+.mn-loc__chev { position: absolute; right: 1.2rem; pointer-events: none; }
+.mn-loc__static { font-size: 1.3rem; }
+.mn-footer__mobile-brand .mn-loc { margin-top: 1.2rem; }
+.mn-footer__mobile-brand .mn-loc__select { height: 4.4rem; font-size: 1.4rem; }

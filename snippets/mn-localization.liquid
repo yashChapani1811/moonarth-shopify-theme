@@ -1,0 +1,21 @@
+{%- comment -%}
+  Country / currency switcher. Shows each market country with its currency (India: INR, others: USD).
+  Params: id (unique), variant ('light' on dark backgrounds)
+{%- endcomment -%}
+{%- if localization.available_countries.size > 1 -%}
+  {%- form 'localization', id: id, class: 'mn-loc' -%}
+    <label class="visually-hidden" for="{{ id }}-select">Country and currency</label>
+    <span class="mn-loc__wrap">
+      <select id="{{ id }}-select" name="country_code" class="mn-loc__select" onchange="this.form.submit()">
+        {%- for c in localization.available_countries -%}
+          <option value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }} ({{ c.currency.iso_code }} {{ c.currency.symbol }})</option>
+        {%- endfor -%}
+      </select>
+      <svg class="mn-loc__chev" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+    </span>
+    <input type="hidden" name="return_to" value="{{ request.path }}">
+    <noscript><button type="submit" class="mn-loc__go">Update</button></noscript>
+  {%- endform -%}
+{%- else -%}
+  <span class="mn-loc__static">{{ localization.country.name }} · {{ cart.currency.iso_code }} {{ cart.currency.symbol }}</span>
+{%- endif -%}

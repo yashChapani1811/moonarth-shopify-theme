@@ -41,11 +41,12 @@
     <div class="mn-footer__mobile-brand mn-show-mobile">
       <a href="{{ routes.root_url }}" class="mn-footer__logo" aria-label="{{ shop.name }}">{% render 'mn-wordmark', name: section.settings.logo_name, sub: section.settings.logo_sub, size: 22 %}</a>
       {%- if section.settings.tagline != blank -%}<span>{{ section.settings.tagline }}</span>{%- endif -%}
-      <span class="mn-footer__copy">© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name }} · {{ cart.currency.iso_code }} {{ cart.currency.symbol }}</span>
+      <span class="mn-footer__copy">© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name }} </span>
+      {% render 'mn-localization', id: 'MnLocFooterM' %}
     </div>
   </div>
   <div class="mn-footer__bottom mn-hide-mobile">
-    <span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name }} · Currency: {{ cart.currency.iso_code }} {{ cart.currency.symbol }}</span>
+    <span class="mn-footer__copyline"><span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name }}</span>{% render 'mn-localization', id: 'MnLocFooter' %}</span>
     <span class="mn-footer__legal">
       {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">Privacy Policy</a>{%- endif -%}
       {%- if shop.terms_of_service -%}<a href="{{ shop.terms_of_service.url }}">Terms</a>{%- endif -%}
