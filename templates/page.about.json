@@ -12,7 +12,7 @@
         "height_mobile": 640,
         "eyebrow": "Our story",
         "heading": "Designed in India, Made for the World",
-        "body": "<p>Fine jewellery with a modern conscience. Every Moonarth piece is drawn, cast and finished by hand for one person, then sent wherever that person happens to be.</p>",
+        "body": "<p>Fine jewellery with a modern conscience. Every Dazzluxe piece is drawn, cast and finished by hand for one person, then sent wherever that person happens to be.</p>",
         "body_mobile": "<p>Fine jewellery with a modern conscience, made by hand for one person and sent wherever they are.</p>",
         "button_1": "Read our story",
         "link_1": "/pages/about#story",
@@ -26,8 +26,8 @@
         "eyebrow": "How it began",
         "heading": "A Jewellery House Born Under the Moon and Made of the Earth",
         "heading_mobile": "Born Under the Moon, Made of the Earth",
-        "body": "<p>Moonarth joins two words: the moon, which has guided Indian craftspeople and celebrations for thousands of years, and the earth we want to protect. That balance between beauty and responsibility is behind every ring we make.</p><p>[FOUNDER STORY: 2–3 sentences on who started Moonarth, when, and why. For example, the moment they realised that a fine ring did not have to cost the earth.]</p><p>Today we pair India’s centuries-old goldsmithing traditions with lab-grown diamonds and moissanite, to make heirloom jewellery that is honest about where it comes from.</p>",
-        "body_mobile": "<p>Moonarth joins two words: the moon, which has guided Indian craftspeople and celebrations for thousands of years, and the earth we want to protect. That balance is behind every ring we make.</p><p>[FOUNDER STORY: 2–3 sentences on who started Moonarth, when, and why.]</p><p>Today we pair India’s goldsmithing traditions with lab-grown diamonds and moissanite, to make heirlooms that are honest about where they come from.</p>",
+        "body": "<p>Dazzluxe joins two words: the moon, which has guided Indian craftspeople and celebrations for thousands of years, and the earth we want to protect. That balance between beauty and responsibility is behind every ring we make.</p><p>[FOUNDER STORY: 2–3 sentences on who started Dazzluxe, when, and why. For example, the moment they realised that a fine ring did not have to cost the earth.]</p><p>Today we pair India’s centuries-old goldsmithing traditions with lab-grown diamonds and moissanite, to make heirloom jewellery that is honest about where it comes from.</p>",
+        "body_mobile": "<p>Dazzluxe joins two words: the moon, which has guided Indian craftspeople and celebrations for thousands of years, and the earth we want to protect. That balance is behind every ring we make.</p><p>[FOUNDER STORY: 2–3 sentences on who started Dazzluxe, when, and why.]</p><p>Today we pair India’s goldsmithing traditions with lab-grown diamonds and moissanite, to make heirlooms that are honest about where they come from.</p>",
         "quote": "[A SHORT LINE FROM THE FOUNDER IN THEIR OWN WORDS.]",
         "quote_mobile": "[A SHORT LINE FROM THE FOUNDER.]",
         "author": "[FOUNDER NAME] · Founder",
@@ -175,7 +175,7 @@
           "settings": {
             "title": "Check & ship",
             "text": "A final quality check, a certificate and a gift box, then it is insured and on its way to you.",
-            "image_label": "Photo · Ring in its Moonarth box",
+            "image_label": "Photo · Ring in its Dazzluxe box",
             "text_mobile": "Final check, certificate and gift box, then insured to your door."
           }
         }
@@ -248,8 +248,8 @@
         "image_label": "Photo · Lab-grown diamond on recycled gold, natural light",
         "eyebrow": "Kinder by design",
         "heading": "Beautiful Today, Responsible Tomorrow",
-        "body": "<p>A ring is meant to last for generations, so we think about the generations after us too. Sustainability is not a collection at Moonarth. It is how everything is made.</p>",
-        "body_mobile": "<p>A ring is meant to last for generations, so we think about the generations after us too. Sustainability is how everything at Moonarth is made.</p>",
+        "body": "<p>A ring is meant to last for generations, so we think about the generations after us too. Sustainability is not a collection at Dazzluxe. It is how everything is made.</p>",
+        "body_mobile": "<p>A ring is meant to last for generations, so we think about the generations after us too. Sustainability is how everything at Dazzluxe is made.</p>",
         "link_label": "Why we choose lab-grown diamonds",
         "link": "/pages/lab-grown-diamonds"
       },

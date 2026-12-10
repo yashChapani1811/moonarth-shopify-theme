@@ -12,7 +12,7 @@
     el.appendChild(a); el.appendChild(b);
   });
 })();
-/* Moonarth motion: scroll reveals with a short stagger. Runs only when motion is allowed. */
+/* Dazzluxe motion: scroll reveals with a short stagger. Runs only when motion is allowed. */
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
