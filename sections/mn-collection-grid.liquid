@@ -65,7 +65,14 @@
               endif
             -%}
             <a class="mn-shape{% if is_on %} is-on{% endif %}" href="{{ url }}"{% if is_on %} aria-current="true"{% endif %} {{ block.shopify_attributes }}>
-              {% render 'mn-shape-icon', shape: shape, size: 44 %}
+              {%- if block.settings.icon != blank and block.settings.icon_recolor -%}
+                {%- assign icon_src = block.settings.icon | image_url: width: 176 -%}
+                <span class="mn-shape__img mn-shape__img--tint" style="--mn-icon: url('{{ icon_src }}');" aria-hidden="true"></span>
+              {%- elsif block.settings.icon != blank -%}
+                {{ block.settings.icon | image_url: width: 176 | image_tag: class: 'mn-shape__img', width: 44, height: 44, alt: '', loading: 'lazy', widths: '88, 132, 176', sizes: '44px' }}
+              {%- else -%}
+                {% render 'mn-shape-icon', shape: shape, size: 44 %}
+              {%- endif -%}
               <span>{{ block.settings.label | default: shape }}</span>
             </a>
           {%- endfor -%}
@@ -338,6 +345,8 @@
           { "value": "Princess", "label": "Princess" }, { "value": "Radiant", "label": "Radiant" }, { "value": "Marquise", "label": "Marquise" },
           { "value": "Asscher", "label": "Asscher" }, { "value": "Heart", "label": "Heart" }
         ], "default": "Round" },
+        { "type": "image_picker", "id": "icon", "label": "Custom icon", "info": "Optional. Replaces the built-in shape icon. Square PNG or SVG with a transparent background works best, at least 176 x 176 px." },
+        { "type": "checkbox", "id": "icon_recolor", "label": "Recolour icon to match the tile", "default": false, "info": "For single-colour line icons. Paints the icon wine, and cream on the selected tile. Leave off for photos or multi-colour icons." },
         { "type": "text", "id": "label", "label": "Label", "info": "Leave blank to use the shape name" },
         { "type": "url", "id": "link", "label": "Custom link", "info": "Optional. Overrides the automatic filter link." }
       ]
