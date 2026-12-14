@@ -1,35 +1,140 @@
+{%- comment -%}
+  Collection hero. Split layout: title, intro with Read more and service
+  points on the left, two lifestyle photos on the right. Without photos it
+  falls back to the centred velvet banner.
+{%- endcomment -%}
 {%- liquid
   assign s = section.settings
   assign title = s.heading | default: collection.title
   assign intro = s.text
   if intro == blank and collection.description != blank
-    assign intro = collection.description | strip_html | truncatewords: 40
+    assign intro = collection.description | strip_html | truncatewords: 60
+  endif
+  assign split = false
+  if s.layout == 'split'
+    assign split = true
+  endif
+  assign intro_words = intro | split: ' '
+  assign long_intro = false
+  if intro_words.size > s.intro_words
+    assign long_intro = true
   endif
 -%}
 {{ 'mn-collection.css' | asset_url | stylesheet_tag }}
-<section class="mn mn-velvet mn-chero">
+<section class="mn mn-velvet mn-chero{% if split %} mn-chero--split{% endif %}">
   <div class="mn-wrap">
     <nav class="mn-crumbs" aria-label="Breadcrumb">
       <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ collection.title | default: title }}</span>
     </nav>
-    <div class="mn-chero__copy">
-      {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
-      <h1 class="mn-chero__title">{{ title }}</h1>
-      {%- if intro != blank -%}
-        <p class="mn-chero__text mn-hide-mobile">{{ intro }}</p>
-        <p class="mn-chero__text mn-show-mobile">{{ s.text_mobile | default: intro }}</p>
+    <div class="mn-chero__grid">
+      <div class="mn-chero__copy">
+        {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+        <h1 class="mn-chero__title">{{ title }}</h1>
+        {%- if intro != blank -%}
+          {%- if split and long_intro -%}
+            <div class="mn-chero__text mn-chero__intro" data-mn-intro>
+              <p class="mn-chero__short">{{ intro | truncatewords: s.intro_words, '…' }} <button type="button" class="mn-chero__more" data-mn-intro-toggle aria-expanded="false">Read more</button></p>
+              <p class="mn-chero__full" hidden>{{ intro }} <button type="button" class="mn-chero__more" data-mn-intro-toggle aria-expanded="true">Read less</button></p>
+            </div>
+          {%- else -%}
+            <p class="mn-chero__text mn-hide-mobile">{{ intro }}</p>
+            <p class="mn-chero__text mn-show-mobile">{{ s.text_mobile | default: intro }}</p>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if split -%}
+          {%- liquid
+            assign points = ''
+            if s.point_1 != blank
+              assign points = points | append: s.point_1_icon | append: '::' | append: s.point_1 | append: '||'
+            endif
+            if s.point_2 != blank
+              assign points = points | append: s.point_2_icon | append: '::' | append: s.point_2 | append: '||'
+            endif
+            if s.point_3 != blank
+              assign points = points | append: s.point_3_icon | append: '::' | append: s.point_3 | append: '||'
+            endif
+            assign points = points | split: '||'
+          -%}
+          {%- if points.size > 0 -%}
+            <ul class="mn-chero__points">
+              {%- for p in points -%}
+                {%- assign pp = p | split: '::' -%}
+                <li>{% render 'mn-line-icon', name: pp[0], size: 22 %}<span>{{ pp[1] }}</span></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        {%- endif -%}
+      </div>
+      {%- if split -%}
+        <div class="mn-chero__media">
+          {%- for i in (1..2) -%}
+            {%- liquid
+              assign key = 'image_' | append: i
+              assign img = s[key]
+              assign capkey = 'image_' | append: i | append: '_caption'
+            -%}
+            <div class="mn-chero__img{% if img == blank %} mn-ph{% endif %}{% if forloop.last %} mn-hide-mobile{% endif %}">
+              {%- if img != blank -%}
+                {{ img | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 28vw, 100vw', widths: '400, 600, 800, 1200', alt: img.alt }}
+              {%- else -%}
+                {% render 'mn-ring-placeholder', size: 72 %}
+                {%- if s[capkey] != blank -%}<span class="mn-chero__cap">Photo · {{ s[capkey] }}</span>{%- endif -%}
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
       {%- endif -%}
     </div>
   </div>
 </section>
+{%- if split -%}
+<script>
+  (function () {
+    var box = document.currentScript.previousElementSibling.querySelector('[data-mn-intro]');
+    if (!box) return;
+    box.addEventListener('click', function (e) {
+      if (!e.target.closest('[data-mn-intro-toggle]')) return;
+      var full = box.querySelector('.mn-chero__full');
+      var short = box.querySelector('.mn-chero__short');
+      var open = full.hidden;
+      full.hidden = !open;
+      short.hidden = open;
+      (open ? full : short).querySelector('button').focus();
+    });
+  })();
+</script>
+{%- endif -%}
 {% schema %}
 {
   "name": "Dazzluxe collection hero",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "The Engagement Collection" },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [
+      { "value": "split", "label": "Text left, two photos right" },
+      { "value": "center", "label": "Centred text only" }
+    ], "default": "split" },
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Leave blank to use the collection title" },
-    { "type": "textarea", "id": "text", "label": "Intro text", "info": "Leave blank to use the collection description", "default": "Lab-grown diamond and moissanite rings in solid gold, designed in India and made to order for you. Choose a shape to begin." },
-    { "type": "textarea", "id": "text_mobile", "label": "Intro text on mobile", "default": "Lab-grown diamond and moissanite rings in solid gold, made to order for you." }
+    { "type": "textarea", "id": "text", "label": "Intro text", "info": "Leave blank to use the collection description" },
+    { "type": "textarea", "id": "text_mobile", "label": "Intro text on mobile (centred layout only)" },
+    { "type": "range", "id": "intro_words", "label": "Words shown before Read more", "min": 15, "max": 60, "step": 1, "default": 32 },
+    { "type": "header", "content": "Service points" },
+    { "type": "select", "id": "point_1_icon", "label": "Point 1 icon", "default": "truck", "options": [
+      { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" }, { "value": "clock", "label": "Clock" },
+      { "value": "certificate", "label": "Certificate" }, { "value": "gold", "label": "Gold" }, { "value": "resize", "label": "Resize" }, { "value": "shield", "label": "Shield" } ] },
+    { "type": "text", "id": "point_1", "label": "Point 1", "default": "Free insured shipping worldwide" },
+    { "type": "select", "id": "point_2_icon", "label": "Point 2 icon", "default": "return", "options": [
+      { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" }, { "value": "clock", "label": "Clock" },
+      { "value": "certificate", "label": "Certificate" }, { "value": "gold", "label": "Gold" }, { "value": "resize", "label": "Resize" }, { "value": "shield", "label": "Shield" } ] },
+    { "type": "text", "id": "point_2", "label": "Point 2", "default": "30-day returns" },
+    { "type": "select", "id": "point_3_icon", "label": "Point 3 icon", "default": "certificate", "options": [
+      { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" }, { "value": "clock", "label": "Clock" },
+      { "value": "certificate", "label": "Certificate" }, { "value": "gold", "label": "Gold" }, { "value": "resize", "label": "Resize" }, { "value": "shield", "label": "Shield" } ] },
+    { "type": "text", "id": "point_3", "label": "Point 3" },
+    { "type": "header", "content": "Photos (split layout)" },
+    { "type": "image_picker", "id": "image_1", "label": "Photo 1", "info": "Portrait or square, at least 1000 px wide. A ring being worn works best." },
+    { "type": "text", "id": "image_1_caption", "label": "Placeholder note for photo 1", "info": "Only shown until a photo is added" },
+    { "type": "image_picker", "id": "image_2", "label": "Photo 2", "info": "Hidden on mobile" },
+    { "type": "text", "id": "image_2_caption", "label": "Placeholder note for photo 2" }
   ],
   "presets": [{ "name": "Dazzluxe collection hero" }]
 }

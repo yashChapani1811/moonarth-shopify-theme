@@ -25,17 +25,20 @@
   endfor
   assign sort_by = collection.sort_by | default: collection.default_sort_by
   assign clear_url = collection.url | append: '?sort_by=' | append: sort_by
+  assign shape_blocks = section.blocks | where: 'type', 'shape'
+  assign why_blocks = section.blocks | where: 'type', 'why'
+  assign promo_blocks = section.blocks | where: 'type', 'promo'
 -%}
 {{ 'mn-collection.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'mn-collection.js' | asset_url }}" defer="defer"></script>
 
 <div class="mn mn-cgrid" data-mn-collection>
-  {%- if s.show_shapes and section.blocks.size > 0 -%}
+  {%- if s.show_shapes and shape_blocks.size > 0 -%}
     <section class="mn-shapes" aria-labelledby="mn-shapes-{{ section.id }}">
       <div class="mn-wrap">
         <h2 class="mn-shapes__title" id="mn-shapes-{{ section.id }}">{{ s.shapes_heading }}</h2>
         <div class="mn-shapes__row">
-          {%- for block in section.blocks -%}
+          {%- for block in shape_blocks -%}
             {%- liquid
               assign shape = block.settings.shape
               assign shape_l = shape | downcase
@@ -101,6 +104,11 @@
     <div class="mn-wrap">
       <div class="mn-toolbar">
         <div class="mn-toolbar__left">
+          <button type="button" class="mn-toolbar__toggle mn-hide-mobile" data-mn-toggle-filters aria-controls="mn-filters" aria-expanded="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+            <span data-mn-toggle-label data-show="{{ s.show_filters_label | escape }}" data-hide="{{ s.hide_filters_label | escape }}">{{ s.hide_filters_label }}</span>
+          </button>
+          <span class="mn-toolbar__sep mn-hide-mobile" aria-hidden="true"></span>
           <span class="mn-toolbar__count">Showing <strong>{{ collection.products_count }} {% if collection.products_count == 1 %}{{ s.item_singular }}{% else %}{{ s.item_plural }}{% endif %}</strong></span>
           {%- if active_count > 0 -%}
             <span class="mn-toolbar__sep mn-hide-mobile" aria-hidden="true"></span>
@@ -256,13 +264,40 @@
               <button type="submit" class="mn-btn mn-btn--wine">{{ s.apply_label }}</button>
             </div>
           </form>
+          {%- if s.show_why -%}
+            <div class="mn-why mn-hide-mobile">
+              <h2 class="mn-why__title">{{ s.why_heading }}</h2>
+              {%- for block in why_blocks -%}
+                <div class="mn-why__item" {{ block.shopify_attributes }}>
+                  {% render 'mn-line-icon', name: block.settings.icon, size: 22 %}
+                  <div>
+                    <h3>{{ block.settings.title }}</h3>
+                    {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+                  </div>
+                </div>
+              {%- endfor -%}
+              {%- if s.why_link_1_label != blank or s.why_link_2_label != blank -%}
+                <div class="mn-why__links">
+                  {%- if s.why_link_1_label != blank -%}<a href="{{ s.why_link_1 | default: '/pages/contact' }}">{{ s.why_link_1_label }}</a>{%- endif -%}
+                  {%- if s.why_link_2_label != blank -%}<a href="{{ s.why_link_2 | default: '/pages/contact' }}">{{ s.why_link_2_label }}</a>{%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
         </aside>
 
         <div class="mn-results">
           <div class="mn-grid" id="mn-grid" data-mn-grid>
             {%- for product in collection.products -%}
               {% render 'mn-ring-card', product: product %}
-              {%- if s.show_tile and paginate.current_page == 1 -%}
+              {%- if paginate.current_page == 1 -%}
+                {%- for block in promo_blocks -%}
+                  {%- if forloop.parentloop.index == block.settings.position -%}
+                    {%- render 'mn-promo-tile', b: block.settings, attrs: block.shopify_attributes -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              {%- endif -%}
+              {%- if s.show_tile and s.tile_placement == 'grid' and paginate.current_page == 1 -%}
                 {%- if forloop.index == s.tile_position -%}
                   {%- render 'mn-custom-tile', s: s, cls: 'mn-tile--desktop' -%}
                 {%- endif -%}
@@ -294,6 +329,12 @@
         </div>
       </div>
     </div>
+    {%- if s.show_tile and s.tile_placement == 'after' -%}
+      <div class="mn-wrap mn-design-after">
+        {%- render 'mn-custom-tile', s: s, cls: 'mn-tile--desktop' -%}
+        {%- render 'mn-custom-tile', s: s, cls: 'mn-tile--mobile' -%}
+      </div>
+    {%- endif -%}
   </section>
   {%- endpaginate -%}
   <div class="mn-filters__backdrop" data-mn-close-filters hidden></div>
@@ -317,8 +358,21 @@
     { "type": "text", "id": "filter_heading_mobile", "label": "Filter heading on mobile", "default": "Filter & Sort" },
     { "type": "range", "id": "open_filters", "label": "Filter groups open on load", "min": 0, "max": 8, "step": 1, "default": 5 },
     { "type": "text", "id": "apply_label", "label": "Mobile apply button", "default": "Show Rings" },
+    { "type": "text", "id": "hide_filters_label", "label": "Hide filters button (desktop)", "default": "Hide filters" },
+    { "type": "text", "id": "show_filters_label", "label": "Show filters button (desktop)", "default": "Show filters" },
+    { "type": "header", "content": "Box under the filters (desktop)" },
+    { "type": "checkbox", "id": "show_why", "label": "Show box", "default": true },
+    { "type": "text", "id": "why_heading", "label": "Heading", "default": "Why Dazzluxe?" },
+    { "type": "text", "id": "why_link_1_label", "label": "Link 1 label" },
+    { "type": "url", "id": "why_link_1", "label": "Link 1" },
+    { "type": "text", "id": "why_link_2_label", "label": "Link 2 label" },
+    { "type": "url", "id": "why_link_2", "label": "Link 2" },
     { "type": "header", "content": "Custom design tile" },
     { "type": "checkbox", "id": "show_tile", "label": "Show custom design tile", "default": true },
+    { "type": "select", "id": "tile_placement", "label": "Where to show it", "options": [
+      { "value": "after", "label": "Full width, after the rings" },
+      { "value": "grid", "label": "Inside the grid, after a ring number" }
+    ], "default": "after" },
     { "type": "range", "id": "tile_position", "label": "Show after ring number (desktop)", "min": 1, "max": 12, "step": 1, "default": 6 },
     { "type": "range", "id": "tile_position_mobile", "label": "Show after ring number (mobile)", "min": 2, "max": 12, "step": 2, "default": 6 },
     { "type": "text", "id": "tile_eyebrow", "label": "Small line", "default": "Custom design" },
@@ -350,9 +404,33 @@
         { "type": "text", "id": "label", "label": "Label", "info": "Leave blank to use the shape name" },
         { "type": "url", "id": "link", "label": "Custom link", "info": "Optional. Overrides the automatic filter link." }
       ]
+    },
+    {
+      "type": "why",
+      "name": "Point under the filters",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "certificate", "options": [
+          { "value": "certificate", "label": "Certificate" }, { "value": "return", "label": "Returns" }, { "value": "resize", "label": "Resize" }, { "value": "chat", "label": "Chat" }, { "value": "shield", "label": "Shield" }, { "value": "truck", "label": "Delivery" }, { "value": "gold", "label": "Gold" } ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Certified stones" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "promo",
+      "name": "Photo tile in the grid",
+      "limit": 2,
+      "settings": [
+        { "type": "range", "id": "position", "label": "Show after ring number", "min": 1, "max": 12, "step": 1, "default": 4 },
+        { "type": "image_picker", "id": "image", "label": "Photo", "info": "Square or portrait. The text sits on a wine strip under it." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Heading" },
+        { "type": "text", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop now" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
     }
   ],
-  "max_blocks": 12,
+  "max_blocks": 20,
   "presets": [{ "name": "Dazzluxe ring grid" }]
 }
 {% endschema %}

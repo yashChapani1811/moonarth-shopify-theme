@@ -1,0 +1,17 @@
+{%- comment -%}
+  Photo tile that sits in one cell of the ring grid. Params: b (promo block settings), attrs (block.shopify_attributes)
+{%- endcomment -%}
+<a class="mn-promo{% if b.image == blank %} mn-promo--ph{% endif %}" href="{{ b.link | default: '#' }}" {{ attrs }}>
+  <span class="mn-promo__media" aria-hidden="true">
+    {%- if b.image != blank -%}
+      {{ b.image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 30vw, 50vw', widths: '360, 540, 720, 900', alt: '' }}
+    {%- else -%}
+      {% render 'mn-ring-placeholder', size: 96 %}
+    {%- endif -%}
+  </span>
+  <span class="mn-promo__copy">
+    <span class="mn-promo__title">{{ b.heading }}</span>
+    {%- if b.text != blank -%}<span class="mn-promo__text">{{ b.text }}</span>{%- endif -%}
+    {%- if b.link_label != blank -%}<span class="mn-promo__cta">{{ b.link_label }}</span>{%- endif -%}
+  </span>
+</a>

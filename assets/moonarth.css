@@ -462,3 +462,11 @@ a:hover .mn-media img { transform: scale(1.03); }
 
 /* Card badges (Dawn product cards: search, related, featured) — cream pill, burgundy text */
 .card__badge .badge { background: var(--mn-cream); color: var(--mn-wine); border: 0; border-radius: 999px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; }
+
+/* Reviews: optional title, location and date */
+.mn-btn--line { border: 1px solid var(--mn-wine); color: var(--mn-wine); background: transparent; }
+.mn-btn--line:hover { background: rgba(42,7,12,.06); }
+.mn-review__title { font-family: var(--font-body-family); font-size: 1.5rem; font-weight: 600; letter-spacing: .02em; margin: 0; color: var(--mn-wine); }
+.mn-review__title + blockquote { font-size: 1.9rem; }
+.mn-review__meta { text-transform: none; letter-spacing: .02em; font-weight: 400; }
+.mn-review__date { display: block; margin-top: .4rem; font-size: 1.2rem; letter-spacing: .04em; text-transform: none; font-weight: 400; color: var(--mn-wine-mid); }

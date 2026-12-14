@@ -8,11 +8,15 @@
       {%- for block in section.blocks -%}
         <figure class="mn-review" {{ block.shopify_attributes }}>
           <div class="mn-stars" role="img" aria-label="{{ block.settings.stars }} out of 5 stars">{% for i in (1..block.settings.stars) %}★{% endfor %}</div>
+          {%- if block.settings.title != blank -%}<h3 class="mn-review__title">{{ block.settings.title }}</h3>{%- endif -%}
           <blockquote>“{{ block.settings.quote }}”</blockquote>
-          <figcaption>{{ block.settings.name }}</figcaption>
+          <figcaption>{{ block.settings.name }}{% if block.settings.location != blank %}<span class="mn-review__meta">, {{ block.settings.location }}</span>{% endif %}{% if block.settings.date != blank %}<span class="mn-review__date">{{ block.settings.date }}</span>{% endif %}</figcaption>
         </figure>
       {%- endfor -%}
     </div>
+    {%- if section.settings.button_label != blank -%}
+      <div class="mn-more"><a class="mn-btn mn-btn--line" href="{{ section.settings.button_link | default: '#' }}">{{ section.settings.button_label }}</a></div>
+    {%- endif -%}
   </div>
 </section>
 {% schema %}
@@ -21,7 +25,9 @@
   "max_blocks": 8,
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Reviews" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved Around the World" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved Around the World" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
   ],
   "blocks": [
     {
@@ -30,7 +36,10 @@
       "settings": [
         { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
         { "type": "textarea", "id": "quote", "label": "Quote", "default": "Absolutely stunning. The quality is beyond my expectations." },
-        { "type": "text", "id": "name", "label": "Name", "default": "Sarah T." }
+        { "type": "text", "id": "name", "label": "Name", "default": "Sarah T." },
+        { "type": "text", "id": "title", "label": "Review title" },
+        { "type": "text", "id": "location", "label": "City and country" },
+        { "type": "text", "id": "date", "label": "Date or product bought" }
       ]
     }
   ],

@@ -3,10 +3,20 @@
     "banner": {
       "type": "mn-collection-hero",
       "settings": {
-        "eyebrow": "The Engagement Collection",
+        "layout": "split",
+        "eyebrow": "Lab-grown diamond & moissanite",
         "heading": "",
-        "text": "Lab-grown diamond and moissanite engagement rings in solid 14K gold, designed in India and made to order for you. Choose a shape to begin.",
-        "text_mobile": "Lab-grown diamond and moissanite rings in solid gold, made to order for you."
+        "text": "Every engagement ring here is made for one person, after you order it. Choose a lab-grown diamond or moissanite, the shape you love and solid 14k or 18k gold, and our craftspeople in India set it to her size in 7 to 14 business days. You'll find classic solitaires, halos and hidden halos, three-stone rings and pavé bands, plus a few designs that are a little more unusual. If the ring you're picturing isn't here, send us a sketch or a photo and we'll draw it up for you.",
+        "text_mobile": "",
+        "intro_words": 32,
+        "image_1_caption": "Hand wearing an oval solitaire, natural light",
+        "image_2_caption": "Close-up of a hidden halo ring on the hand",
+        "point_1_icon": "truck",
+        "point_1": "Free insured shipping worldwide",
+        "point_2_icon": "return",
+        "point_2": "30-day returns",
+        "point_3_icon": "certificate",
+        "point_3": "Certified centre stones"
       }
     },
     "grid": {
@@ -72,6 +82,40 @@
           "settings": {
             "shape": "Asscher"
           }
+        },
+        "why_1": {
+          "type": "why",
+          "settings": {
+            "icon": "certificate",
+            "title": "Certified stones",
+            "text": "Every centre stone leaves us with its grading certificate, and every ring with a certificate for its gold."
+          }
+        },
+        "why_2": {
+          "type": "why",
+          "settings": {
+            "icon": "return",
+            "title": "30 days to decide",
+            "text": "If it isn't right, send it back within 30 days of delivery. We pay for the return label."
+          }
+        },
+        "why_3": {
+          "type": "why",
+          "settings": {
+            "icon": "chat",
+            "title": "Ask before you buy",
+            "text": "Not sure about a stone, a size or a setting? Message us and a real person on our team will help."
+          }
+        },
+        "promo_1": {
+          "type": "promo",
+          "settings": {
+            "position": 4,
+            "heading": "Moissanite or lab-grown diamond?",
+            "text": "See how they compare on sparkle, hardness and price.",
+            "link_label": "Compare the stones",
+            "link": "/pages/moissanite#vs-diamond"
+          }
         }
       },
       "block_order": [
@@ -84,7 +128,11 @@
         "shape_7",
         "shape_8",
         "shape_9",
-        "shape_10"
+        "shape_10",
+        "why_1",
+        "why_2",
+        "why_3",
+        "promo_1"
       ],
       "settings": {
         "show_shapes": true,
@@ -101,23 +149,32 @@
         "tile_position": 6,
         "tile_position_mobile": 6,
         "tile_eyebrow": "Custom design",
-        "tile_heading": "Can't find the one? Design your own.",
+        "tile_heading": "Can't find the one? We'll make it.",
         "tile_heading_mobile": "Can't find the one?",
-        "tile_text": "Share a sketch or a photo. Our designers in India turn it into a ring made only for you.",
-        "tile_text_mobile": "Share a sketch or a photo and we'll make a ring only for you.",
-        "tile_step_1": "Share your sketch, photo or idea",
-        "tile_step_2": "Review and approve your design",
-        "tile_step_3": "Made to order and shipped worldwide",
-        "tile_button": "Start Designing",
-        "tile_button_mobile": "Start Custom Design",
-        "tile_link": "shopify://pages/contact"
+        "tile_text": "Send us a sketch, a Pinterest screenshot or a ring that belonged to someone you love. We'll design it with you, show you a 3D render to approve, then make it in solid gold.",
+        "tile_text_mobile": "Send a sketch or photo and we'll design a ring only for you.",
+        "tile_step_1": "Share your idea, sketch or photo",
+        "tile_step_2": "Approve a 3D render of your ring",
+        "tile_step_3": "We make it and ship it, insured",
+        "tile_button": "Start a Custom Design",
+        "tile_button_mobile": "Start a Custom Design",
+        "tile_link": "shopify://pages/custom-design",
+        "show_why": true,
+        "why_heading": "Why Dazzluxe?",
+        "why_link_1_label": "Book a free consultation",
+        "why_link_1": "shopify://pages/contact",
+        "why_link_2_label": "Start a custom design",
+        "why_link_2": "shopify://pages/custom-design",
+        "hide_filters_label": "Hide filters",
+        "show_filters_label": "Show filters",
+        "tile_placement": "after"
       }
     },
     "guides": {
       "type": "mn-guides",
       "settings": {
-        "eyebrow": "Need help choosing?",
-        "heading": "Guides to Find the One"
+        "eyebrow": "Before you choose",
+        "heading": "Guides Worth Reading"
       },
       "blocks": {
         "g1": {
@@ -125,8 +182,8 @@
           "settings": {
             "icon": "ring",
             "title": "Ring Size Guide",
-            "text": "Find her size at home with a printable sizer or a ring she already wears.",
-            "cta": "Find your size",
+            "text": "Measure at home with a printable sizer, or with a ring she already wears.",
+            "cta": "Find her size",
             "link": "/pages/ring-size-guide"
           }
         },
@@ -135,8 +192,8 @@
           "settings": {
             "icon": "diamond",
             "title": "Lab-Grown Diamonds",
-            "text": "Real diamonds with the same sparkle and hardness, grown in a lab.",
-            "cta": "Learn about diamonds",
+            "text": "How they're grown, how they're graded, and why they cost less than mined.",
+            "cta": "Read the guide",
             "link": "/pages/lab-grown-diamonds"
           }
         },
@@ -145,8 +202,8 @@
           "settings": {
             "icon": "sparkle",
             "title": "Moissanite",
-            "text": "Brilliant, durable and a beautiful choice for every day.",
-            "cta": "Discover moissanite",
+            "text": "More fire than a diamond, 9.25 on the hardness scale, a fraction of the price.",
+            "cta": "Read the guide",
             "link": "/pages/moissanite"
           }
         }
@@ -160,66 +217,66 @@
     "faq": {
       "type": "mn-faq",
       "settings": {
-        "heading": "Engagement Ring FAQs",
+        "heading": "Engagement Ring Questions",
         "button_label": "View All FAQs",
-        "button_link": "/pages/faq",
+        "button_link": "shopify://pages/faq",
         "faq_schema": true
       },
       "blocks": {
         "q1": {
           "type": "question",
           "settings": {
-            "question": "How long does it take to make my engagement ring?",
-            "answer": "<p>Every Dazzluxe ring is made to order in 7 to 14 days. Once it is finished, we ship it to you anywhere in the world.</p>"
+            "question": "How long will my ring take to arrive?",
+            "answer": "<p>We start on your ring the day you order. Casting, setting the stone and polishing take 7 to 14 business days, then it ships free, insured and tracked. Most customers have their ring within two to three weeks. If you're working towards a proposal date, tell us when you order and we'll tell you honestly whether we can make it in time.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Are lab-grown diamonds real diamonds?",
-            "answer": "<p>Yes. Lab-grown diamonds are chemically, physically and optically the same as mined diamonds. They have the same hardness and sparkle. The only difference is that they are grown in a lab instead of mined from the ground.</p>"
+            "question": "Should I choose a lab-grown diamond or moissanite?",
+            "answer": "<p>Both will handle a lifetime of daily wear. A lab-grown diamond is a real diamond: 10 on the hardness scale, with the crisp white sparkle most people picture. Moissanite is 9.25, throws more rainbow colour, especially in sunlight, and costs a good deal less, so the same budget buys a noticeably bigger stone. If you're torn, book a free consultation and we'll show you both side by side.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "Should I choose a lab-grown diamond or moissanite?",
-            "answer": "<p>A lab-grown diamond is the hardest gemstone and has a classic white sparkle. Moissanite is nearly as hard, shows more rainbow fire and costs less, so you can choose a larger stone. Both are made to last a lifetime.</p>"
+            "question": "Are lab-grown diamonds real diamonds?",
+            "answer": "<p>Yes. They're made of the same carbon, with the same crystal structure, hardness and fire as a mined diamond, and they're graded on the same cut, colour, clarity and carat scale. The only difference is where they formed: in a lab over a few weeks rather than underground over millions of years.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "Which metals can I choose?",
-            "answer": "<p>Every engagement ring is made in solid 14K gold. You can choose yellow gold, white gold or rose gold on each design.</p>"
+            "question": "Which gold can I choose?",
+            "answer": "<p>Every ring is made in solid 14k or 18k gold, in yellow, white or rose. 14k is slightly harder, which suits anyone who works with their hands. 18k has more pure gold in it and a richer colour. We never use plated silver or hollow bands.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
-            "question": "Which diamond shape is right for me?",
-            "answer": "<p>Round brilliant gives the most sparkle. Oval, pear and marquise look larger for their carat weight and make the finger look longer. Emerald and Asscher cuts have a calm, elegant shine. Use the shape buttons above to see every ring in the shape you love.</p>"
+            "question": "Which shape will suit her hand?",
+            "answer": "<p>Round gives the most sparkle and works in any setting. Oval, pear and marquise are longer, so they look bigger for their carat weight and make the finger look slimmer. Emerald and Asscher cuts have long, mirror-like flashes instead of glitter, which feels calm and quietly elegant. Tap a shape at the top of this page to see only the rings in that shape.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
-            "question": "What if I don’t know her ring size?",
-            "answer": "<p>Use our Ring Size Guide to measure at home with a printable sizer or a ring she already wears. If you are still unsure, contact us before you order and we will help you choose.</p>"
+            "question": "I don't know her ring size. What should I do?",
+            "answer": "<p>That's very common. If you can borrow a ring she wears on the same finger, our <a href=\"/pages/ring-size-guide\">Ring Size Guide</a> shows you how to measure it at home. A close friend or family member often knows too. If you're still unsure, message us before you order and we'll help you work it out.</p>"
           }
         },
         "q7": {
           "type": "question",
           "settings": {
-            "question": "Do you ship engagement rings worldwide?",
-            "answer": "<p>Yes. Dazzluxe rings are designed in India and shipped worldwide. See our Shipping &amp; Returns page for delivery times and costs to your country.</p>"
+            "question": "What comes in the box?",
+            "answer": "<p>Your ring arrives in a Dazzluxe ring box with the certificate for the centre stone, a certificate of authenticity for the gold, a care card and a polishing cloth. The outer packaging is plain, so nobody can guess what's inside.</p>"
           }
         },
         "q8": {
           "type": "question",
           "settings": {
-            "question": "Can I design my own engagement ring?",
-            "answer": "<p>Yes. Send us a sketch or a photo of a ring you love, and our designers in India will create a ring made only for you.</p>"
+            "question": "Can you make a ring from my own design?",
+            "answer": "<p>Yes, and we love doing it. Send us a sketch, a photo or a few rings you like, and our designers will draw it up with you. You approve a 3D render before we make anything. <a href=\"/pages/custom-design\">Start a custom design</a>.</p>"
           }
         }
       },
@@ -237,17 +294,259 @@
     "seo": {
       "type": "mn-collection-seo",
       "settings": {
+        "heading": "How to Choose an Engagement Ring",
+        "intro": "<p>She'll look at this ring every day for a very long time, so it's worth getting the details right. Every ring in this collection is made after you order it, in solid gold, with a lab-grown diamond or moissanite centre stone. Because nothing sits in a warehouse, you choose the stone, shape and metal yourself, and you only pay for the ring you actually want. Here is what we tell couples who ask us where to start.</p>",
         "collapse": true,
-        "more_label": "Read more",
-        "less_label": "Read less"
-      }
+        "more_label": "Read the full guide",
+        "less_label": "Show less"
+      },
+      "blocks": {
+        "t1": {
+          "type": "topic",
+          "settings": {
+            "level": "h2",
+            "heading": "Lab-Grown Diamond or Moissanite?",
+            "text": "<p>This is the first decision, and it shapes everything else, including how big a stone your budget allows.</p>"
+          }
+        },
+        "t2": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Lab-grown diamonds",
+            "text": "<p>A lab-grown diamond is a diamond in every way that matters: pure carbon, 10 on the Mohs hardness scale, graded for cut, colour, clarity and carat exactly like a mined stone. It simply grows in weeks instead of being dug out of the ground. That shorter journey is why it costs far less than a mined diamond of the same size and quality. Choose it if you want that icy white sparkle, and the simple answer \"yes, it's a diamond\" when someone asks.</p>"
+          }
+        },
+        "t3": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Moissanite",
+            "text": "<p>Moissanite is its own gemstone, silicon carbide, first found in a meteorite crater in 1893. It is 9.25 on the hardness scale, so it's tough enough for everyday wear, and it bends light more strongly than diamond. In practice that means more fire: flashes of rainbow colour that are most obvious in sunlight and in larger stones. It costs much less than a lab-grown diamond, which is why many of our couples choose a bigger moissanite and spend the difference on the band.</p>"
+          }
+        },
+        "t4": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "If you can't decide",
+            "text": "<p>Think about how she'll wear it. If she loves a bright, white, classic look, go with a lab-grown diamond. If she likes a little drama, or you want a 2 or 3 carat look without the price that usually comes with it, moissanite is a lovely choice. <a href=\"/pages/moissanite#vs-diamond\">See the two compared side by side</a>.</p>"
+          }
+        },
+        "t5": {
+          "type": "topic",
+          "settings": {
+            "level": "h2",
+            "heading": "Engagement Ring Styles",
+            "text": "<p>The setting decides how the ring looks from across a room and how it feels on the hand every day.</p>"
+          }
+        },
+        "t6": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Solitaire",
+            "text": "<p>One stone on a plain or slim band. It never dates, it shows the centre stone at its best, and it sits flush against any wedding band you choose later.</p>"
+          }
+        },
+        "t7": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Halo and hidden halo",
+            "text": "<p>A halo surrounds the centre stone with a ring of small stones, which makes it look larger and adds extra sparkle. A hidden halo sits underneath the centre stone, so you only see it from the side. It's a nice detail for someone who prefers a cleaner look from above.</p>"
+          }
+        },
+        "t8": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Pavé and side stones",
+            "text": "<p>Small stones set along the band add sparkle without competing with the centre. Pavé is set very closely, like a line of light. We set every one by hand and check each stone before the ring leaves us.</p>"
+          }
+        },
+        "t9": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Three-stone",
+            "text": "<p>A larger centre stone with a smaller stone on each side, often said to stand for your past, present and future. It gives a wider, fuller look on the finger and suits oval, emerald and radiant centres especially well.</p>"
+          }
+        },
+        "t10": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Vintage-inspired",
+            "text": "<p>Milgrain edges, engraved shoulders, old-cut and step-cut stones. These designs borrow from Victorian and Art Deco rings but are made new, in solid gold, so they're strong enough to wear every day.</p>"
+          }
+        },
+        "t11": {
+          "type": "topic",
+          "settings": {
+            "level": "h2",
+            "heading": "Shape, Carat and Metal",
+            "text": "<p>Once you know the stone and the style, these three choices fine-tune the ring.</p>"
+          }
+        },
+        "t12": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Shape",
+            "text": "<p>Round is the brightest cut and the most popular. Oval and elongated cushion look larger than a round of the same weight and lengthen the finger. Pear and marquise feel romantic and a little unexpected. Emerald, Asscher and radiant are step or mixed cuts with a crisp, architectural look. The right shape is usually the one you keep coming back to, so trust that.</p>"
+          }
+        },
+        "t13": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Carat",
+            "text": "<p>Carat measures weight, not size, and the same weight looks different in each shape. As a rough guide, 1 to 1.5 carats already looks generous on a slim finger, while 2 carats and up makes a clear statement. With moissanite you can usually go a carat or more larger for the same spend.</p>"
+          }
+        },
+        "t14": {
+          "type": "topic",
+          "settings": {
+            "level": "h3",
+            "heading": "Metal",
+            "text": "<p>Yellow gold is warm and classic, and it makes a stone look slightly warmer. White gold is finished with rhodium for a bright white colour that makes a colourless stone look its iciest; it softens a little over a year or two and can be re-plated. Rose gold is soft and romantic and flatters most skin tones. Pick 14k for extra hardness or 18k for a richer colour.</p>"
+          }
+        },
+        "t15": {
+          "type": "topic",
+          "settings": {
+            "level": "h2",
+            "heading": "Made for You, From Start to Finish",
+            "text": "<p>When you order, we cast your setting in solid gold, choose and set your stone, then polish and inspect the ring by hand. That takes 7 to 14 business days. It then ships free, fully insured and tracked, with its certificates, to almost anywhere in the world. You have 30 days from delivery to return it if it isn't right. And if none of these rings is quite the one, <a href=\"/pages/custom-design\">we can design one with you</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5",
+        "t6",
+        "t7",
+        "t8",
+        "t9",
+        "t10",
+        "t11",
+        "t12",
+        "t13",
+        "t14",
+        "t15"
+      ]
+    },
+    "reviews": {
+      "type": "mn-reviews",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "From our customers",
+        "heading": "Rings They Said Yes To",
+        "button_label": "Read all reviews",
+        "button_link": ""
+      },
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "[Review title]",
+            "quote": "[Paste a real customer review here. Turn this section on once you have three or four.]",
+            "name": "[First name, initial]",
+            "location": "[City, Country]",
+            "date": "[Month Year · Ring bought]"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "[Review title]",
+            "quote": "[Real customer review]",
+            "name": "[First name, initial]",
+            "location": "[City, Country]",
+            "date": "[Month Year · Ring bought]"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "[Review title]",
+            "quote": "[Real customer review]",
+            "name": "[First name, initial]",
+            "location": "[City, Country]",
+            "date": "[Month Year · Ring bought]"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "categories": {
+      "type": "mn-categories",
+      "settings": {
+        "eyebrow": "Keep exploring",
+        "heading": "Explore Other Categories",
+        "button_label": "",
+        "button_link": ""
+      },
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Wedding Bands",
+            "collection": "",
+            "link": "shopify://collections/wedding-bands"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Earrings",
+            "collection": "",
+            "link": "shopify://collections/earrings"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Necklaces",
+            "collection": "",
+            "link": "shopify://collections/necklaces"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Bracelets",
+            "collection": "",
+            "link": "shopify://collections/bracelets"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
     }
   },
   "order": [
     "banner",
     "grid",
+    "reviews",
     "guides",
-    "seo",
-    "faq"
+    "categories",
+    "faq",
+    "seo"
   ]
 }

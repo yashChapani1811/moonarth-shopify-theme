@@ -56,6 +56,22 @@
   });
   desktop.addEventListener('change', function (e) { if (e.matches) setPanel(false); });
 
+  // Desktop: hide or show the filter sidebar, remembered for this visit
+  var toggle = root.querySelector('[data-mn-toggle-filters]');
+  if (toggle) {
+    var label = toggle.querySelector('[data-mn-toggle-label]');
+    var setHidden = function (hidden) {
+      root.classList.toggle('mn-filters-hidden', hidden);
+      toggle.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      if (label) label.textContent = label.getAttribute(hidden ? 'data-show' : 'data-hide');
+      try { sessionStorage.setItem('mn-filters-hidden', hidden ? '1' : '0'); } catch (e) {}
+    };
+    var stored = null;
+    try { stored = sessionStorage.getItem('mn-filters-hidden'); } catch (e) {}
+    if (stored === '1') setHidden(true);
+    toggle.addEventListener('click', function () { setHidden(!root.classList.contains('mn-filters-hidden')); });
+  }
+
   // Metal swatches and wishlist on cards (works for cards added by Load More too)
   var wishKey = 'mn-wishlist';
   function getWish() { try { return JSON.parse(localStorage.getItem(wishKey)) || []; } catch (e) { return []; } }

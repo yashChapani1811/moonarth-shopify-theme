@@ -305,3 +305,83 @@ body.mn-filters-open { overflow: hidden; }
   .mn-filters::-webkit-scrollbar-track { background: transparent; }
   .mn-filters::-webkit-scrollbar-thumb { background: rgba(42, 7, 12, .35); border-radius: 4px; }
 }
+
+/* ---------- Collection rework (Dec 2026) ---------- */
+
+/* Hero: text left, two photos right */
+.mn-chero--split { padding: 2.4rem 0 4.8rem; }
+.mn-chero--split .mn-chero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 4.8rem; align-items: center; margin-top: 2.4rem; }
+.mn-chero--split .mn-chero__copy { text-align: left; padding-top: 0; }
+.mn-chero--split .mn-chero__title { font-size: 4.4rem; letter-spacing: .03em; text-transform: none; margin-bottom: 1.6rem; }
+.mn-chero--split .mn-chero__text { margin: 0; max-width: 52rem; font-size: 1.6rem; }
+.mn-chero__intro p { margin: 0; }
+.mn-chero__more { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--mn-ivory); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.mn-chero__points { list-style: none; padding: 0; margin: 2.4rem 0 0; display: flex; flex-wrap: wrap; gap: 1.2rem 2.8rem; }
+.mn-chero__points li { display: flex; align-items: center; gap: 1rem; font-size: 1.4rem; letter-spacing: .04em; color: var(--mn-ivory); }
+.mn-chero__points svg { color: var(--mn-gold); flex: 0 0 auto; }
+.mn-chero__media { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+.mn-chero__img { position: relative; aspect-ratio: 4 / 5; border-radius: 2px; overflow: hidden; }
+.mn-chero__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mn-chero__cap { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1.2rem; text-align: center; font-size: 1.1rem; letter-spacing: .12em; text-transform: uppercase; color: var(--mn-wine-light); }
+
+/* Toolbar: hide / show filters (desktop) */
+.mn-toolbar__toggle { display: inline-flex; align-items: center; gap: .8rem; height: 4.4rem; padding: 0 1.4rem; background: none; border: 1px solid var(--mn-cream); border-radius: 8px; font-family: var(--font-body-family); font-size: 1.3rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--mn-wine); cursor: pointer; }
+.mn-toolbar__toggle:hover { border-color: var(--mn-wine); }
+@media screen and (min-width: 990px) {
+  .mn-filters-hidden .mn-filters { display: none; }
+  .mn-filters-hidden .mn-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media screen and (max-width: 1199px) and (min-width: 990px) {
+  .mn-filters-hidden .mn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* "Why Dazzluxe?" box under the filters */
+.mn-why { margin-top: 2.8rem; padding: 2.4rem 2rem; background: var(--mn-ivory-light); border: 1px solid var(--mn-cream); border-radius: 8px; display: flex; flex-direction: column; gap: 1.8rem; }
+.mn-why__title { font-family: var(--font-heading-family); font-weight: 700; font-size: 2rem; margin: 0; color: var(--mn-wine); letter-spacing: 0; text-align: center; }
+.mn-why__item { display: flex; gap: 1.2rem; align-items: flex-start; }
+.mn-why__item svg { color: var(--mn-gold); flex: 0 0 auto; margin-top: .2rem; }
+.mn-why__item h3 { font-family: var(--font-body-family); font-size: 1.4rem; font-weight: 600; margin: 0 0 .4rem; letter-spacing: .02em; color: var(--mn-wine); }
+.mn-why__item p { font-size: 1.3rem; line-height: 1.55; margin: 0; color: var(--mn-wine-mid); }
+.mn-why__links { display: flex; flex-direction: column; gap: .8rem; padding-left: 3.4rem; }
+.mn-why__links a { font-size: 1.3rem; font-weight: 600; letter-spacing: .04em; color: var(--mn-wine); text-underline-offset: 3px; }
+
+/* Card: stone tag, sale price, rating */
+.mn-ring__stone { position: absolute; right: 0; bottom: 0; z-index: 2; background: var(--mn-ivory-light); color: var(--mn-wine); font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; padding: .5rem .9rem .4rem; line-height: 1.2; }
+.mn-ring__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .8rem; }
+.mn-ring__was { font-size: 1.4rem; font-weight: 400; color: var(--mn-wine-mid); opacity: .75; }
+.mn-ring__save { font-size: 1.15rem; letter-spacing: .06em; font-weight: 600; background: var(--mn-cream-dark); color: var(--mn-wine); padding: .3rem .7rem; border-radius: 4px; align-self: center; }
+.mn-ring__rating { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; color: var(--mn-wine-mid); }
+.mn-ring__stars { color: var(--mn-gold); letter-spacing: .12em; font-size: 1.4rem; }
+
+/* Photo tile inside the grid */
+.mn-promo { position: relative; display: flex; flex-direction: column; min-width: 0; border-radius: 2px; overflow: hidden; background: var(--mn-wine); color: var(--mn-cream); text-decoration: none; }
+.mn-promo__media { position: relative; flex: 1 1 auto; min-height: 26rem; display: flex; align-items: center; justify-content: center; }
+.mn-promo--ph .mn-promo__media { background: radial-gradient(circle at 50% 42%, #FBF7F2 0%, #F3E9DE 55%, #EADCCD 100%); }
+.mn-promo__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.mn-promo:hover .mn-promo__media img { transform: scale(1.03); }
+.mn-promo__copy { padding: 1.8rem 2rem 2rem; display: flex; flex-direction: column; gap: .6rem; background: var(--mn-wine); }
+.mn-promo__title { font-family: var(--font-heading-family); font-weight: 700; font-size: 2.2rem; line-height: 1.2; color: var(--mn-ivory); }
+.mn-promo__text { font-size: 1.4rem; line-height: 1.5; }
+.mn-promo__cta { font-size: 1.2rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--mn-gold); text-decoration: underline; text-underline-offset: 4px; margin-top: .4rem; }
+
+/* Custom design band after the rings */
+.mn-design-after { margin-top: 7.2rem; }
+
+@media screen and (max-width: 989px) {
+  .mn-chero--split { padding: 1.6rem 0 3.2rem; }
+  .mn-chero--split .mn-chero__grid { grid-template-columns: 1fr; gap: 2.4rem; margin-top: 1.6rem; }
+  .mn-chero--split .mn-chero__title { font-size: clamp(2.8rem, 8vw, 3.6rem); white-space: normal; }
+  .mn-chero--split .mn-chero__text { font-size: 1.5rem; }
+  .mn-chero__points { gap: 1rem 2rem; margin-top: 1.8rem; }
+  .mn-chero__points li { font-size: 1.3rem; }
+  .mn-chero__media { grid-template-columns: 1fr; }
+  .mn-chero__img { aspect-ratio: 16 / 10; }
+  .mn-ring__stone { font-size: .95rem; padding: .4rem .7rem .3rem; }
+  .mn-ring__was { font-size: 1.25rem; }
+  .mn-ring__save { font-size: 1rem; }
+  .mn-promo__media { min-height: 18rem; }
+  .mn-promo__copy { padding: 1.2rem 1.2rem 1.4rem; }
+  .mn-promo__title { font-size: 1.8rem; }
+  .mn-promo__text { font-size: 1.3rem; }
+  .mn-design-after { margin-top: 4.4rem; padding-bottom: 4.8rem; }
+}

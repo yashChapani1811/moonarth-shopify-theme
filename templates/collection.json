@@ -3,10 +3,20 @@
     "banner": {
       "type": "mn-collection-hero",
       "settings": {
-        "eyebrow": "The Dazzluxe Collection",
+        "layout": "split",
+        "eyebrow": "",
         "heading": "",
-        "text": "Lab-grown diamond and moissanite jewellery in solid gold, designed in India and made to order for you.",
-        "text_mobile": "Lab-grown diamond and moissanite jewellery, made to order for you."
+        "text": "",
+        "text_mobile": "",
+        "intro_words": 32,
+        "image_1_caption": "Piece from this collection, worn",
+        "image_2_caption": "Close-up detail",
+        "point_1_icon": "truck",
+        "point_1": "Free insured shipping worldwide",
+        "point_2_icon": "return",
+        "point_2": "30-day returns",
+        "point_3_icon": "certificate",
+        "point_3": "Certified centre stones"
       }
     },
     "grid": {
@@ -72,6 +82,30 @@
           "settings": {
             "shape": "Asscher"
           }
+        },
+        "why_1": {
+          "type": "why",
+          "settings": {
+            "icon": "certificate",
+            "title": "Certified stones",
+            "text": "Every centre stone leaves us with its grading certificate, and every ring with a certificate for its gold."
+          }
+        },
+        "why_2": {
+          "type": "why",
+          "settings": {
+            "icon": "return",
+            "title": "30 days to decide",
+            "text": "If it isn't right, send it back within 30 days of delivery. We pay for the return label."
+          }
+        },
+        "why_3": {
+          "type": "why",
+          "settings": {
+            "icon": "chat",
+            "title": "Ask before you buy",
+            "text": "Not sure about a stone, a size or a setting? Message us and a real person on our team will help."
+          }
         }
       },
       "block_order": [
@@ -84,7 +118,10 @@
         "shape_7",
         "shape_8",
         "shape_9",
-        "shape_10"
+        "shape_10",
+        "why_1",
+        "why_2",
+        "why_3"
       ],
       "settings": {
         "show_shapes": true,
@@ -101,23 +138,32 @@
         "tile_position": 6,
         "tile_position_mobile": 6,
         "tile_eyebrow": "Custom design",
-        "tile_heading": "Can't find the one? Design your own.",
-        "tile_heading_mobile": "Can't find the one?",
-        "tile_text": "Share a sketch or a photo. Our designers in India turn it into a ring made only for you.",
-        "tile_text_mobile": "Share a sketch or a photo and we'll make a ring only for you.",
-        "tile_step_1": "Share your sketch, photo or idea",
-        "tile_step_2": "Review and approve your design",
-        "tile_step_3": "Made to order and shipped worldwide",
-        "tile_button": "Start Designing",
-        "tile_button_mobile": "Start Custom Design",
-        "tile_link": "shopify://pages/contact"
+        "tile_heading": "Have something particular in mind?",
+        "tile_heading_mobile": "Have something in mind?",
+        "tile_text": "Send us a sketch, a screenshot or a piece you already love. We'll design it with you, show you a 3D render to approve, then make it in solid gold.",
+        "tile_text_mobile": "Send a sketch or photo and we'll design it with you.",
+        "tile_step_1": "Share your idea, sketch or photo",
+        "tile_step_2": "Approve a 3D render",
+        "tile_step_3": "We make it and ship it, insured",
+        "tile_button": "Start a Custom Design",
+        "tile_button_mobile": "Start a Custom Design",
+        "tile_link": "shopify://pages/custom-design",
+        "show_why": true,
+        "why_heading": "Why Dazzluxe?",
+        "why_link_1_label": "Book a free consultation",
+        "why_link_1": "shopify://pages/contact",
+        "why_link_2_label": "Start a custom design",
+        "why_link_2": "shopify://pages/custom-design",
+        "hide_filters_label": "Hide filters",
+        "show_filters_label": "Show filters",
+        "tile_placement": "after"
       }
     },
     "guides": {
       "type": "mn-guides",
       "settings": {
-        "eyebrow": "Need help choosing?",
-        "heading": "Guides to Find the One"
+        "eyebrow": "Before you choose",
+        "heading": "Guides Worth Reading"
       },
       "blocks": {
         "g1": {
@@ -160,66 +206,52 @@
     "faq": {
       "type": "mn-faq",
       "settings": {
-        "heading": "Frequently Asked Questions",
+        "heading": "Questions Before You Order",
         "button_label": "View All FAQs",
-        "button_link": "/pages/faq",
+        "button_link": "shopify://pages/faq",
         "faq_schema": true
       },
       "blocks": {
         "q1": {
           "type": "question",
           "settings": {
-            "question": "How long does it take to make my engagement ring?",
-            "answer": "<p>Every Dazzluxe ring is made to order in 7 to 14 days. Once it is finished, we ship it to you anywhere in the world.</p>"
+            "question": "How long does an order take?",
+            "answer": "<p>Every piece is made after you order it. Making, setting and polishing take 7 to 14 business days, then we ship it free, insured and tracked. Most orders arrive within two to three weeks.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Are lab-grown diamonds real diamonds?",
-            "answer": "<p>Yes. Lab-grown diamonds are chemically, physically and optically the same as mined diamonds. They have the same hardness and sparkle. The only difference is that they are grown in a lab instead of mined from the ground.</p>"
+            "question": "Is the gold solid?",
+            "answer": "<p>Yes. We work only in solid 14k and 18k gold, in yellow, white and rose. Nothing is plated silver or hollow, so it won't wear through or change colour.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "Should I choose a lab-grown diamond or moissanite?",
-            "answer": "<p>A lab-grown diamond is the hardest gemstone and has a classic white sparkle. Moissanite is nearly as hard, shows more rainbow fire and costs less, so you can choose a larger stone. Both are made to last a lifetime.</p>"
+            "question": "Do your stones come with certificates?",
+            "answer": "<p>Yes. Centre stones come with their grading certificate, and every piece comes with a certificate of authenticity for the gold.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "Which metals can I choose?",
-            "answer": "<p>Every engagement ring is made in solid 14K gold. You can choose yellow gold, white gold or rose gold on each design.</p>"
+            "question": "What's the difference between lab-grown diamond and moissanite?",
+            "answer": "<p>A lab-grown diamond is a real diamond, grown rather than mined, with diamond's white sparkle and hardness. Moissanite is a different gem with more rainbow fire, slightly lower hardness and a much lower price. Both are made to be worn every day. <a href=\"/pages/moissanite#vs-diamond\">See them compared</a>.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
-            "question": "Which diamond shape is right for me?",
-            "answer": "<p>Round brilliant gives the most sparkle. Oval, pear and marquise look larger for their carat weight and make the finger look longer. Emerald and Asscher cuts have a calm, elegant shine. Use the shape buttons above to see every ring in the shape you love.</p>"
+            "question": "Do you ship to my country?",
+            "answer": "<p>We ship worldwide, free and fully insured. Delivery times for each region are on our <a href=\"/pages/shipping-returns\">Shipping &amp; Returns</a> page.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
-            "question": "What if I don\u2019t know her ring size?",
-            "answer": "<p>Use our Ring Size Guide to measure at home with a printable sizer or a ring she already wears. If you are still unsure, contact us before you order and we will help you choose.</p>"
-          }
-        },
-        "q7": {
-          "type": "question",
-          "settings": {
-            "question": "Do you ship engagement rings worldwide?",
-            "answer": "<p>Yes. Dazzluxe rings are designed in India and shipped worldwide. See our Shipping &amp; Returns page for delivery times and costs to your country.</p>"
-          }
-        },
-        "q8": {
-          "type": "question",
-          "settings": {
-            "question": "Can I design my own engagement ring?",
-            "answer": "<p>Yes. Send us a sketch or a photo of a ring you love, and our designers in India will create a ring made only for you.</p>"
+            "question": "Can I return something?",
+            "answer": "<p>Yes. You have 30 days from delivery to return a piece for a full refund, and we send you a prepaid, insured return label.</p>"
           }
         }
       },
@@ -229,9 +261,7 @@
         "q3",
         "q4",
         "q5",
-        "q6",
-        "q7",
-        "q8"
+        "q6"
       ]
     },
     "seo": {
@@ -241,13 +271,114 @@
         "more_label": "Read more",
         "less_label": "Read less"
       }
+    },
+    "reviews": {
+      "type": "mn-reviews",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "From our customers",
+        "heading": "What Our Customers Say",
+        "button_label": "Read all reviews",
+        "button_link": ""
+      },
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "[Review title]",
+            "quote": "[Paste a real customer review here. Turn this section on once you have three or four.]",
+            "name": "[First name, initial]",
+            "location": "[City, Country]",
+            "date": "[Month Year · Ring bought]"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "[Review title]",
+            "quote": "[Real customer review]",
+            "name": "[First name, initial]",
+            "location": "[City, Country]",
+            "date": "[Month Year · Ring bought]"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "[Review title]",
+            "quote": "[Real customer review]",
+            "name": "[First name, initial]",
+            "location": "[City, Country]",
+            "date": "[Month Year · Ring bought]"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    "categories": {
+      "type": "mn-categories",
+      "settings": {
+        "eyebrow": "Keep exploring",
+        "heading": "Explore Other Categories",
+        "button_label": "",
+        "button_link": ""
+      },
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Engagement Rings",
+            "collection": "",
+            "link": "shopify://collections/engagement-rings"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Wedding Bands",
+            "collection": "",
+            "link": "shopify://collections/wedding-bands"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Earrings",
+            "collection": "",
+            "link": "shopify://collections/earrings"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Necklaces",
+            "collection": "",
+            "link": "shopify://collections/necklaces"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ]
     }
   },
   "order": [
     "banner",
     "grid",
+    "reviews",
     "guides",
-    "seo",
-    "faq"
+    "categories",
+    "faq",
+    "seo"
   ]
 }

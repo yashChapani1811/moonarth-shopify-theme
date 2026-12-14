@@ -14,14 +14,45 @@
   assign sel_variant = product.selected_or_first_available_variant
   assign img = sel_variant.featured_media | default: product.featured_media
   assign badge = ''
-  if product.compare_at_price > product.price
-    assign badge = 'Sale'
-  elsif product.tags contains 'bestseller' or product.tags contains 'Bestseller'
+  if product.tags contains 'bestseller' or product.tags contains 'Bestseller'
     assign badge = 'Bestseller'
   elsif product.tags contains 'new' or product.tags contains 'New'
     assign badge = 'New'
   endif
   assign subtitle = product.metafields.custom.subtitle.value | default: product.type
+
+  # Stone tag on the photo: custom.stone metafield, then a Stone option, then tags and title.
+  assign stone = product.metafields.custom.stone.value
+  if stone == blank
+    for option in product.options_with_values
+      assign oname = option.name | downcase
+      if oname contains 'stone' or oname contains 'gem'
+        assign sidx = option.position | minus: 1
+        assign stone = sel_variant.options[sidx]
+        break
+      endif
+    endfor
+  endif
+  if stone == blank
+    assign hay = product.tags | join: ' ' | append: ' ' | append: product.title | downcase
+    if hay contains 'moissanite'
+      assign stone = 'Moissanite'
+    elsif hay contains 'lab-grown' or hay contains 'lab grown' or hay contains 'lab diamond'
+      assign stone = 'Lab Diamond'
+    endif
+  endif
+  assign stone_l = stone | downcase
+  if stone_l contains 'lab'
+    assign stone = 'Lab Diamond'
+  endif
+
+  assign save_pct = 0
+  if sel_variant.compare_at_price > sel_variant.price
+    assign save_pct = sel_variant.compare_at_price | minus: sel_variant.price | times: 100 | divided_by: sel_variant.compare_at_price
+  endif
+
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
 -%}
 <article class="mn-ring" data-mn-card>
   <a href="{{ sel_variant.url | default: product.url }}" class="mn-ring__media mn-media mn-ratio-11 mn-ph" data-mn-link>
@@ -39,6 +70,7 @@
       {%- if cap != blank -%}<span class="mn-ring__cap" aria-hidden="true">Photo · {{ cap }}</span>{%- endif -%}
     {%- endif -%}
     {%- if badge != '' -%}<span class="mn-ring__badge">{{ badge }}</span>{%- endif -%}
+    {%- if stone != blank -%}<span class="mn-ring__stone">{{ stone }}</span>{%- endif -%}
   </a>
   <div class="mn-ring__row">
     <div class="mn-ring__swatches">
@@ -77,5 +109,23 @@
   </div>
   <h3 class="mn-ring__name"><a href="{{ sel_variant.url | default: product.url }}" data-mn-link>{{ product.title }}</a></h3>
   {%- if subtitle != blank -%}<div class="mn-ring__sub">{{ subtitle }}</div>{%- endif -%}
-  <div class="mn-ring__price">{% if product.price_varies %}From {% endif %}{{ product.price_min | money }}</div>
+  <div class="mn-ring__price">
+    {%- if save_pct > 0 -%}
+      <span class="mn-ring__now">{{ sel_variant.price | money }}</span>
+      <s class="mn-ring__was"><span class="visually-hidden">Regular price </span>{{ sel_variant.compare_at_price | money }}</s>
+      <span class="mn-ring__save">Save {{ save_pct }}%</span>
+    {%- else -%}
+      <span class="mn-ring__now">{% if product.price_varies %}From {% endif %}{{ product.price_min | money }}</span>
+    {%- endif -%}
+  </div>
+  {%- if rating != blank and rating_count > 0 -%}
+    {%- liquid
+      assign r = rating.rating | times: 1.0
+      assign r_round = r | round
+    -%}
+    <div class="mn-ring__rating" role="img" aria-label="Rated {{ r | round: 1 }} out of 5 from {{ rating_count }} reviews">
+      <span class="mn-ring__stars" aria-hidden="true">{% for i in (1..5) %}{% if i <= r_round %}★{% else %}☆{% endif %}{% endfor %}</span>
+      <span class="mn-ring__count" aria-hidden="true">{{ rating_count }}</span>
+    </div>
+  {%- endif -%}
 </article>
