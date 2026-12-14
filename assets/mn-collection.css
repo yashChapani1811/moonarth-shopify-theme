@@ -385,3 +385,6 @@ body.mn-filters-open { overflow: hidden; }
   .mn-promo__text { font-size: 1.3rem; }
   .mn-design-after { margin-top: 4.4rem; padding-bottom: 4.8rem; }
 }
+.mn-cseo__topic h2 { margin-top: 4.4rem; }
+.mn-cseo__topic h3 { margin-top: 2.4rem; }
+@media screen and (min-width: 990px) { .mn-chero--split .mn-chero__img { aspect-ratio: 1 / 1; } }
