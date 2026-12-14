@@ -286,3 +286,22 @@ body.mn-filters-open { overflow: hidden; }
   .mn-cseo__body h3 { font-size: 2rem; }
   .mn-cseo__body.is-collapsed { max-height: 30rem; }
 }
+
+/* Desktop: filter sidebar stays in view while the product grid scrolls, then
+   leaves with the page once the grid ends. A filter list taller than the
+   viewport scrolls inside the sidebar. Mobile keeps the drawer above. */
+@media screen and (min-width: 990px) {
+  .mn-filters {
+    position: sticky;
+    top: 2.4rem;
+    align-self: flex-start;
+    max-height: calc(100vh - 4.8rem);
+    overflow-y: auto;
+    padding-right: .8rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(42, 7, 12, .35) transparent;
+  }
+  .mn-filters::-webkit-scrollbar { width: 4px; }
+  .mn-filters::-webkit-scrollbar-track { background: transparent; }
+  .mn-filters::-webkit-scrollbar-thumb { background: rgba(42, 7, 12, .35); border-radius: 4px; }
+}
