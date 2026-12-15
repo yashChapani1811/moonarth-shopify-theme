@@ -5,11 +5,12 @@ This repo drives two Shopify stores from two branches. Nobody transfers store ow
 | Branch | Connected to | Who uses it |
 |---|---|---|
 | `dev` | A theme on **Yash's** development store | Yash builds and tests here |
-| `main` | The **live theme on the client's** store | Production. Only updated by a release |
+| `main` | The **live theme on the client's** store, via GitHub Actions | Production. Only updated by a release |
 
-Shopify syncs each connected theme with its branch in both directions:
-a push to the branch updates the theme within a minute or two, and an edit in
-that store's theme editor is committed back to the branch.
+`dev` uses Shopify's GitHub connection, which syncs both ways.
+`main` is deployed one way: the GitHub Actions workflow pushes it to the client's
+live theme. The client's own editor changes stay in their store and are not
+written back to GitHub.
 
 ## One-time setup
 
@@ -19,16 +20,28 @@ that store's theme editor is committed back to the branch.
 2. Add theme > Connect from GitHub > `moonarth-shopify-theme` > branch **`dev`**.
 3. Publish that theme on the development store (or just preview it).
 
-### 2. Client's production store
-1. The client creates their own store on a paid Shopify plan.
-2. In their admin, Settings > Users > Collaborators: they allow collaborator
-   requests. Yash sends a request from the Shopify Partners dashboard
-   (Stores > Add store > Collaborator account) with the permissions
-   "Themes", "Products", "Pages", "Navigation", "Settings" and "Apps".
-3. In the client store, Online Store > Themes > Add theme > Connect from
-   GitHub > `moonarth-shopify-theme` > branch **`main`**. The person connecting
-   needs access to this GitHub repo (Yash does it as a collaborator).
-4. Publish that theme.
+### 2. Client's production store (GitHub Actions, no GitHub needed by the client)
+The client store does not connect to GitHub. Instead, the workflow
+`.github/workflows/deploy-client.yml` pushes `main` to the client's live theme
+with Shopify CLI on every push to `main`.
+
+1. The client installs Shopify's **Theme Access** app on their store
+   (Settings > Apps > Shopify App Store > "Theme Access"), then in the app
+   clicks **Create password** and enters Yash's email. Yash gets an email with
+   the password (it starts with `shptka_`). The link in it works once.
+2. In GitHub: repo **Settings > Secrets and variables > Actions > New repository secret**:
+   - `SHOPIFY_CLIENT_STORE` = `yweaax-md.myshopify.com`
+   - `SHOPIFY_CLIENT_THEME_PASSWORD` = the Theme Access password
+3. First install: in the client store, Online Store > Themes, add any free theme
+   (or duplicate Dawn) as an unpublished copy and note its theme ID (the number in
+   the URL when you click Customize). Then in GitHub, **Actions > Deploy theme to
+   client store > Run workflow**, tick **full_sync**, and put that ID in
+   **theme_id**. Check the preview, then publish it in the client store.
+4. From then on, every push to `main` updates the client's live theme. The
+   workflow skips `config/settings_data.json` and `templates/*.json`, so the
+   client's theme editor changes are never overwritten.
+
+If the secrets are missing, the workflow skips the deploy with a warning instead of failing.
 
 ### 3. Content that does not travel with the theme
 Only theme code syncs. Move these once, then the client store owns them:
@@ -46,15 +59,12 @@ theme links to them (for example `/pages/faq`, `/collections/engagement-rings`).
 ## Releasing a new version
 
 ```bash
-git checkout main && git pull
 git checkout dev && git pull
-git merge main          # 1. bring in the client's theme editor changes first
-# fix any conflicts, test on the dev store
-git push origin dev
+# test on the dev store
 
 git checkout main
 git merge dev           # 2. release
-git push origin main    # client's live theme updates in ~1-2 minutes
+git push origin main    # GitHub Actions deploys to the client's live theme (~2-3 min)
 git tag v1.x.x && git push origin --tags
 ```
 
@@ -62,22 +72,23 @@ Or on GitHub: open a pull request from `dev` into `main`, review the diff,
 and merge it. A merged PR also gives a release history.
 
 ### Release checklist
-- [ ] `main` merged into `dev` first, so the client's editor changes are kept
 - [ ] Tested on the dev store: home, collection with filters, product page
       options, cart, mobile
-- [ ] Diff checked for `config/settings_data.json` and `templates/*.json`:
-      these hold the client's text, images and section order. Keep the
-      client's version unless the release means to change them
+- [ ] New page templates (`templates/*.json`) are skipped by the deploy. If a release
+      adds one, create it in the client store's theme editor, or run the workflow
+      by hand with **full_sync** on an unpublished copy first
 - [ ] New sections or settings have defaults, so nothing on the live site
       breaks before the client fills them in
-- [ ] Merged into `main`, live site checked, release tagged
+- [ ] Merged into `main`, the Actions run is green, live site checked, release tagged
 
 ### Rolling back
-Revert the release commit on `main` (`git revert -m 1 <merge-commit>` and push),
-or in the client's Online Store > Themes publish the previous theme copy.
+Revert the release commit on `main` (`git revert -m 1 <merge-commit>` and push);
+the workflow redeploys the old code. Or in the client's Online Store > Themes publish
+the backup copy.
 Before a big release, duplicate the live theme in the client store as a backup.
 
 ## Rules
 - Never commit directly to `main`. Everything goes through `dev`.
-- Don't connect a second theme to `main` or `dev`. One theme per branch.
+- Don't connect any theme to `main` through Shopify's GitHub connection. The workflow deploys it.
+- Never commit the Theme Access password. It lives only in the repo secret.
 - The client edits content in their theme editor and admin. Yash edits code on `dev`.

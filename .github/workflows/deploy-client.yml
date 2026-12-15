@@ -1,0 +1,73 @@
+name: Deploy theme to client store
+
+# Every push to main updates the client's live theme.
+# You can also run it by hand from the Actions tab.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      full_sync:
+        description: "Also push config/settings_data.json and templates/*.json (first install only: this overwrites the client's theme editor changes)"
+        type: boolean
+        default: false
+      theme_id:
+        description: "Theme ID to push to. Leave blank for the client's live theme"
+        type: string
+        default: ""
+
+concurrency:
+  group: deploy-client
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SHOPIFY_FLAG_STORE: ${{ secrets.SHOPIFY_CLIENT_STORE }}
+      SHOPIFY_CLI_THEME_TOKEN: ${{ secrets.SHOPIFY_CLIENT_THEME_PASSWORD }}
+      SHOPIFY_CLI_TTY: "0"
+    steps:
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -z "$SHOPIFY_FLAG_STORE" ] || [ -z "$SHOPIFY_CLI_THEME_TOKEN" ]; then
+            echo "::warning::SHOPIFY_CLIENT_STORE or SHOPIFY_CLIENT_THEME_PASSWORD is not set. Skipping deploy."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ok == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ok == 'true'
+        with:
+          node-version: 20
+
+      - name: Install Shopify CLI
+        if: steps.secrets.outputs.ok == 'true'
+        run: npm install -g @shopify/cli@latest
+
+      - name: Push theme
+        if: steps.secrets.outputs.ok == 'true'
+        env:
+          FULL_SYNC: ${{ inputs.full_sync }}
+          THEME_ID: ${{ inputs.theme_id }}
+        run: |
+          args=(theme push --path . --nodelete --no-color)
+
+          if [ -n "$THEME_ID" ]; then
+            args+=(--theme "$THEME_ID")
+          else
+            args+=(--live --allow-live)
+          fi
+
+          # Keep the client's theme editor changes (text, images, section order).
+          if [ "$FULL_SYNC" != "true" ]; then
+            args+=(--ignore "config/settings_data.json" --ignore "templates/*.json")
+          fi
+
+          echo "shopify ${args[*]}"
+          shopify "${args[@]}"
