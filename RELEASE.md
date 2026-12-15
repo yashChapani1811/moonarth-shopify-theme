@@ -32,11 +32,11 @@ with Shopify CLI on every push to `main`.
 2. In GitHub: repo **Settings > Secrets and variables > Actions > New repository secret**:
    - `SHOPIFY_CLIENT_STORE` = `yweaax-md.myshopify.com`
    - `SHOPIFY_CLIENT_THEME_PASSWORD` = the Theme Access password
-3. First install: in the client store, Online Store > Themes, add any free theme
-   (or duplicate Dawn) as an unpublished copy and note its theme ID (the number in
-   the URL when you click Customize). Then in GitHub, **Actions > Deploy theme to
-   client store > Run workflow**, tick **full_sync**, and put that ID in
-   **theme_id**. Check the preview, then publish it in the client store.
+3. First install: in GitHub, **Actions > Deploy theme to client store > Run workflow**,
+   tick **full_sync** and leave **theme_id** blank. This creates a new unpublished
+   theme called "Moonarth Jewellery" in the client store. Preview it, then publish it.
+   Don't push into a copy of another theme (Horizon, Dawn): its saved settings
+   clash with this theme's settings and leave a mix of both themes' files.
 4. From then on, every push to `main` updates the client's live theme. The
    workflow skips `config/settings_data.json` and `templates/*.json`, so the
    client's theme editor changes are never overwritten.

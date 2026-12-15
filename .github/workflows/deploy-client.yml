@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
       theme_id:
-        description: "Theme ID to push to. Leave blank for the client's live theme"
+        description: "Theme ID to push to. Blank = live theme, or with full_sync a new unpublished theme called Moonarth Jewellery"
         type: string
         default: ""
 
@@ -64,6 +64,10 @@ jobs:
 
           if [ -n "$THEME_ID" ]; then
             args+=(--theme "$THEME_ID")
+          elif [ "$FULL_SYNC" = "true" ]; then
+            # First install: start from an empty theme, so no settings or files
+            # from another theme (Horizon etc.) clash with this one.
+            args+=(--unpublished --theme "Moonarth Jewellery")
           else
             args+=(--live --allow-live)
           fi
