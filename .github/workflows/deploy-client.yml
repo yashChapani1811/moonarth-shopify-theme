@@ -5,6 +5,10 @@ name: Deploy theme to client store
 on:
   push:
     branches: [main]
+    # Changes to docs or this workflow alone don't redeploy the live theme.
+    paths-ignore:
+      - "**.md"
+      - ".github/**"
   workflow_dispatch:
     inputs:
       full_sync:
