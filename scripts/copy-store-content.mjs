@@ -62,12 +62,15 @@ function normStore(s, name) {
   return s.includes(".") ? s : `${s}.myshopify.com`;
 }
 
+const STORE_LABEL = { SOURCE: "source (dev store)", TARGET: "target (client store)" };
+
+// Returns the token, or an error message (so both stores can be checked in one run).
 async function getToken(store, prefix) {
   const fixed = process.env[`${prefix}_ACCESS_TOKEN`];
-  if (fixed) return fixed.trim();
+  if (fixed) return { token: fixed.trim() };
   const id = process.env[`${prefix}_CLIENT_ID`];
   const secret = process.env[`${prefix}_CLIENT_SECRET`];
-  if (!id || !secret) fail(`Set ${prefix}_CLIENT_ID and ${prefix}_CLIENT_SECRET (or ${prefix}_ACCESS_TOKEN)`);
+  if (!id || !secret) return { error: `Set ${prefix}_CLIENT_ID and ${prefix}_CLIENT_SECRET (or ${prefix}_ACCESS_TOKEN)` };
   const res = await fetch(`https://${store}/admin/oauth/access_token`, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json" },
@@ -75,12 +78,15 @@ async function getToken(store, prefix) {
   });
   const text = await res.text();
   if (!res.ok) {
-    fail(`Could not get an access token for ${store} (HTTP ${res.status}): ${text.slice(0, 300)}\n` +
-      `Check the client ID/secret, and that the app is installed on ${store} from the same store's Dev Dashboard.`);
+    let hint = "Check the Client ID and Secret.";
+    if (text.includes("app_not_installed")) hint = "The app with this Client ID isn't installed on this store. In the Dev Dashboard opened from THIS store's admin, open the app > Home > Install app, and check the store secret and the Client ID belong to the same store.";
+    if (text.includes("shop_not_permitted")) hint = "The app was created in a different organization. Create it from this store's own admin: Settings > Apps > Develop apps.";
+    if (text.includes("application_cannot_be_found")) hint = "No app has this Client ID. Re-copy it from the app's Settings page.";
+    return { error: `Could not get a token for the ${STORE_LABEL[prefix]} (HTTP ${res.status}): ${text.slice(0, 300)}\n  ${hint}` };
   }
   const json = JSON.parse(text);
-  console.log(`  ${store}: token scopes = ${json.scope}`);
-  return json.access_token;
+  console.log(`  ${STORE_LABEL[prefix]}: token scopes = ${json.scope}`);
+  return { token: json.access_token };
 }
 
 function client(store, token, label) {
@@ -612,8 +618,11 @@ async function main() {
   if (sourceStore === targetStore) fail("SOURCE_STORE and TARGET_STORE are the same store");
   console.log(`Copying ${sourceStore} -> ${targetStore} (API ${API_VERSION})${DRY_RUN ? "  [DRY RUN: nothing is written]" : ""}`);
   console.log(`Steps: ${STEPS.join(", ")}`);
-  src = client(sourceStore, await getToken(sourceStore, "SOURCE"), "source");
-  dst = client(targetStore, await getToken(targetStore, "TARGET"), "target");
+  const st = await getToken(sourceStore, "SOURCE");
+  const tt = await getToken(targetStore, "TARGET");
+  if (st.error || tt.error) fail([st.error, tt.error].filter(Boolean).join("\n"));
+  src = client(sourceStore, st.token, "source");
+  dst = client(targetStore, tt.token, "target");
 
   if (STEPS.includes("definitions") || STEPS.includes("collections")) await loadDefinitionMaps();
   if (STEPS.includes("definitions")) await copyDefinitions();
