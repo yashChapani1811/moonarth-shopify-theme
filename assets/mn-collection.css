@@ -423,3 +423,21 @@ body.mn-filters-open { overflow: hidden; }
 @container (max-width: 240px) {
   .mn-ring__price { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
 }
+
+/* Filter checkboxes (desktop): drawn by the theme, so the sidebar's scroll
+   area can't clip them. Wine box, cream tick. */
+@media screen and (min-width: 990px) {
+  .mn-filters__form { padding-left: .4rem; }
+  .mn-check input {
+    -webkit-appearance: none; appearance: none; flex: 0 0 auto;
+    width: 2rem; height: 2rem; margin: 0; border: 1.5px solid var(--mn-wine); border-radius: 3px;
+    background: var(--mn-ivory-light) center / 1.3rem no-repeat; cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+  }
+  .mn-check input:checked {
+    background-color: var(--mn-wine);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5.2 4.3 8.5 11 1.5' fill='none' stroke='%23DDC8B3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  .mn-check input:focus-visible { outline: 2px solid var(--mn-gold); outline-offset: 2px; }
+  .mn-check input:disabled { border-color: rgba(42, 7, 12, .25); cursor: default; }
+}
