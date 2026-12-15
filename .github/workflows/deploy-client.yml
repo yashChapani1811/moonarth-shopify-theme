@@ -9,6 +9,7 @@ on:
     paths-ignore:
       - "**.md"
       - ".github/**"
+      - "scripts/**"
   workflow_dispatch:
     inputs:
       full_sync:
