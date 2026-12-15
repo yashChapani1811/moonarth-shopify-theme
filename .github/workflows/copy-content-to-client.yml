@@ -5,6 +5,9 @@ name: Copy store content to client store
 # Actions tab. Safe to run again: it matches by handle and updates, and it
 # never deletes anything in the client store.
 on:
+  # TEMPORARY: dry run on pushes to the PR branch, so it can be tested before merge.
+  push:
+    branches: [content-sync-workflow]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -31,7 +34,7 @@ jobs:
       TARGET_STORE: ${{ secrets.SHOPIFY_CLIENT_STORE }}
       TARGET_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_API_CLIENT_ID }}
       TARGET_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_API_CLIENT_SECRET }}
-      DRY_RUN: ${{ inputs.dry_run }}
+      DRY_RUN: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run }}
       ONLY: ${{ inputs.only }}
     steps:
       - name: Check secrets
