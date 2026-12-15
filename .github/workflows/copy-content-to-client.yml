@@ -5,9 +5,6 @@ name: Copy store content to client store
 # Actions tab. Safe to run again: it matches by handle and updates, and it
 # never deletes anything in the client store.
 on:
-  # TEMPORARY: dry run on pushes to the PR branch, so it can be tested before merge.
-  push:
-    branches: [content-sync-workflow]
   workflow_dispatch:
     inputs:
       dry_run:
