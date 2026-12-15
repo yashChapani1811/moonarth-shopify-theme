@@ -45,6 +45,9 @@ const REF_TYPES = new Set([
 // Reference types this script can't map (their targets live outside what it copies).
 const UNMAPPABLE_REF = /(metaobject_reference|mixed_reference|file_reference|article_reference|customer_reference|company_reference)$/;
 // Namespaces owned by Shopify or apps. Their definitions can't be created by us.
+// Shopify-managed items each store has its own copy of.
+const SKIP_PAGES = new Set(["data-sharing-opt-out"]);
+const SKIP_MENUS = new Set(["customer-account-main-menu"]);
 const SKIP_DEF_NAMESPACE = /^(shopify|shopify--|app--|\$app)/;
 
 const stats = {};
@@ -440,6 +443,7 @@ async function copyPages() {
   const byHandle = new Map(targets.map((t) => [t.handle, t.id]));
   for (const p of pages) {
     srcHandle.Page.set(p.id, p.handle);
+    if (SKIP_PAGES.has(p.handle)) continue;
     const id = byHandle.get(p.handle);
     const page = {
       title: p.title, handle: p.handle, body: p.body, isPublished: p.isPublished,
@@ -491,7 +495,8 @@ const Q_MENUS = `query($after: String) {
     pageInfo { hasNextPage endCursor } } }`;
 
 function mapMenuItems(items, menu) {
-  return (items || []).map((it) => {
+  // Customer account links contain the store's own ID, so they can't be copied.
+  return (items || []).filter((it) => it.type !== "CUSTOMER_ACCOUNT_PAGE").map((it) => {
     const out = { title: it.title, type: it.type, tags: it.tags || [], items: mapMenuItems(it.items, menu) };
     if (it.resourceId) {
       const id = mapId(it.resourceId);
@@ -500,7 +505,8 @@ function mapMenuItems(items, menu) {
         // Blogs, policies etc.: keep the link as a plain URL path.
         out.type = "HTTP";
         out.url = it.url.replace(/^https?:\/\/[^/]+/, "") || "/";
-        if (!["SHOP_POLICY", "BLOG", "ARTICLE"].includes(it.type)) warn(`menu ${menu}: "${it.title}" points at a ${it.type} that isn't in the client store, linked as ${out.url}`);
+        const sysPage = it.type === "PAGE" && SKIP_PAGES.has(srcHandle.Page.get(it.resourceId));
+        if (!sysPage && !["SHOP_POLICY", "BLOG", "ARTICLE"].includes(it.type)) warn(`menu ${menu}: "${it.title}" points at a ${it.type} that isn't in the client store, linked as ${out.url}`);
       }
     } else if (it.url) {
       // Links to the dev store's own domain become relative paths.
@@ -517,6 +523,7 @@ async function copyMenus() {
   const menus = await all(src, Q_MENUS, "menus");
   const targets = new Map((await all(dst, Q_MENUS, "menus")).map((m) => [m.handle, m]));
   for (const m of menus) {
+    if (SKIP_MENUS.has(m.handle)) continue;
     const items = mapMenuItems(m.items, m.handle);
     const existing = targets.get(m.handle);
     console.log(`  ${existing ? "~" : "+"} ${m.handle} (${m.items.length} top-level links)`);
