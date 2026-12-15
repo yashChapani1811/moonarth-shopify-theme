@@ -310,25 +310,35 @@
       </div>
     </div>
     {%- if s.show_why and why_blocks.size > 0 -%}
-      {%- assign why_heading = s.why_heading | replace: 'Moonarth', 'Moonarth' | replace: 'MOONARTH', 'MOONARTH' -%}
+      {%- liquid
+        assign why_heading = s.why_heading | strip
+        assign why_check = why_heading | downcase
+        if why_check contains 'dazzluxe'
+          assign why_heading = 'Why Moonarth?'
+        endif
+      -%}
       <div class="mn-wrap">
         <div class="mn-why mn-why--{{ why_blocks.size }}">
-          {%- if why_heading != blank -%}<h2 class="mn-why__title">{{ why_heading }}</h2>{%- endif -%}
+          <div class="mn-why__head">
+            {%- if why_heading != blank -%}<h2 class="mn-why__title">{{ why_heading }}</h2>{%- endif -%}
+            {%- if s.why_link_1_label != blank or s.why_link_2_label != blank -%}
+              <div class="mn-why__links">
+                {%- if s.why_link_1_label != blank -%}<a href="{{ s.why_link_1 | default: '/pages/contact' }}">{{ s.why_link_1_label }}</a>{%- endif -%}
+                {%- if s.why_link_2_label != blank -%}<a href="{{ s.why_link_2 | default: '/pages/contact' }}">{{ s.why_link_2_label }}</a>{%- endif -%}
+              </div>
+            {%- endif -%}
+          </div>
           <div class="mn-why__grid">
             {%- for block in why_blocks -%}
               <div class="mn-why__item" {{ block.shopify_attributes }}>
-                <span class="mn-why__icon">{% render 'mn-line-icon', name: block.settings.icon, size: 26 %}</span>
-                <h3>{{ block.settings.title }}</h3>
-                {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+                <span class="mn-why__icon">{% render 'mn-line-icon', name: block.settings.icon, size: 20 %}</span>
+                <div class="mn-why__copy">
+                  <h3>{{ block.settings.title }}</h3>
+                  {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+                </div>
               </div>
             {%- endfor -%}
           </div>
-          {%- if s.why_link_1_label != blank or s.why_link_2_label != blank -%}
-            <div class="mn-why__links">
-              {%- if s.why_link_1_label != blank -%}<a class="mn-btn mn-btn--wine" href="{{ s.why_link_1 | default: '/pages/contact' }}">{{ s.why_link_1_label }}</a>{%- endif -%}
-              {%- if s.why_link_2_label != blank -%}<a class="mn-btn mn-btn--line" href="{{ s.why_link_2 | default: '/pages/contact' }}">{{ s.why_link_2_label }}</a>{%- endif -%}
-            </div>
-          {%- endif -%}
         </div>
       </div>
     {%- endif -%}
