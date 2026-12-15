@@ -8,14 +8,14 @@
         "hero": true,
         "crumb": "Shipping & Returns",
         "align": "left",
-        "caption": "Photo · Dazzluxe gift box tied with ribbon, on linen, morning light",
+        "caption": "Photo · Moonarth gift box tied with ribbon, on linen, morning light",
         "tone": "main",
         "height": 640,
         "height_mobile": 620,
         "eyebrow": "Shipping & returns",
         "heading": "Free, Insured Delivery Worldwide",
         "copy_width": 660,
-        "body": "<p>Every Dazzluxe piece is made to order in India and shipped free, fully insured and tracked to your door, wherever you are. And if it is not perfect, you have [30] days to return it.</p>",
+        "body": "<p>Every Moonarth piece is made to order in India and shipped free, fully insured and tracked to your door, wherever you are. And if it is not perfect, you have [30] days to return it.</p>",
         "body_mobile": "<p>Made to order in India, shipped free, insured and tracked to your door. [30] days to return.</p>",
         "button_1": "Track my order",
         "link_1": "/account",
@@ -140,7 +140,7 @@
         "text_mobile": "<p>Standard shipping is free to every country we deliver to. Times start from dispatch.</p>",
         "extra_title": "Customs duties & taxes",
         "extra_text": "<p>[CONFIRM: DDP or DDU] For [COUNTRIES], duties and taxes are included at checkout. Elsewhere, local import charges may be collected by the courier on delivery.</p>",
-        "caption": "Dazzluxe shipping times and costs by region",
+        "caption": "Moonarth shipping times and costs by region",
         "columns": "Destination | Delivery after dispatch | Cost | Carrier",
         "rows": "India | [2–4] business days | Free | [CARRIER]\nUnited States & Canada | [4–6] business days | Free | [CARRIER]\nUnited Kingdom & Europe | [4–6] business days | Free | [CARRIER]\nAustralia & New Zealand | [5–7] business days | Free | [CARRIER]\nUAE & Middle East | [3–5] business days | Free | [CARRIER]\nRest of the world | [5–10] business days | Free | [CARRIER]\nExpress upgrade (optional) | [1–3] business days after dispatch | [PRICE] | [CARRIER]",
         "first_strong": true,
@@ -158,8 +158,8 @@
         "height_mobile": 600,
         "eyebrow": "What arrives at your door",
         "heading": "Ready to Give, Ready to Wear",
-        "body": "<p>Your piece arrives in a Dazzluxe ring box inside plain, tamper-proof outer packaging, so no one can guess what is inside.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Certificate of authenticity for your metal</li><li>Care guide and polishing cloth</li></ul>",
-        "body_mobile": "<p>A Dazzluxe ring box inside plain, tamper-proof outer packaging.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Metal certificate of authenticity</li><li>Care guide and polishing cloth</li></ul>"
+        "body": "<p>Your piece arrives in a Moonarth ring box inside plain, tamper-proof outer packaging, so no one can guess what is inside.</p><ul><li>Signature Moonarth gift box</li><li>Diamond or moissanite certificate</li><li>Certificate of authenticity for your metal</li><li>Care guide and polishing cloth</li></ul>",
+        "body_mobile": "<p>A Moonarth ring box inside plain, tamper-proof outer packaging.</p><ul><li>Signature Moonarth gift box</li><li>Diamond or moissanite certificate</li><li>Metal certificate of authenticity</li><li>Care guide and polishing cloth</li></ul>"
       }
     },
     "returns": {
@@ -296,7 +296,7 @@
           "type": "question",
           "settings": {
             "question": "Do you ship worldwide?",
-            "answer": "<p>Yes. Dazzluxe ships free to [NUMBER] countries, including India, the USA, Canada, the UK, Europe, Australia and the UAE. If your country is not listed at checkout, contact us and we will do our best to help.</p>"
+            "answer": "<p>Yes. Moonarth ships free to [NUMBER] countries, including India, the USA, Canada, the UK, Europe, Australia and the UAE. If your country is not listed at checkout, contact us and we will do our best to help.</p>"
           }
         },
         "q2": {
@@ -331,7 +331,7 @@
           "type": "question",
           "settings": {
             "question": "Can I return a resized ring?",
-            "answer": "<p>[CONFIRM] A ring resized by Dazzluxe can still be returned within the original [30]-day window. Rings resized or altered by another jeweller cannot be returned.</p>"
+            "answer": "<p>[CONFIRM] A ring resized by Moonarth can still be returned within the original [30]-day window. Rings resized or altered by another jeweller cannot be returned.</p>"
           }
         }
       },

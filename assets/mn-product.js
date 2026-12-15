@@ -1,4 +1,4 @@
-/* Dazzluxe ring product page: options, prices, gallery, wishlist, sticky Add to Cart */
+/* Moonarth ring product page: options, prices, gallery, wishlist, sticky Add to Cart */
 (function () {
   var WISH_KEY = 'mn-wishlist';
   function getWish() { try { return JSON.parse(localStorage.getItem(WISH_KEY)) || []; } catch (e) { return []; } }

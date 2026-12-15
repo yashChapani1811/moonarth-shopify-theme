@@ -1,5 +1,5 @@
 {%- comment -%}
-  Dazzluxe collection page: shape row, filter sidebar (mobile: full-screen panel),
+  Moonarth collection page: shape row, filter sidebar (mobile: full-screen panel),
   sort, active filter chips, ring grid with a custom design tile, and Load More.
   Filters come from Shopify's Search & Discovery app (collection.filters).
 {%- endcomment -%}
@@ -264,26 +264,6 @@
               <button type="submit" class="mn-btn mn-btn--wine">{{ s.apply_label }}</button>
             </div>
           </form>
-          {%- if s.show_why -%}
-            <div class="mn-why mn-hide-mobile">
-              <h2 class="mn-why__title">{{ s.why_heading }}</h2>
-              {%- for block in why_blocks -%}
-                <div class="mn-why__item" {{ block.shopify_attributes }}>
-                  {% render 'mn-line-icon', name: block.settings.icon, size: 22 %}
-                  <div>
-                    <h3>{{ block.settings.title }}</h3>
-                    {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
-                  </div>
-                </div>
-              {%- endfor -%}
-              {%- if s.why_link_1_label != blank or s.why_link_2_label != blank -%}
-                <div class="mn-why__links">
-                  {%- if s.why_link_1_label != blank -%}<a href="{{ s.why_link_1 | default: '/pages/contact' }}">{{ s.why_link_1_label }}</a>{%- endif -%}
-                  {%- if s.why_link_2_label != blank -%}<a href="{{ s.why_link_2 | default: '/pages/contact' }}">{{ s.why_link_2_label }}</a>{%- endif -%}
-                </div>
-              {%- endif -%}
-            </div>
-          {%- endif -%}
         </aside>
 
         <div class="mn-results">
@@ -329,6 +309,29 @@
         </div>
       </div>
     </div>
+    {%- if s.show_why and why_blocks.size > 0 -%}
+      {%- assign why_heading = s.why_heading | replace: 'Moonarth', 'Moonarth' | replace: 'MOONARTH', 'MOONARTH' -%}
+      <div class="mn-wrap">
+        <div class="mn-why mn-why--{{ why_blocks.size }}">
+          {%- if why_heading != blank -%}<h2 class="mn-why__title">{{ why_heading }}</h2>{%- endif -%}
+          <div class="mn-why__grid">
+            {%- for block in why_blocks -%}
+              <div class="mn-why__item" {{ block.shopify_attributes }}>
+                <span class="mn-why__icon">{% render 'mn-line-icon', name: block.settings.icon, size: 26 %}</span>
+                <h3>{{ block.settings.title }}</h3>
+                {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+          {%- if s.why_link_1_label != blank or s.why_link_2_label != blank -%}
+            <div class="mn-why__links">
+              {%- if s.why_link_1_label != blank -%}<a class="mn-btn mn-btn--wine" href="{{ s.why_link_1 | default: '/pages/contact' }}">{{ s.why_link_1_label }}</a>{%- endif -%}
+              {%- if s.why_link_2_label != blank -%}<a class="mn-btn mn-btn--line" href="{{ s.why_link_2 | default: '/pages/contact' }}">{{ s.why_link_2_label }}</a>{%- endif -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
     {%- if s.show_tile and s.tile_placement == 'after' -%}
       <div class="mn-wrap mn-design-after">
         {%- render 'mn-custom-tile', s: s, cls: 'mn-tile--desktop' -%}
@@ -342,7 +345,7 @@
 
 {% schema %}
 {
-  "name": "Dazzluxe ring grid",
+  "name": "Moonarth ring grid",
   "settings": [
     { "type": "header", "content": "Shop by shape" },
     { "type": "checkbox", "id": "show_shapes", "label": "Show shape row", "default": true },
@@ -360,9 +363,9 @@
     { "type": "text", "id": "apply_label", "label": "Mobile apply button", "default": "Show Rings" },
     { "type": "text", "id": "hide_filters_label", "label": "Hide filters button (desktop)", "default": "Hide filters" },
     { "type": "text", "id": "show_filters_label", "label": "Show filters button (desktop)", "default": "Show filters" },
-    { "type": "header", "content": "Box under the filters (desktop)" },
+    { "type": "header", "content": "Why us band (full width, under the rings)" },
     { "type": "checkbox", "id": "show_why", "label": "Show box", "default": true },
-    { "type": "text", "id": "why_heading", "label": "Heading", "default": "Why Dazzluxe?" },
+    { "type": "text", "id": "why_heading", "label": "Heading", "default": "Why Moonarth?" },
     { "type": "text", "id": "why_link_1_label", "label": "Link 1 label" },
     { "type": "url", "id": "why_link_1", "label": "Link 1" },
     { "type": "text", "id": "why_link_2_label", "label": "Link 2 label" },
@@ -407,7 +410,7 @@
     },
     {
       "type": "why",
-      "name": "Point under the filters",
+      "name": "Why us point",
       "limit": 4,
       "settings": [
         { "type": "select", "id": "icon", "label": "Icon", "default": "certificate", "options": [
@@ -431,6 +434,6 @@
     }
   ],
   "max_blocks": 20,
-  "presets": [{ "name": "Dazzluxe ring grid" }]
+  "presets": [{ "name": "Moonarth ring grid" }]
 }
 {% endschema %}
