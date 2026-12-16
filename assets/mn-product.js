@@ -106,6 +106,7 @@
     });
     if (sizeProp) sizeProp.addEventListener('change', function () {
       sizeProp.classList.remove('is-error');
+      if (sizeProp.nextElementSibling) sizeProp.nextElementSibling.classList.remove('is-flash');
       if (sizeErr) sizeErr.hidden = true;
       var sum = root.querySelector('[data-mnpd-summary]');
       if (sum) sum.textContent = summary(current);
@@ -115,8 +116,16 @@
       if (sizeProp && !sizeProp.value) {
         sizeProp.classList.add('is-error');
         if (sizeErr) sizeErr.hidden = false;
-        sizeProp.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        sizeProp.focus({ preventScroll: true });
+        /* The custom dropdown hides the native select, so scroll to and focus what shoppers see */
+        var shown = sizeProp.nextElementSibling && sizeProp.nextElementSibling.classList.contains('mn-select__trigger') ? sizeProp.nextElementSibling : sizeProp;
+        var box = root.querySelector('.mnpd-size') || shown;
+        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        shown.focus({ preventScroll: true });
+        if (shown !== sizeProp) {
+          shown.classList.remove('is-flash');
+          void shown.offsetWidth;
+          shown.classList.add('is-flash');
+        }
         return false;
       }
       return true;
@@ -199,12 +208,13 @@
     });
     paintWish();
 
-    /* Sticky bar on mobile once the main button scrolls away */
+    /* Sticky bar once the main button scrolls away (above the fold it stays hidden) */
     if (sticky && addBtn && 'IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         var e = entries[0];
         var show = !e.isIntersecting && e.boundingClientRect.top < 0;
         sticky.classList.toggle('is-on', show);
+        document.body.classList.toggle('mnpd-sticky-on', show);
         sticky.setAttribute('aria-hidden', show ? 'false' : 'true');
         if (stickyAdd) stickyAdd.tabIndex = show ? 0 : -1;
       });
@@ -214,7 +224,73 @@
     render(current, false);
   }
 
-  function run(scope) { (scope || document).querySelectorAll('[data-mnpd]').forEach(init); }
+  /* Other rings you might like: move below the reviews, swap in Shopify recommendations */
+  function initRelated(el) {
+    if (!el || el.dataset.mnpdReady) return;
+    el.dataset.mnpdReady = '1';
+    var grid = el.querySelector('[data-mnpd-related-grid]');
+    var limit = Number(el.dataset.limit) || 4;
+    var main = document.getElementById('MainContent');
+    if (main && !(window.Shopify && Shopify.designMode)) main.appendChild(el);
+    function toggleEmpty() { el.hidden = !grid.children.length; }
+    toggleEmpty();
+
+    if (el.dataset.url && window.fetch) {
+      fetch(el.dataset.url).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+        if (!html) return;
+        var tmp = document.createElement('div');
+        tmp.innerHTML = html;
+        var recs = Array.prototype.slice.call(tmp.querySelectorAll('[data-mnpd-recs] > [data-handle]'));
+        if (!recs.length) return;
+        var have = {};
+        var items = [];
+        recs.concat(Array.prototype.slice.call(grid.children)).forEach(function (item) {
+          var h = item.getAttribute('data-handle');
+          if (have[h] || items.length >= limit) return;
+          have[h] = 1;
+          items.push(item);
+        });
+        grid.innerHTML = '';
+        items.forEach(function (item) { grid.appendChild(item); });
+        paint();
+        toggleEmpty();
+      }).catch(function () {});
+    }
+
+    function paint() {
+      var list = getWish();
+      el.querySelectorAll('[data-mn-wish]').forEach(function (b) {
+        b.setAttribute('aria-pressed', list.indexOf(b.getAttribute('data-mn-wish')) > -1 ? 'true' : 'false');
+      });
+    }
+    paint();
+    el.addEventListener('click', function (e) {
+      var sw = e.target.closest('[data-mn-swatch]');
+      if (sw) {
+        var card = sw.closest('[data-mn-card]');
+        card.querySelectorAll('[data-mn-swatch]').forEach(function (b) { b.setAttribute('aria-pressed', b === sw ? 'true' : 'false'); });
+        var src = sw.getAttribute('data-img');
+        var img = card.querySelector('.mn-ring__img');
+        if (src && img) { img.removeAttribute('srcset'); img.src = src; }
+        var url = sw.getAttribute('data-url');
+        if (url) card.querySelectorAll('[data-mn-link]').forEach(function (a) { a.href = url; });
+        return;
+      }
+      var wish = e.target.closest('[data-mn-wish]');
+      if (wish) {
+        var h = wish.getAttribute('data-mn-wish');
+        var list = getWish();
+        var at = list.indexOf(h);
+        if (at > -1) list.splice(at, 1); else list.push(h);
+        setWish(list);
+        paint();
+      }
+    });
+  }
+
+  function run(scope) { (scope || document).querySelectorAll('[data-mnpd]').forEach(init);
+    (scope || document).querySelectorAll('[data-mnpd-related]').forEach(initRelated);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { run(); });
   else run();
   document.addEventListener('shopify:section:load', function (e) { run(e.target); });

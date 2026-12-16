@@ -1,0 +1,16 @@
+{%- comment -%}
+  Rendered only through the product recommendations endpoint by mn-product.js
+  (?section_id=mn-related-rings). It is not placed in any template.
+{%- endcomment -%}
+<div data-mnpd-recs>
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    {%- for rec in recommendations.products -%}
+      <div class="mnpd-related__item" data-handle="{{ rec.handle }}">{%- render 'mn-ring-card', product: rec -%}</div>
+    {%- endfor -%}
+  {%- endif -%}
+</div>
+{% schema %}
+{
+  "name": "Related rings (automatic)"
+}
+{% endschema %}

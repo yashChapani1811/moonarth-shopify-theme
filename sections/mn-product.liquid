@@ -306,19 +306,15 @@
     </div>
   </section>
 
-  {%- comment -%} Mobile sticky Add to Cart {%- endcomment -%}
+  {%- comment -%} Sticky Add to Cart bar: shows once the main Add to Cart scrolls out of view {%- endcomment -%}
   <div class="mnpd-sticky" data-mnpd-sticky aria-hidden="true">
-    <div class="mnpd-sticky__row">
+    <div class="mnpd-sticky__row mnp-wrap">
       <div class="mnpd-sticky__img mnp-ph">
-        {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}<svg width="28" height="28" viewBox="0 0 120 120" fill="none" stroke="#B8936A" stroke-width="3" aria-hidden="true"><circle cx="60" cy="76" r="28"/><path d="M46 44a14 10 0 1 0 28 0a14 10 0 1 0-28 0z"/></svg>{%- endif -%}
+        {%- if product.featured_media -%}{{ product.featured_media | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}{%- else -%}<svg width="28" height="28" viewBox="0 0 120 120" fill="none" stroke="#B8936A" stroke-width="3" aria-hidden="true"><circle cx="60" cy="76" r="28"/><path d="M46 44a14 10 0 1 0 28 0a14 10 0 1 0-28 0z"/></svg>{%- endif -%}
       </div>
-      <div class="mnpd-sticky__txt">
-        <div class="mnpd-sticky__name">{{ product.title }}</div>
-        <div class="mnpd-sticky__sum" data-mnpd-summary>{{ current.title | replace: ' / ', ' · ' }}</div>
-      </div>
-      <span class="mnpd-sticky__price" data-mnpd-price>{{ current.price | money }}</span>
+      <div class="mnpd-sticky__name">{{ product.title }}</div>
+      <button type="button" class="mn-btn mn-btn--wine mnpd-sticky__btn" data-mnpd-sticky-add tabindex="-1"{% unless current.available %} disabled{% endunless %}>{% if current.available %}Add to Cart{% else %}Sold out{% endif %}</button>
     </div>
-    <button type="button" class="mn-btn mn-btn--wine mnpd-sticky__btn" data-mnpd-sticky-add tabindex="-1"{% unless current.available %} disabled{% endunless %}>Add to Cart</button>
   </div>
 
   <script type="application/json" data-mnpd-json>
@@ -335,6 +331,34 @@
     }
   </script>
 </div>
+{%- comment -%}
+  Other rings you might like. Starts with rings from the same collection; mn-product.js
+  swaps in Shopify recommendations (sections/mn-related-rings.liquid) and moves this
+  band to the end of the page, after reviews.
+{%- endcomment -%}
+{%- liquid
+  assign rel_col = collection | default: s.collection | default: product.collections.first
+  assign rel_limit = s.related_limit | default: 4
+-%}
+{%- if s.show_related != false -%}
+  {{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+  <section class="mnpd-related" data-mnpd-related data-limit="{{ rel_limit }}" data-url="{{ routes.product_recommendations_url }}?section_id=mn-related-rings&product_id={{ product.id }}&limit={{ rel_limit | plus: 2 }}&intent=related" aria-labelledby="mnpd-related-h-{{ section.id }}">
+    <div class="mnp-wrap">
+      <h2 class="mnpd-related__h" id="mnpd-related-h-{{ section.id }}">{{ s.related_heading | default: 'Other Rings You Might Like' }}</h2>
+      <div class="mnpd-related__grid" data-mnpd-related-grid>
+        {%- assign shown = 0 -%}
+        {%- if rel_col != blank -%}
+          {%- for p in rel_col.products limit: 12 -%}
+            {%- if p.id != product.id and shown < rel_limit -%}
+              <div class="mnpd-related__item" data-handle="{{ p.handle }}">{%- render 'mn-ring-card', product: p -%}</div>
+              {%- assign shown = shown | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
 <script type="application/ld+json">{{ product | structured_data }}</script>
 <script src="{{ 'mn-product.js' | asset_url }}" defer></script>
 
@@ -354,6 +378,31 @@
       "id": "collection",
       "label": "Breadcrumb collection",
       "info": "Used when the ring is opened outside a collection"
+    },
+    {
+      "type": "header",
+      "content": "Other rings you might like"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related",
+      "label": "Show related rings",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "related_heading",
+      "label": "Heading",
+      "default": "Other Rings You Might Like"
+    },
+    {
+      "type": "range",
+      "id": "related_limit",
+      "label": "Number of rings",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
     },
     {
       "type": "url",

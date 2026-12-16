@@ -84,7 +84,30 @@
 .mnpd-spec { display: grid; grid-template-columns: 14rem 1fr; gap: 1rem 1.6rem; margin: 0 0 2rem; font-size: 1.5rem; }
 .mnpd-spec dt { color: var(--mn-wine-mid); }
 .mnpd-spec dd { margin: 0; }
-.mnpd-sticky { display: none; }
+/* Other rings you might like */
+.mnpd-related { padding: 8rem 0 9.6rem; color: var(--mn-wine); }
+.mnpd-related__h { font-family: var(--font-heading-family); font-weight: 700; font-size: 3.6rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.1; margin: 0 0 3.2rem; text-align: center; color: var(--mn-wine); }
+.mnpd-related__grid { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 2.4rem; }
+.mnpd-related__item { min-width: 0; display: flex; }
+.mnpd-related__item > .mn-ring { flex: 1; }
+/* The ring page shows its own related rings, so hide the older template section */
+body:has([data-mnpd-related]) [data-mnp-related] { display: none; }
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .mnpd-related__grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 3.2rem 2rem; }
+}
+
+/* Sticky Add to Cart bar (all screen sizes) */
+.mnpd-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--mn-ivory-light); border-top: 1px solid var(--mn-cream); box-shadow: 0 -8px 24px rgba(42,7,12,.08); padding: 1.2rem 0; transform: translateY(110%); visibility: hidden; transition: transform .3s ease, visibility 0s linear .3s; }
+.mnpd-sticky.is-on { transform: none; visibility: visible; transition: transform .3s ease; }
+.mnpd-sticky__row { display: flex; align-items: center; gap: 2rem; }
+.mnpd-sticky__img { flex: 0 0 8rem; width: 8rem; height: 8rem; border-radius: 6px; overflow: hidden; display: grid; place-items: center; }
+.mnpd-sticky__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mnpd-sticky__name { flex: 1; min-width: 0; font-size: 1.6rem; line-height: 1.35; color: var(--mn-wine); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; }
+.mnpd-sticky__btn { flex: 0 0 auto; min-width: 0; min-height: 5.2rem; padding: 0 4.8rem; border: 0; font-size: 1.4rem; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+body.mnpd-sticky-on { padding-bottom: 10.4rem; }
+.mn-select__trigger.is-flash { animation: mnpd-flash 1.2s ease 2; }
+@keyframes mnpd-flash { 50% { box-shadow: 0 0 0 5px rgba(163, 38, 47, .22); } }
 
 /* Mobile (390) */
 @media screen and (max-width: 749px) {
@@ -142,17 +165,19 @@
   .mnpd-acc__body { font-size: 1.4rem; line-height: 1.65; margin-bottom: 1.8rem; }
   .mnpd-spec { grid-template-columns: 11rem 1fr; gap: .8rem 1.2rem; font-size: 1.4rem; margin-bottom: 1.8rem; }
 
-  .mnpd-sticky { display: flex; flex-direction: column; gap: 1rem; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--mn-ivory-light); border-top: 1px solid var(--mn-cream); box-shadow: 0 -8px 24px rgba(42,7,12,.08); padding: 1.2rem 1.6rem calc(2rem + env(safe-area-inset-bottom)); transform: translateY(110%); transition: transform .3s ease; visibility: hidden; }
-  .mnpd-sticky.is-on { transform: none; visibility: visible; }
-  .mnpd-sticky__row { display: flex; align-items: center; gap: 1.2rem; }
-  .mnpd-sticky__img { flex: 0 0 4.8rem; height: 4.8rem; border-radius: 8px; overflow: hidden; }
-  .mnpd-sticky__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .mnpd-sticky__txt { flex: 1; min-width: 0; }
-  .mnpd-sticky__name { font-family: var(--font-heading-family); font-weight: 700; font-size: 1.9rem; line-height: 1.1; }
-  .mnpd-sticky__sum { font-size: 1.3rem; color: var(--mn-wine-mid); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .mnpd-sticky__price { font-size: 1.8rem; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .mnpd-sticky__btn { min-height: 5.2rem; width: 100%; border: 0; letter-spacing: .14em; }
+  .mnpd-related { padding: 4.4rem 0 4.8rem; }
+  .mnpd-related__h { font-size: 2.6rem; text-align: left; margin: 0 0 1.8rem; }
+  .mnpd-related__grid { display: flex; gap: 1.2rem; overflow-x: auto; scrollbar-width: none; margin: 0 -2rem; padding: 0 2rem; scroll-snap-type: x proximity; scroll-padding-inline: 2rem; }
+  .mnpd-related__grid::-webkit-scrollbar { display: none; }
+  .mnpd-related__item { flex: 0 0 70%; scroll-snap-align: start; }
+  .mnpd-sticky { padding: 1rem 0 calc(1rem + env(safe-area-inset-bottom)); }
+  .mnpd-sticky__row, .mnpd-sticky__row.mnp-wrap { gap: 1.2rem; padding-left: 1.6rem; padding-right: 1.6rem; }
+  .mnpd-sticky__img { flex-basis: 5.2rem; width: 5.2rem; height: 5.2rem; }
+  .mnpd-sticky__name { font-size: 1.4rem; -webkit-line-clamp: 2; }
+  .mnpd-sticky__btn { width: auto; min-height: 4.8rem; padding: 0 1.8rem; font-size: 1.2rem; letter-spacing: .12em; }
+  body.mnpd-sticky-on { padding-bottom: 7.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mnpd-slide, .mnpd-sticky { transition: none; }
+  .mn-select__trigger.is-flash { animation: none; }
 }
