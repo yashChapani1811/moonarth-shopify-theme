@@ -10,7 +10,21 @@
   {%- if s.image_mobile != blank -%}
     <div class="mnp-ov__bg mnp-show-m">{{ s.image_mobile | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '100vw', widths: '450, 750, 1000, 1200', alt: s.image_mobile.alt | default: '' }}</div>
   {%- endif -%}
-  {%- if s.image == blank and s.caption != blank -%}<span class="mnp-ov__caption">{{ s.caption }}</span>{%- endif -%}
+  {%- comment -%} Built-in theme photo, used when no Photo is uploaded, so it shows on every store. {%- endcomment -%}
+  {%- assign ti = s.theme_image | default: 'auto' -%}
+  {%- if ti == 'auto' -%}
+    {%- if s.hero and request.page_type == 'page' and page.handle == 'about' -%}{%- assign ti = 'mn-about-hero' -%}{%- else -%}{%- assign ti = '' -%}{%- endif -%}
+  {%- elsif ti == 'none' -%}
+    {%- assign ti = '' -%}
+  {%- endif -%}
+  {%- if s.image == blank and ti != blank -%}
+    {%- assign ti_m = ti | append: '-mobile' -%}
+    <div class="mnp-ov__bg{% if s.image_mobile == blank %} mnp-hide-m{% endif %}"><img src="{{ ti | append: '.webp' | asset_url }}" srcset="{{ ti | append: '-1100.webp' | asset_url }} 1100w, {{ ti | append: '.webp' | asset_url }} 1942w" sizes="100vw" width="1942" height="809" loading="{{ load }}" alt=""></div>
+    {%- if s.image_mobile == blank -%}
+      <div class="mnp-ov__bg mnp-show-m"><img src="{{ ti_m | append: '.webp' | asset_url }}" srcset="{{ ti_m | append: '-600.webp' | asset_url }} 600w, {{ ti_m | append: '.webp' | asset_url }} 1024w" sizes="100vw" width="1024" height="1536" loading="{{ load }}" alt=""></div>
+    {%- endif -%}
+  {%- endif -%}
+  {%- if s.image == blank and ti == blank and s.caption != blank -%}<span class="mnp-ov__caption">{{ s.caption }}</span>{%- endif -%}
   <div class="mnp-ov__shade" aria-hidden="true"></div>
   <div class="mnp-wrap mnp-ov__inner">
     {%- if s.hero -%}<nav class="mnp-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>{%- if s.crumb_parent != blank -%}<a href="{{ s.crumb_parent_link | default: '#' }}">{{ s.crumb_parent }}</a><span aria-hidden="true">/</span>{%- endif -%}<span aria-current="page">{{ s.crumb | default: page.title }}</span></nav>{%- endif -%}
@@ -65,6 +79,8 @@
     { "type": "select", "id": "align", "label": "Text position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }, { "value": "center", "label": "Centre" }], "default": "left" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "image_picker", "id": "image_mobile", "label": "Photo on mobile", "info": "Optional. Use a portrait photo" },
+    { "type": "select", "id": "theme_image", "label": "Built-in theme photo", "info": "Used when Photo is empty. Ships with the theme, so it shows on every store. Auto uses the About photo on the About page hero.", "default": "auto",
+      "options": [{ "value": "auto", "label": "Auto" }, { "value": "none", "label": "None" }, { "value": "mn-about-hero", "label": "Hands holding a ring (About)" }] },
     { "type": "text", "id": "caption", "label": "Placeholder label", "info": "Shown until you add a photo" },
     { "type": "select", "id": "tone", "label": "Placeholder colour", "options": [{ "value": "main", "label": "Wine" }, { "value": "alt", "label": "Deep wine" }], "default": "main" },
     { "type": "range", "id": "height", "label": "Height on desktop", "min": 400, "max": 900, "step": 20, "unit": "px", "default": 640, "info": "Not used when the section has numbers" },
