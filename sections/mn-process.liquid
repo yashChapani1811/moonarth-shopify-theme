@@ -12,7 +12,28 @@
     <ol class="mnp-process__list" style="--cols: {{ section.blocks.size | at_most: 5 | at_least: 1 }};">
       {%- for block in section.blocks -%}
         <li class="mnp-process__item" {{ block.shopify_attributes }}>
-          {%- render 'mn-pimg', image: block.settings.image, label: block.settings.image_label, cls: 'mnp-process__media', sizes: '(min-width: 990px) 20vw, 96px' -%}
+          {%- liquid
+            assign step_img = ''
+            if block.settings.image == blank
+              assign step_img = block.settings.theme_image | default: 'auto'
+              if step_img == 'auto'
+                assign step_handle = block.settings.title | handleize
+                assign built_in = 'design,cast,select,set-polish,check-ship' | split: ','
+                if built_in contains step_handle
+                  assign step_img = 'mn-step-' | append: step_handle
+                else
+                  assign step_img = ''
+                endif
+              elsif step_img == 'none'
+                assign step_img = ''
+              endif
+            endif
+          -%}
+          {%- if step_img != blank -%}
+            <div class="mnp-img mnp-process__media"><img src="{{ step_img | append: '.webp' | asset_url }}" srcset="{{ step_img | append: '-400.webp' | asset_url }} 400w, {{ step_img | append: '.webp' | asset_url }} 900w" sizes="(min-width: 990px) 20vw, 96px" width="900" height="1125" loading="lazy" alt=""></div>
+          {%- else -%}
+            {%- render 'mn-pimg', image: block.settings.image, label: block.settings.image_label, cls: 'mnp-process__media', sizes: '(min-width: 990px) 20vw, 96px' -%}
+          {%- endif -%}
           <div class="mnp-process__body">
             <div class="mnp-process__num"><span>{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><span aria-hidden="true"></span></div>
             <h3>{{ block.settings.title }}</h3>
@@ -67,6 +88,22 @@
           "type": "image_picker",
           "id": "image",
           "label": "Photo"
+        },
+        {
+          "type": "select",
+          "id": "theme_image",
+          "label": "Built-in theme photo",
+          "info": "Used when Image is empty. Ships with the theme, so it shows on every store. Auto picks the photo that matches the step title.",
+          "default": "auto",
+          "options": [
+            { "value": "auto", "label": "Auto (match title)" },
+            { "value": "none", "label": "None" },
+            { "value": "mn-step-design", "label": "Design" },
+            { "value": "mn-step-cast", "label": "Cast" },
+            { "value": "mn-step-select", "label": "Select" },
+            { "value": "mn-step-set-polish", "label": "Set & polish" },
+            { "value": "mn-step-check-ship", "label": "Check & ship" }
+          ]
         },
         {
           "type": "text",
