@@ -3,7 +3,26 @@
 <section class="mnp mnp-sec{% if s.background == 'light' %} mnp-bg-light{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
   <div class="mnp-wrap">
     <div class="mnp-mt{% if s.layout == 'eco' %} mnp-mt--eco{% endif %}{% if s.image_side == 'right' %} mnp-mt--reverse{% endif %}">
-      {%- render 'mn-pimg', image: s.image, label: s.image_label, cls: 'mnp-mt__media', sizes: '(min-width: 990px) 50vw, 100vw' -%}
+      {%- liquid
+        assign mt_img = ''
+        if s.image == blank
+          assign mt_img = s.theme_image | default: 'auto'
+          if mt_img == 'auto'
+            if s.layout == 'eco' and request.page_type == 'page' and page.handle == 'about'
+              assign mt_img = 'mn-about-eco'
+            else
+              assign mt_img = ''
+            endif
+          elsif mt_img == 'none'
+            assign mt_img = ''
+          endif
+        endif
+      -%}
+      {%- if mt_img != blank -%}
+        <div class="mnp-img mnp-mt__media"><img src="{{ mt_img | append: '.webp' | asset_url }}" srcset="{{ mt_img | append: '-700.webp' | asset_url }} 700w, {{ mt_img | append: '.webp' | asset_url }} 1254w" sizes="(min-width: 990px) 50vw, 100vw" width="1254" height="1254" loading="lazy" alt=""></div>
+      {%- else -%}
+        {%- render 'mn-pimg', image: s.image, label: s.image_label, cls: 'mnp-mt__media', sizes: '(min-width: 990px) 50vw, 100vw' -%}
+      {%- endif -%}
       <div class="mnp-mt__copy">
         {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
         <h2 class="mnp-h2{% if s.layout == 'eco' %} mnp-h2--lg{% endif %}">{%- if s.heading_mobile != blank -%}<span class="mnp-hide-m">{{ s.heading }}</span><span class="mnp-show-m">{{ s.heading_mobile }}</span>{%- else -%}{{ s.heading }}{%- endif -%}</h2>
@@ -95,6 +114,18 @@
       "type": "image_picker",
       "id": "image",
       "label": "Image"
+    },
+    {
+      "type": "select",
+      "id": "theme_image",
+      "label": "Built-in theme photo",
+      "info": "Used when Image is empty. Ships with the theme, so it shows on every store. Auto uses the sustainability photo in the About page's Kinder by design section.",
+      "default": "auto",
+      "options": [
+        { "value": "auto", "label": "Auto" },
+        { "value": "none", "label": "None" },
+        { "value": "mn-about-eco", "label": "Diamond on recycled gold (About)" }
+      ]
     },
     {
       "type": "text",
