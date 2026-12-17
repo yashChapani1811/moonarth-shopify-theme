@@ -176,7 +176,7 @@
 .mnp-shape { border: 1px solid var(--mn-cream); border-radius: 8px; padding: 2.4rem 1.2rem 2rem; display: flex; flex-direction: column; align-items: center; gap: 1.2rem; text-decoration: none; color: var(--mn-wine); transition: border-color .2s ease, background .2s ease; }
 .mnp-shape:hover { border-color: var(--mn-wine); background: var(--mn-ivory-light); color: var(--mn-wine); }
 .mnp-shape:focus-visible { outline: 2px solid var(--mn-gold); outline-offset: 2px; }
-.mnp-shape svg { width: 5.2rem; height: 5.2rem; }
+.mnp-shape svg, .mnp-shape .mn-shape-photo { width: 5.2rem; height: 5.2rem; }
 .mnp-shape__n { font-size: 1.5rem; font-weight: 500; }
 .mnp-shape__note { font-size: 1.3rem; color: var(--mn-wine-mid); text-align: center; }
 
@@ -637,7 +637,7 @@
   .mnp-rail-m > * { scroll-snap-align: start; }
   .mnp-shapes-sec { padding: 4.8rem 0 2.4rem; }
   .mnp-shape { flex: 0 0 9.6rem; padding: 1.6rem .6rem 1.4rem; gap: .8rem; text-align: center; }
-  .mnp-shape svg { width: 4rem; height: 4rem; }
+  .mnp-shape svg, .mnp-shape .mn-shape-photo { width: 4rem; height: 4rem; }
   .mnp-shape__n { font-size: 1.3rem; line-height: 1.25; }
   .mnp-shape__note { display: none; }
   .mnp-shapes-sec .mnp-head--split .mnp-link { display: none; }
