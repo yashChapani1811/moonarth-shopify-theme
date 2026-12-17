@@ -74,6 +74,7 @@
           "type": "category",
           "settings": {
             "title": "Engagement Rings",
+            "theme_image": "mn-cat-engagement-rings",
             "collection": "",
             "link": "shopify://collections/engagement-rings"
           }
@@ -82,6 +83,7 @@
           "type": "category",
           "settings": {
             "title": "Wedding Bands",
+            "theme_image": "mn-cat-wedding-bands",
             "collection": "",
             "link": "shopify://collections/wedding-bands"
           }
@@ -90,6 +92,7 @@
           "type": "category",
           "settings": {
             "title": "Earrings",
+            "theme_image": "mn-cat-earrings",
             "collection": "",
             "link": "shopify://collections/earrings"
           }
@@ -98,6 +101,7 @@
           "type": "category",
           "settings": {
             "title": "Bracelets",
+            "theme_image": "mn-cat-bracelets",
             "collection": "",
             "link": "shopify://collections/bracelets"
           }
@@ -106,6 +110,7 @@
           "type": "category",
           "settings": {
             "title": "Necklaces",
+            "theme_image": "mn-cat-necklaces",
             "collection": "",
             "link": "shopify://collections/necklaces"
           }
@@ -114,6 +119,7 @@
           "type": "category",
           "settings": {
             "title": "Tennis Jewellery",
+            "theme_image": "mn-cat-tennis-jewellery",
             "collection": "",
             "link": "shopify://collections/all"
           }

@@ -8,7 +8,8 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign img = block.settings.image
-          if img == blank and block.settings.collection != blank
+          assign theme_img = block.settings.theme_image | strip
+          if img == blank and theme_img == blank and block.settings.collection != blank
             assign img = block.settings.collection.featured_image
           endif
           assign link = block.settings.link
@@ -17,9 +18,16 @@
           endif
         -%}
         <a class="mn-card" href="{{ link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
-          <div class="mn-media mn-ratio-45 {% if img == blank %}mn-ph{% endif %}">
+          <div class="mn-media mn-ratio-45 {% if img == blank and theme_img == blank %}mn-ph{% endif %}">
             {%- if img != blank -%}
               {{ img | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 16vw, 58vw', widths: '300, 500, 700', alt: block.settings.title }}
+            {%- elsif theme_img != blank -%}
+              <img
+                src="{{ theme_img | append: '.webp' | asset_url }}"
+                srcset="{{ theme_img | append: '-600.webp' | asset_url }} 600w, {{ theme_img | append: '.webp' | asset_url }} 1122w"
+                sizes="(min-width: 990px) 16vw, 58vw"
+                width="1122" height="1402" loading="lazy"
+                alt="{{ block.settings.title | escape }}">
             {%- else -%}
               {% render 'mn-ring-placeholder', size: 64 %}
             {%- endif -%}
@@ -50,17 +58,27 @@
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Engagement Rings" },
         { "type": "collection", "id": "collection", "label": "Collection", "info": "Uses the collection image and link if you leave the fields below empty" },
-        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional. Overrides the built-in theme image below." },
+        { "type": "select", "id": "theme_image", "label": "Built-in theme image", "info": "Ships with the theme, so it shows on every store using it. Used when Image is empty.", "default": "",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "mn-cat-engagement-rings", "label": "Engagement rings" },
+            { "value": "mn-cat-wedding-bands", "label": "Wedding bands" },
+            { "value": "mn-cat-earrings", "label": "Earrings" },
+            { "value": "mn-cat-bracelets", "label": "Bracelets" },
+            { "value": "mn-cat-necklaces", "label": "Necklaces" },
+            { "value": "mn-cat-tennis-jewellery", "label": "Tennis jewellery" }
+          ] },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }
   ],
   "presets": [{ "name": "Dazzluxe categories", "blocks": [
-    { "type": "category", "settings": { "title": "Engagement Rings" } },
-    { "type": "category", "settings": { "title": "Wedding Bands" } },
-    { "type": "category", "settings": { "title": "Earrings" } },
-    { "type": "category", "settings": { "title": "Bracelets" } },
-    { "type": "category", "settings": { "title": "Necklaces" } },
-    { "type": "category", "settings": { "title": "Tennis Jewellery" } } ] }]
+    { "type": "category", "settings": { "title": "Engagement Rings", "theme_image": "mn-cat-engagement-rings" } },
+    { "type": "category", "settings": { "title": "Wedding Bands", "theme_image": "mn-cat-wedding-bands" } },
+    { "type": "category", "settings": { "title": "Earrings", "theme_image": "mn-cat-earrings" } },
+    { "type": "category", "settings": { "title": "Bracelets", "theme_image": "mn-cat-bracelets" } },
+    { "type": "category", "settings": { "title": "Necklaces", "theme_image": "mn-cat-necklaces" } },
+    { "type": "category", "settings": { "title": "Tennis Jewellery", "theme_image": "mn-cat-tennis-jewellery" } } ] }]
 }
 {% endschema %}
