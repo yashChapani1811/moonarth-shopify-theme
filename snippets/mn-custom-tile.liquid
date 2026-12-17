@@ -5,11 +5,16 @@
 {%- endcomment -%}
 {%- if cls == 'mn-tile--desktop' -%}
   <section class="mn-design {{ cls }}" aria-labelledby="mn-design-h">
-    <div class="mn-design__media{% if s.tile_image == blank %} mn-design__media--ph{% endif %}" aria-hidden="true">
+    <div class="mn-design__media" aria-hidden="true">
       {%- if s.tile_image != blank -%}
         {{ s.tile_image | image_url: width: 2000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 1100px, 100vw', widths: '800, 1100, 1500, 2000', alt: '' }}
       {%- else -%}
-        <svg width="300" height="260" viewBox="0 0 220 180" fill="none" stroke="#B8936A" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 150c20-30 40-40 60-38" stroke-dasharray="4 6"/><path d="M14 156l10-14 6 4z"/><circle cx="140" cy="108" r="40"/><path d="M116 62l12-14h24l12 14-24 28z"/><path d="M116 62h48M134 62l6 28 6-28"/></svg>
+        {%- comment -%} Built-in theme image, so the banner has a photo on every store without an upload. {%- endcomment -%}
+        <img
+          src="{{ 'mn-custom-design.webp' | asset_url }}"
+          srcset="{{ 'mn-custom-design-1100.webp' | asset_url }} 1100w, {{ 'mn-custom-design.webp' | asset_url }} 1860w"
+          sizes="(min-width: 990px) 1100px, 100vw"
+          width="1860" height="846" loading="lazy" alt="">
       {%- endif -%}
     </div>
     <div class="mn-design__shade" aria-hidden="true"></div>
