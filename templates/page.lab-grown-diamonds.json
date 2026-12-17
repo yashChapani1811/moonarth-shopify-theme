@@ -586,55 +586,61 @@
         "c1": {
           "type": "category",
           "settings": {
-            "title": "Engagement Rings",
-            "theme_image": "mn-cat-engagement-rings",
+            "title": "Solitaire",
+            "theme_image": "none",
             "collection": "",
-            "link": "shopify://collections/engagement-rings"
+            "tag": "Solitaire",
+            "link": ""
           }
         },
         "c2": {
           "type": "category",
           "settings": {
-            "title": "Wedding Bands",
-            "theme_image": "mn-cat-wedding-bands",
+            "title": "Hidden Halo",
+            "theme_image": "none",
             "collection": "",
-            "link": "shopify://collections/wedding-bands"
+            "tag": "Hidden Halo",
+            "link": ""
           }
         },
         "c3": {
           "type": "category",
           "settings": {
-            "title": "Earrings",
-            "theme_image": "mn-cat-earrings",
+            "title": "Toi et Moi",
+            "theme_image": "none",
             "collection": "",
-            "link": "shopify://collections/earrings"
+            "tag": "Toi et Moi",
+            "link": ""
           }
         },
         "c4": {
           "type": "category",
           "settings": {
-            "title": "Bracelets",
-            "theme_image": "mn-cat-bracelets",
+            "title": "Bezel",
+            "theme_image": "none",
             "collection": "",
-            "link": "shopify://collections/bracelets"
+            "tag": "Bezel",
+            "link": ""
           }
         },
         "c5": {
           "type": "category",
           "settings": {
-            "title": "Necklaces",
-            "theme_image": "mn-cat-necklaces",
+            "title": "Three Stone",
+            "theme_image": "none",
             "collection": "",
-            "link": "shopify://collections/necklaces"
+            "tag": "Three Stone",
+            "link": ""
           }
         },
         "c6": {
           "type": "category",
           "settings": {
-            "title": "Tennis Jewellery",
-            "theme_image": "mn-cat-tennis-jewellery",
+            "title": "Side Stone",
+            "theme_image": "none",
             "collection": "",
-            "link": "shopify://collections/all"
+            "tag": "Side Stone",
+            "link": ""
           }
         }
       },
@@ -647,10 +653,10 @@
         "c6"
       ],
       "settings": {
-        "eyebrow": "Explore by category",
+        "eyebrow": "Find your style",
         "heading": "Explore by Category",
-        "button_label": "Shop All",
-        "button_link": "shopify://collections/all"
+        "button_label": "Shop all lab diamond rings",
+        "button_link": "shopify://collections/engagement-rings"
       }
     }
   },
