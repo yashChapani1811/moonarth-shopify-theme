@@ -500,7 +500,7 @@
         "heading_mobile": "Lab Diamond Rings",
         "collection": "engagement-rings",
         "tag": "lab-grown-diamond",
-        "limit": 4,
+        "limit": 8,
         "button": "Shop all lab diamond rings",
         "button_link": "/collections/engagement-rings"
       }
@@ -579,6 +579,79 @@
         "button_2": "Design your own ring",
         "link_2": "shopify://pages/contact"
       }
+    },
+    "categories": {
+      "type": "mn-categories",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Engagement Rings",
+            "theme_image": "mn-cat-engagement-rings",
+            "collection": "",
+            "link": "shopify://collections/engagement-rings"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Wedding Bands",
+            "theme_image": "mn-cat-wedding-bands",
+            "collection": "",
+            "link": "shopify://collections/wedding-bands"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Earrings",
+            "theme_image": "mn-cat-earrings",
+            "collection": "",
+            "link": "shopify://collections/earrings"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Bracelets",
+            "theme_image": "mn-cat-bracelets",
+            "collection": "",
+            "link": "shopify://collections/bracelets"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "title": "Necklaces",
+            "theme_image": "mn-cat-necklaces",
+            "collection": "",
+            "link": "shopify://collections/necklaces"
+          }
+        },
+        "c6": {
+          "type": "category",
+          "settings": {
+            "title": "Tennis Jewellery",
+            "theme_image": "mn-cat-tennis-jewellery",
+            "collection": "",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "eyebrow": "Explore by category",
+        "heading": "Explore by Category",
+        "button_label": "Shop All",
+        "button_link": "shopify://collections/all"
+      }
     }
   },
   "order": [
@@ -590,6 +663,7 @@
     "cert",
     "shapes",
     "rings",
+    "categories",
     "faq",
     "consult"
   ]
