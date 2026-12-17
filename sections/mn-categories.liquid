@@ -8,7 +8,18 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign img = block.settings.image
-          assign theme_img = block.settings.theme_image | strip
+          assign theme_img = block.settings.theme_image | default: 'auto'
+          if theme_img == 'auto'
+            assign cat_handle = block.settings.title | handleize
+            assign built_in = 'engagement-rings,wedding-bands,earrings,bracelets,necklaces,tennis-jewellery' | split: ','
+            if built_in contains cat_handle
+              assign theme_img = 'mn-cat-' | append: cat_handle
+            else
+              assign theme_img = ''
+            endif
+          elsif theme_img == 'none'
+            assign theme_img = ''
+          endif
           if img == blank and theme_img == blank and block.settings.collection != blank
             assign img = block.settings.collection.featured_image
           endif
@@ -59,9 +70,10 @@
         { "type": "text", "id": "title", "label": "Title", "default": "Engagement Rings" },
         { "type": "collection", "id": "collection", "label": "Collection", "info": "Uses the collection image and link if you leave the fields below empty" },
         { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional. Overrides the built-in theme image below." },
-        { "type": "select", "id": "theme_image", "label": "Built-in theme image", "info": "Ships with the theme, so it shows on every store using it. Used when Image is empty.", "default": "",
+        { "type": "select", "id": "theme_image", "label": "Built-in theme image", "info": "Ships with the theme, so it shows on every store. Used when Image is empty, before the collection image. Auto picks the one matching the Title.", "default": "auto",
           "options": [
-            { "value": "", "label": "None" },
+            { "value": "auto", "label": "Auto (match title)" },
+            { "value": "none", "label": "None" },
             { "value": "mn-cat-engagement-rings", "label": "Engagement rings" },
             { "value": "mn-cat-wedding-bands", "label": "Wedding bands" },
             { "value": "mn-cat-earrings", "label": "Earrings" },
