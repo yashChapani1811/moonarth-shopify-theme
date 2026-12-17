@@ -4,16 +4,32 @@
   <div class="mnp-wrap">
     <h2 class="mnp-h2 mnp-h2--sm mnp-featured__title">{%- if s.heading_mobile != blank -%}<span class="mnp-hide-m">{{ s.heading }}</span><span class="mnp-show-m">{{ s.heading_mobile }}</span>{%- else -%}{{ s.heading }}{%- endif -%}</h2>
     <div class="mnp-pgrid mnp-rail-m">
-      {%- if s.collection != blank and s.collection.products_count > 0 -%}
-        {%- assign shown = 0 -%}
-        {%- for product in s.collection.products limit: 50 -%}
-          {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
-          {%- if s.tag == blank or product.tags contains s.tag -%}
-            {%- render 'mn-pcard', product: product -%}
-            {%- assign shown = shown | plus: 1 -%}
-          {%- endif -%}
-        {%- endfor -%}
-      {%- else -%}
+      {%- comment -%}
+        Uses the chosen collection, then the engagement-rings collection, then every product.
+        Tags are compared handleized, so "Lab Grown Diamond" matches lab-grown-diamond.
+      {%- endcomment -%}
+      {%- assign src = s.collection -%}
+      {%- if src == blank or src.products_count == 0 -%}{%- assign src = collections['engagement-rings'] -%}{%- endif -%}
+      {%- if src == blank or src.products_count == 0 -%}{%- assign src = collections.all -%}{%- endif -%}
+      {%- assign want = s.tag | handleize -%}
+      {%- assign shown = 0 -%}
+      {%- for product in src.products limit: 50 -%}
+        {%- if shown >= s.limit -%}{%- break -%}{%- endif -%}
+        {%- assign match = false -%}
+        {%- if want == blank -%}
+          {%- assign match = true -%}
+        {%- else -%}
+          {%- for t in product.tags -%}
+            {%- assign th = t | handleize -%}
+            {%- if th == want -%}{%- assign match = true -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if match -%}
+          {%- render 'mn-pcard', product: product -%}
+          {%- assign shown = shown | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if shown == 0 -%}
         {%- for i in (1..4) -%}{%- render 'mn-pcard', product: nil -%}{%- endfor -%}
       {%- endif -%}
     </div>
