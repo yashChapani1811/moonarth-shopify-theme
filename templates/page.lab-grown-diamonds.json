@@ -500,7 +500,7 @@
         "heading_mobile": "Lab Diamond Rings",
         "collection": "engagement-rings",
         "tag": "lab-grown-diamond",
-        "limit": 4,
+        "limit": 8,
         "button": "Shop all lab diamond rings",
         "button_link": "/collections/engagement-rings"
       }
@@ -579,6 +579,85 @@
         "button_2": "Design your own ring",
         "link_2": "shopify://pages/contact"
       }
+    },
+    "categories": {
+      "type": "mn-categories",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Solitaire",
+            "theme_image": "none",
+            "collection": "",
+            "tag": "Solitaire",
+            "link": ""
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Hidden Halo",
+            "theme_image": "none",
+            "collection": "",
+            "tag": "Hidden Halo",
+            "link": ""
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Toi et Moi",
+            "theme_image": "none",
+            "collection": "",
+            "tag": "Toi et Moi",
+            "link": ""
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Bezel",
+            "theme_image": "none",
+            "collection": "",
+            "tag": "Bezel",
+            "link": ""
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "title": "Three Stone",
+            "theme_image": "none",
+            "collection": "",
+            "tag": "Three Stone",
+            "link": ""
+          }
+        },
+        "c6": {
+          "type": "category",
+          "settings": {
+            "title": "Side Stone",
+            "theme_image": "none",
+            "collection": "",
+            "tag": "Side Stone",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "eyebrow": "Find your style",
+        "heading": "Explore by Category",
+        "button_label": "Shop all lab diamond rings",
+        "button_link": "shopify://collections/engagement-rings"
+      }
     }
   },
   "order": [
@@ -590,6 +669,7 @@
     "cert",
     "shapes",
     "rings",
+    "categories",
     "faq",
     "consult"
   ]

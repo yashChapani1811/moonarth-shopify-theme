@@ -27,6 +27,30 @@
           if link == blank and block.settings.collection != blank
             assign link = block.settings.collection.url
           endif
+          assign want = block.settings.tag | handleize
+          if want != blank
+            assign src = collections['engagement-rings']
+            if src == blank or src.products_count == 0
+              assign src = collections.all
+            endif
+            if link == blank
+              assign link = src.url | append: '/' | append: want
+            endif
+            if img == blank and theme_img == blank
+              for p in src.products limit: 50
+                for t in p.tags
+                  assign th = t | handleize
+                  if th == want and p.featured_media
+                    assign img = p.featured_media
+                    break
+                  endif
+                endfor
+                if img != blank
+                  break
+                endif
+              endfor
+            endif
+          endif
         -%}
         <a class="mn-card" href="{{ link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
           <div class="mn-media mn-ratio-45 {% if img == blank and theme_img == blank %}mn-ph{% endif %}">
@@ -81,6 +105,7 @@
             { "value": "mn-cat-necklaces", "label": "Necklaces" },
             { "value": "mn-cat-tennis-jewellery", "label": "Tennis jewellery" }
           ] },
+        { "type": "text", "id": "tag", "label": "Product tag", "info": "Optional, for example Hidden Halo. Links to the rings with this tag and, if no image is set, shows the first one's photo. Set Built-in theme image to None to use it." },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     }
