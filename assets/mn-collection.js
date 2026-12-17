@@ -1,4 +1,4 @@
-/* Moonarth collection page: filters, sort, swatches, wishlist, load more */
+/* Dazzluxe collection page: filters, sort, swatches, wishlist, load more */
 (function () {
   var root = document.querySelector('[data-mn-collection]');
   if (!root) return;

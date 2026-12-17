@@ -1,5 +1,5 @@
 /*
- * Moonarth custom select
+ * Dazzluxe custom select
  * Replaces the look of native <select> elements with an on-brand trigger + listbox
  * (shadcn/ui Select style) while keeping the native <select> in the DOM, so forms,
  * Shopify scripts and `change` listeners keep working unchanged.

@@ -1,4 +1,4 @@
-/* Moonarth Jewellery brand layer on top of Dawn */
+/* Dazzluxe Jewellery brand layer on top of Dawn */
 :root {
   --font-heading-family: 'Cormorant Garamond', 'Times New Roman', serif;
   --font-heading-weight: 600;
@@ -32,7 +32,7 @@ h1, h2, h3, .h0, .h1, .h2, .h3 { letter-spacing: .02em; }
 .footer-block__heading { text-transform: uppercase; letter-spacing: .2em; font-size: 1.3rem; font-family: var(--font-body-family); font-weight: 500; color: var(--mn-gold); }
 .title-wrapper-with-link .title, .collection .title { text-transform: uppercase; letter-spacing: .08em; }
 
-/* ---------- Moonarth sections ---------- */
+/* ---------- Dazzluxe sections ---------- */
 .mn { color: var(--mn-wine); }
 .mn-wrap { max-width: 136rem; margin: 0 auto; padding: 0 4rem; }
 .mn-eyebrow { display: block; font-family: var(--font-body-family); font-size: 1.2rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: var(--mn-wine-light); margin: 0 0 1.2rem; }

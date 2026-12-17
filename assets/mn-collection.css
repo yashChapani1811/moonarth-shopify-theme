@@ -1,4 +1,4 @@
-/* Moonarth collection page (Engagement Rings design V1.0.1) */
+/* Dazzluxe collection page (Engagement Rings design V1.0.1) */
 .mn-btn--line { border-color: var(--mn-wine); color: var(--mn-wine); background: transparent; }
 .mn-btn--line:hover { background: rgba(42,7,12,.06); }
 
@@ -335,7 +335,7 @@ body.mn-filters-open { overflow: hidden; }
   .mn-filters-hidden .mn-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* "Why Moonarth?" box under the filters */
+/* "Why Dazzluxe?" box under the filters */
 
 /* Card: stone tag, sale price, rating */
 .mn-ring__stone { position: absolute; right: 0; bottom: 0; z-index: 2; background: var(--mn-ivory-light); color: var(--mn-wine); font-size: 1.1rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; padding: .5rem .9rem .4rem; line-height: 1.2; }

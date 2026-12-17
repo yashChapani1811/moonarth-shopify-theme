@@ -160,7 +160,7 @@
         "tile_button_mobile": "Start a Custom Design",
         "tile_link": "shopify://pages/custom-design",
         "show_why": true,
-        "why_heading": "Why Moonarth?",
+        "why_heading": "Why Dazzluxe?",
         "why_link_1_label": "Book a free consultation",
         "why_link_1": "shopify://pages/contact",
         "why_link_2_label": "Start a custom design",
@@ -269,7 +269,7 @@
           "type": "question",
           "settings": {
             "question": "What comes in the box?",
-            "answer": "<p>Your ring arrives in a Moonarth ring box with the certificate for the centre stone, a certificate of authenticity for the gold, a care card and a polishing cloth. The outer packaging is plain, so nobody can guess what's inside.</p>"
+            "answer": "<p>Your ring arrives in a Dazzluxe ring box with the certificate for the centre stone, a certificate of authenticity for the gold, a care card and a polishing cloth. The outer packaging is plain, so nobody can guess what's inside.</p>"
           }
         },
         "q8": {
