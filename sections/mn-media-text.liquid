@@ -10,6 +10,8 @@
           if mt_img == 'auto'
             if s.layout == 'eco' and request.page_type == 'page' and page.handle == 'about'
               assign mt_img = 'mn-about-eco'
+            elsif request.page_type == 'page' and page.handle == 'lab-grown-diamonds' and section.id contains 'what'
+              assign mt_img = 'mn-lgd-what'
             else
               assign mt_img = ''
             endif
@@ -119,12 +121,13 @@
       "type": "select",
       "id": "theme_image",
       "label": "Built-in theme photo",
-      "info": "Used when Image is empty. Ships with the theme, so it shows on every store. Auto uses the sustainability photo in the About page's Kinder by design section.",
+      "info": "Used when Image is empty. Ships with the theme, so it shows on every store. Auto uses the built-in photos on the About page (Kinder by design) and the Lab-grown diamonds page (What is a lab-grown diamond?).",
       "default": "auto",
       "options": [
         { "value": "auto", "label": "Auto" },
         { "value": "none", "label": "None" },
-        { "value": "mn-about-eco", "label": "Diamond on recycled gold (About)" }
+        { "value": "mn-about-eco", "label": "Diamond on recycled gold (About)" },
+        { "value": "mn-lgd-what", "label": "Diamond crystal growing (Lab-grown diamonds)" }
       ]
     },
     {
