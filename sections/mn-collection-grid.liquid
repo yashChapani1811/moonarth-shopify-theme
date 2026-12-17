@@ -1,5 +1,5 @@
 {%- comment -%}
-  Moonarth collection page: shape row, filter sidebar (mobile: full-screen panel),
+  Dazzluxe collection page: shape row, filter sidebar (mobile: full-screen panel),
   sort, active filter chips, ring grid with a custom design tile, and Load More.
   Filters come from Shopify's Search & Discovery app (collection.filters).
 {%- endcomment -%}
@@ -313,8 +313,8 @@
       {%- liquid
         assign why_heading = s.why_heading | strip
         assign why_check = why_heading | downcase
-        if why_check contains 'dazzluxe'
-          assign why_heading = 'Why Moonarth?'
+        if why_check contains 'moonarth'
+          assign why_heading = 'Why Dazzluxe?'
         endif
       -%}
       <div class="mn-wrap">
@@ -355,7 +355,7 @@
 
 {% schema %}
 {
-  "name": "Moonarth ring grid",
+  "name": "Dazzluxe ring grid",
   "settings": [
     { "type": "header", "content": "Shop by shape" },
     { "type": "checkbox", "id": "show_shapes", "label": "Show shape row", "default": true },
@@ -375,7 +375,7 @@
     { "type": "text", "id": "show_filters_label", "label": "Show filters button (desktop)", "default": "Show filters" },
     { "type": "header", "content": "Why us band (full width, under the rings)" },
     { "type": "checkbox", "id": "show_why", "label": "Show box", "default": true },
-    { "type": "text", "id": "why_heading", "label": "Heading", "default": "Why Moonarth?" },
+    { "type": "text", "id": "why_heading", "label": "Heading", "default": "Why Dazzluxe?" },
     { "type": "text", "id": "why_link_1_label", "label": "Link 1 label" },
     { "type": "url", "id": "why_link_1", "label": "Link 1" },
     { "type": "text", "id": "why_link_2_label", "label": "Link 2 label" },
@@ -444,6 +444,6 @@
     }
   ],
   "max_blocks": 20,
-  "presets": [{ "name": "Moonarth ring grid" }]
+  "presets": [{ "name": "Dazzluxe ring grid" }]
 }
 {% endschema %}

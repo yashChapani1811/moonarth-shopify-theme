@@ -1,4 +1,4 @@
-/* Moonarth content pages: tabbed explainers */
+/* Dazzluxe content pages: tabbed explainers */
 (function () {
   function initTabs(root) {
     if (!root || root.dataset.mnpReady) return;

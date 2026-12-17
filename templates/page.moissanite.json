@@ -4,7 +4,7 @@
       "type": "mn-guide-hero",
       "settings": {
         "crumb": "Moissanite",
-        "eyebrow": "The Moonarth guide",
+        "eyebrow": "The Dazzluxe guide",
         "heading": "Moissanite",
         "text": "First found in the dust of a fallen meteorite, now crafted in the lab. Moissanite is a gemstone of its own, with more fire than a diamond, hardness made for everyday wear and a price that leaves room for the life you are planning together.",
         "text_mobile": "First found in a fallen meteorite, now crafted in the lab. More fire than a diamond, made for everyday wear, at a fraction of the price.",
@@ -123,12 +123,12 @@
             "title": "Brilliance: the white sparkle",
             "body": "Brilliance is the white light a stone sends back to your eye. It depends on how strongly the stone bends light, called its refractive index. Moissanite bends light more than any other popular gemstone, so it looks exceptionally bright.",
             "body_mobile": "Brilliance is the white light a stone sends back to your eye. Moissanite bends light more than any other popular gemstone, so it looks exceptionally bright.",
-            "tip_mobile": "Every Moonarth moissanite is cut to an [CUT GRADE, e.g. Excellent] standard.",
+            "tip_mobile": "Every Dazzluxe moissanite is cut to an [CUT GRADE, e.g. Excellent] standard.",
             "scale_label": "Refractive index (higher is brighter)",
             "scale_type": "bars",
             "bars": "Moissanite | 2.65 | 2.65 | *\nDiamond | 2.42 | 2.42\nCubic zirconia | 2.15 | 2.15\nWhite sapphire | 1.77 | 1.77",
             "note": "Published gemmological values, rounded.",
-            "tip": "Brilliance also depends on the cut. Every Moonarth moissanite is cut to an [CUT GRADE, e.g. Excellent] standard."
+            "tip": "Brilliance also depends on the cut. Every Dazzluxe moissanite is cut to an [CUT GRADE, e.g. Excellent] standard."
           }
         },
         "t2": {
@@ -679,7 +679,7 @@
           "type": "question",
           "settings": {
             "question": "Will moissanite pass a diamond tester?",
-            "answer": "<p>It can pass a basic thermal diamond tester, because it conducts heat in a similar way. Newer testers that also measure electrical conductivity tell the two apart. Every Moonarth moissanite is sold and certified as moissanite.</p>"
+            "answer": "<p>It can pass a basic thermal diamond tester, because it conducts heat in a similar way. Newer testers that also measure electrical conductivity tell the two apart. Every Dazzluxe moissanite is sold and certified as moissanite.</p>"
           }
         },
         "q6": {

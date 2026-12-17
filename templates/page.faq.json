@@ -45,7 +45,7 @@
           "type": "question",
           "settings": {
             "question": "How long does it take to make my ring?",
-            "answer": "<p>Every Moonarth piece is made to order. Most rings are crafted, checked and dispatched within [7–14] business days, then delivered in [2–7] business days depending on where you are.</p>",
+            "answer": "<p>Every Dazzluxe piece is made to order. Most rings are crafted, checked and dispatched within [7–14] business days, then delivered in [2–7] business days depending on where you are.</p>",
             "open": true
           }
         },
@@ -92,7 +92,7 @@
           "type": "question",
           "settings": {
             "question": "Are your lab-grown diamonds certified?",
-            "answer": "<p>Every Moonarth centre diamond of [0.30 ct] and above comes with a grading certificate from [IGI or GIA], which records its cut, colour, clarity and carat weight.</p>",
+            "answer": "<p>Every Dazzluxe centre diamond of [0.30 ct] and above comes with a grading certificate from [IGI or GIA], which records its cut, colour, clarity and carat weight.</p>",
             "open": false
           }
         },
@@ -240,7 +240,7 @@
           "type": "question",
           "settings": {
             "question": "How will my order be packaged?",
-            "answer": "<p>In a Moonarth ring box with its certificate and care guide, inside plain, tamper-proof outer packaging with no branding.</p>",
+            "answer": "<p>In a Dazzluxe ring box with its certificate and care guide, inside plain, tamper-proof outer packaging with no branding.</p>",
             "open": false
           }
         },
@@ -271,7 +271,7 @@
           "type": "question",
           "settings": {
             "question": "Do you offer an upgrade programme?",
-            "answer": "<p>[CONFIRM] Yes. Trade in your Moonarth diamond for [NUMBER]% of its original price towards a larger stone, at any time.</p>",
+            "answer": "<p>[CONFIRM] Yes. Trade in your Dazzluxe diamond for [NUMBER]% of its original price towards a larger stone, at any time.</p>",
             "open": false
           }
         },

@@ -74,6 +74,7 @@
           "type": "category",
           "settings": {
             "title": "Engagement Rings",
+            "theme_image": "mn-cat-engagement-rings",
             "collection": "",
             "link": "shopify://collections/engagement-rings"
           }
@@ -82,6 +83,7 @@
           "type": "category",
           "settings": {
             "title": "Wedding Bands",
+            "theme_image": "mn-cat-wedding-bands",
             "collection": "",
             "link": "shopify://collections/wedding-bands"
           }
@@ -90,6 +92,7 @@
           "type": "category",
           "settings": {
             "title": "Earrings",
+            "theme_image": "mn-cat-earrings",
             "collection": "",
             "link": "shopify://collections/earrings"
           }
@@ -98,6 +101,7 @@
           "type": "category",
           "settings": {
             "title": "Bracelets",
+            "theme_image": "mn-cat-bracelets",
             "collection": "",
             "link": "shopify://collections/bracelets"
           }
@@ -106,6 +110,7 @@
           "type": "category",
           "settings": {
             "title": "Necklaces",
+            "theme_image": "mn-cat-necklaces",
             "collection": "",
             "link": "shopify://collections/necklaces"
           }
@@ -114,6 +119,7 @@
           "type": "category",
           "settings": {
             "title": "Tennis Jewellery",
+            "theme_image": "mn-cat-tennis-jewellery",
             "collection": "",
             "link": "shopify://collections/all"
           }
@@ -153,7 +159,7 @@
         "limit": 5,
         "columns": 5,
         "eyebrow": "Best sellers",
-        "heading": "Most Loved by Moonarth",
+        "heading": "Most Loved by Dazzluxe",
         "heading_mobile": "Most Loved",
         "view_all_label": "View all best sellers",
         "view_all_label_mobile": "View all"
@@ -302,14 +308,14 @@
       ],
       "settings": {
         "heading": "Bring Us Your Inspiration",
-        "handle": "@moonarthjewellery",
-        "handle_link": "https://www.instagram.com/moonarthjewellery/"
+        "handle": "@[INSTAGRAM HANDLE]",
+        "handle_link": "https://www.instagram.com/"
       }
     },
     "closing": {
       "type": "mn-cta",
       "settings": {
-        "heading": "Discover Moonarth",
+        "heading": "Discover Dazzluxe",
         "text": "Timeless pieces for every chapter. Take your time, our team is here to help.",
         "button_label": "Contact Us",
         "button_link": "shopify://pages/contact"
