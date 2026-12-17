@@ -11,14 +11,37 @@
           <p class="mnp-ghero__text{% if s.text_mobile != blank %} mnp-hide-m{% endif %}">{{ s.text }}</p>
           {%- if s.text_mobile != blank -%}<p class="mnp-ghero__text mnp-show-m">{{ s.text_mobile }}</p>{%- endif -%}
         {%- endif -%}
+        {%- liquid
+          assign gh_img = ''
+          if s.image == blank
+            assign gh_img = s.theme_image | default: 'auto'
+            if gh_img == 'auto'
+              if request.page_type == 'page' and page.handle == 'lab-grown-diamonds'
+                assign gh_img = 'mn-lgd-hero'
+              else
+                assign gh_img = ''
+              endif
+            elsif gh_img == 'none'
+              assign gh_img = ''
+            endif
+          endif
+        -%}
         {%- assign m_label = s.image_label_mobile | default: s.image_label -%}
-        {%- render 'mn-pimg', image: s.image, label: m_label, cls: 'mnp-ghero__media mnp-show-m', art: s.art, sizes: '100vw' -%}
+        {%- if gh_img != blank -%}
+          <div class="mnp-img mnp-ghero__media mnp-show-m"><img src="{{ gh_img | append: '.webp' | asset_url }}" srcset="{{ gh_img | append: '-700.webp' | asset_url }} 700w, {{ gh_img | append: '.webp' | asset_url }} 1402w" sizes="100vw" width="1402" height="1122" loading="eager" alt=""></div>
+        {%- else -%}
+          {%- render 'mn-pimg', image: s.image, label: m_label, cls: 'mnp-ghero__media mnp-show-m', art: s.art, sizes: '100vw' -%}
+        {%- endif -%}
         <div class="mnp-btns">
           {%- if s.button_1 != blank -%}<a class="mn-btn mn-btn--cream" href="{{ s.link_1 | default: '#' }}">{{ s.button_1 }}</a>{%- endif -%}
           {%- if s.button_2 != blank -%}<a class="mn-btn mn-btn--ghost" href="{{ s.link_2 | default: '#' }}">{{ s.button_2 }}</a>{%- endif -%}
         </div>
       </div>
-      {%- render 'mn-pimg', image: s.image, label: s.image_label, cls: 'mnp-ghero__media mnp-hide-m', art: s.art, sizes: '(min-width: 990px) 45vw, 100vw', eager: true -%}
+      {%- if gh_img != blank -%}
+        <div class="mnp-img mnp-ghero__media mnp-hide-m"><img src="{{ gh_img | append: '.webp' | asset_url }}" srcset="{{ gh_img | append: '-700.webp' | asset_url }} 700w, {{ gh_img | append: '.webp' | asset_url }} 1402w" sizes="(min-width: 990px) 45vw, 100vw" width="1402" height="1122" loading="eager" fetchpriority="high" alt=""></div>
+      {%- else -%}
+        {%- render 'mn-pimg', image: s.image, label: s.image_label, cls: 'mnp-ghero__media mnp-hide-m', art: s.art, sizes: '(min-width: 990px) 45vw, 100vw', eager: true -%}
+      {%- endif -%}
     </div>
   </div>
 </section>
@@ -32,6 +55,7 @@
     { "type": "textarea", "id": "text", "label": "Text" },
     { "type": "textarea", "id": "text_mobile", "label": "Text on mobile", "info": "Optional shorter text" },
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "select", "id": "theme_image", "label": "Built-in theme photo", "info": "Used when Image is empty. Ships with the theme, so it shows on every store. Auto uses the loose diamond photo on the Lab-grown diamonds page.", "default": "auto", "options": [{ "value": "auto", "label": "Auto" }, { "value": "none", "label": "None" }, { "value": "mn-lgd-hero", "label": "Loose diamond (Lab-grown diamonds)" }] },
     { "type": "text", "id": "image_label", "label": "Placeholder label", "info": "Shown until you add an image" },
     { "type": "text", "id": "image_label_mobile", "label": "Placeholder label on mobile" },
     { "type": "select", "id": "art", "label": "Placeholder drawing", "options": [{ "value": "diamond", "label": "Diamond" }, { "value": "sparkle", "label": "Diamond with sparkles" }, { "value": "", "label": "None" }], "default": "diamond" },
