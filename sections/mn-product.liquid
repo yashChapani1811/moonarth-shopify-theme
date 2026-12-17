@@ -20,10 +20,9 @@
     endif
   endfor
 
+  # No SALE badge: every ring carries a compare-at price, so the crossed-out price is shown instead.
   assign badge = ''
-  if product.compare_at_price > product.price
-    assign badge = 'Sale'
-  elsif product.tags contains 'bestseller' or product.tags contains 'Bestseller'
+  if product.tags contains 'bestseller' or product.tags contains 'Bestseller'
     assign badge = 'Bestseller'
   elsif product.tags contains 'new' or product.tags contains 'New'
     assign badge = 'New'

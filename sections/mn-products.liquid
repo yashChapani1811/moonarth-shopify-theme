@@ -28,9 +28,7 @@
             {%- else -%}
               {% render 'mn-ring-placeholder', size: 64 %}
             {%- endif -%}
-            {%- if product.compare_at_price > product.price -%}
-              <span class="mn-product__badge">Sale</span>
-            {%- elsif product.tags contains 'bestseller' or product.tags contains 'Bestseller' -%}
+            {%- if product.tags contains 'bestseller' or product.tags contains 'Bestseller' -%}
               <span class="mn-product__badge">Bestseller</span>
             {%- elsif product.tags contains 'new' or product.tags contains 'New' -%}
               <span class="mn-product__badge">New</span>
