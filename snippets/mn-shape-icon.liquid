@@ -1,5 +1,6 @@
 {%- comment -%}
-  Diamond shape outline, seen from above. Params: shape (name), size
+  Diamond shape seen from above. Params: shape (name), size, line (true = always use the outline icon)
+  Known shapes use the built-in diamond photo (assets/mn-shape-*.webp). Others fall back to the outline.
 {%- endcomment -%}
 {%- liquid
   assign key = shape | downcase | strip
@@ -30,4 +31,19 @@
       assign d = 'M7 20a13 13 0 1 0 26 0a13 13 0 1 0-26 0z'
   endcase
 -%}
+{%- liquid
+  assign photo = ''
+  unless line
+    case key
+      when 'round', 'oval', 'emerald', 'pear', 'cushion', 'princess', 'radiant', 'marquise', 'asscher'
+        assign photo = 'mn-shape-' | append: key
+      when 'elongated', 'elongated cushion', 'elongated-cushion'
+        assign photo = 'mn-shape-elongated-cushion'
+    endcase
+  endunless
+-%}
+{%- if photo != blank -%}
+<img class="mn-shape-photo" src="{{ photo | append: '.webp' | asset_url }}" width="{{ size | default: 44 }}" height="{{ size | default: 44 }}" alt="" aria-hidden="true" loading="lazy" decoding="async">
+{%- else -%}
 <svg width="{{ size | default: 44 }}" height="{{ size | default: 44 }}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="{{ d }}"/></svg>
+{%- endif -%}

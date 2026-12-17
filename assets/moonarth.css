@@ -470,3 +470,4 @@ a:hover .mn-media img { transform: scale(1.03); }
 .mn-review__title + blockquote { font-size: 1.9rem; }
 .mn-review__meta { text-transform: none; letter-spacing: .02em; font-weight: 400; }
 .mn-review__date { display: block; margin-top: .4rem; font-size: 1.2rem; letter-spacing: .04em; text-transform: none; font-weight: 400; color: var(--mn-wine-mid); }
+.mn-shape-photo { display: block; object-fit: contain; flex: 0 0 auto; }

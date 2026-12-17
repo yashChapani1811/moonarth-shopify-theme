@@ -43,7 +43,7 @@
 .mnpd-shape { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; }
 .mnpd-shape__l { display: flex; align-items: center; gap: 1.4rem; }
 .mnpd-chip { height: 3.6rem; padding: 0 1.4rem 0 1rem; display: inline-flex; align-items: center; gap: .8rem; border: 1px solid var(--mn-cream); border-radius: 8px; background: var(--mn-ivory-light); font-size: 1.5rem; }
-.mnpd-chip svg { width: 2rem; height: 2rem; }
+.mnpd-chip svg, .mnpd-chip .mn-shape-photo { width: 2rem; height: 2rem; }
 .mnpd-ulink { font-size: 1.3rem; letter-spacing: .08em; text-decoration: underline; text-underline-offset: 4px; color: var(--mn-wine); }
 .mnpd-form { display: flex; flex-direction: column; gap: 2.4rem; }
 .mnpd-opt { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -141,7 +141,7 @@ body.mnpd-sticky-on { padding-bottom: 10.4rem; }
   .mnpd-label { font-size: 1.2rem; }
   .mnpd-legend-v { font-size: 1.4rem; letter-spacing: 0; }
   .mnpd-chip { height: 3.4rem; padding: 0 1.2rem 0 .8rem; gap: .6rem; font-size: 1.4rem; }
-  .mnpd-chip svg { width: 1.8rem; height: 1.8rem; }
+  .mnpd-chip svg, .mnpd-chip .mn-shape-photo { width: 1.8rem; height: 1.8rem; }
   .mnpd-ulink { min-height: 4.4rem; display: flex; align-items: center; letter-spacing: 0; }
   .mnpd-form { gap: 2.2rem; }
   .mnpd-opt legend { margin-bottom: 1rem; }
