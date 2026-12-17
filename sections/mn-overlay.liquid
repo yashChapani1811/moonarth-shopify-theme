@@ -15,7 +15,7 @@
   {%- if ti == 'auto' -%}
     {%- assign ti = '' -%}
     {%- if request.page_type == 'page' and page.handle == 'about' -%}
-      {%- if s.hero -%}{%- assign ti = 'mn-about-hero' -%}{%- elsif section.id contains 'craft' -%}{%- assign ti = 'mn-about-craft' -%}{%- endif -%}
+      {%- if s.hero -%}{%- assign ti = 'mn-about-hero' -%}{%- elsif section.id contains 'craft' -%}{%- assign ti = 'mn-about-craft' -%}{%- elsif section.id contains 'cta' -%}{%- assign ti = 'mn-about-cta' -%}{%- endif -%}
     {%- endif -%}
   {%- elsif ti == 'none' -%}
     {%- assign ti = '' -%}
@@ -24,7 +24,7 @@
     {%- assign ti_m = ti | append: '-mobile' -%}
     <div class="mnp-ov__bg{% if s.image_mobile == blank %} mnp-hide-m{% endif %}"><img src="{{ ti | append: '.webp' | asset_url }}" srcset="{{ ti | append: '-1100.webp' | asset_url }} 1100w, {{ ti | append: '.webp' | asset_url }} 1942w" sizes="100vw" width="1942" height="809" loading="{{ load }}" alt=""{% if ti == 'mn-about-craft' %} style="object-position: center 25%;"{% endif %}></div>
     {%- if s.image_mobile == blank -%}
-      <div class="mnp-ov__bg mnp-show-m"><img src="{{ ti_m | append: '.webp' | asset_url }}" srcset="{{ ti_m | append: '-600.webp' | asset_url }} 600w, {{ ti_m | append: '.webp' | asset_url }} 1024w" sizes="100vw" width="1024" height="1536" loading="{{ load }}" alt=""></div>
+      <div class="mnp-ov__bg mnp-show-m"><img src="{{ ti_m | append: '.webp' | asset_url }}" srcset="{{ ti_m | append: '-600.webp' | asset_url }} 600w, {{ ti_m | append: '.webp' | asset_url }} 1024w" sizes="100vw" width="1024" height="1536" loading="{{ load }}" alt=""{% if ti == 'mn-about-cta' %} style="object-position: center top;"{% endif %}></div>
     {%- endif -%}
   {%- endif -%}
   {%- if s.image == blank and ti == blank and s.caption != blank -%}<span class="mnp-ov__caption">{{ s.caption }}</span>{%- endif -%}
@@ -82,8 +82,8 @@
     { "type": "select", "id": "align", "label": "Text position", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }, { "value": "center", "label": "Centre" }], "default": "left" },
     { "type": "image_picker", "id": "image", "label": "Photo" },
     { "type": "image_picker", "id": "image_mobile", "label": "Photo on mobile", "info": "Optional. Use a portrait photo" },
-    { "type": "select", "id": "theme_image", "label": "Built-in theme photo", "info": "Used when Photo is empty. Ships with the theme, so it shows on every store. Auto uses the About photos on the About page hero and The craft sections.", "default": "auto",
-      "options": [{ "value": "auto", "label": "Auto" }, { "value": "none", "label": "None" }, { "value": "mn-about-hero", "label": "Hands holding a ring (About)" }, { "value": "mn-about-craft", "label": "Setting a diamond (About, The craft)" }] },
+    { "type": "select", "id": "theme_image", "label": "Built-in theme photo", "info": "Used when Photo is empty. Ships with the theme, so it shows on every store. Auto uses the About photos on the About page hero, The craft and closing banner sections.", "default": "auto",
+      "options": [{ "value": "auto", "label": "Auto" }, { "value": "none", "label": "None" }, { "value": "mn-about-hero", "label": "Hands holding a ring (About)" }, { "value": "mn-about-craft", "label": "Setting a diamond (About, The craft)" }, { "value": "mn-about-cta", "label": "Couple's hands (About, closing banner)" }] },
     { "type": "text", "id": "caption", "label": "Placeholder label", "info": "Shown until you add a photo" },
     { "type": "select", "id": "tone", "label": "Placeholder colour", "options": [{ "value": "main", "label": "Wine" }, { "value": "alt", "label": "Deep wine" }], "default": "main" },
     { "type": "range", "id": "height", "label": "Height on desktop", "min": 400, "max": 900, "step": 20, "unit": "px", "default": 640, "info": "Not used when the section has numbers" },
