@@ -12,7 +12,28 @@
       {%- assign b = block.settings -%}
       <div class="mnp-panel" role="tabpanel" id="mnp-panel-{{ block.id }}" aria-labelledby="mnp-tab-{{ block.id }}"{% unless forloop.first %} hidden{% endunless %}>
         {%- assign ph = b.image_label | default: b.name -%}
-        {%- render 'mn-pimg', image: b.image, label: ph, cls: 'mnp-panel__media', sizes: '(min-width: 990px) 420px, 100vw' -%}
+        {%- liquid
+          assign tab_img = ''
+          if b.image == blank
+            assign tab_img = b.theme_image | default: 'auto'
+            if tab_img == 'auto'
+              assign tab_handle = b.name | handleize
+              assign built_in = 'cut,colour,clarity,carat' | split: ','
+              if request.page_type == 'page' and page.handle == 'lab-grown-diamonds' and built_in contains tab_handle
+                assign tab_img = 'mn-4c-' | append: tab_handle
+              else
+                assign tab_img = ''
+              endif
+            elsif tab_img == 'none'
+              assign tab_img = ''
+            endif
+          endif
+        -%}
+        {%- if tab_img != blank -%}
+          <div class="mnp-img mnp-panel__media"><img src="{{ tab_img | append: '.webp' | asset_url }}" srcset="{{ tab_img | append: '-600.webp' | asset_url }} 600w, {{ tab_img | append: '.webp' | asset_url }} 1000w" sizes="(min-width: 990px) 420px, 100vw" width="1000" height="1000" loading="lazy" alt=""></div>
+        {%- else -%}
+          {%- render 'mn-pimg', image: b.image, label: ph, cls: 'mnp-panel__media', sizes: '(min-width: 990px) 420px, 100vw' -%}
+        {%- endif -%}
         <div class="mnp-panel__copy">
           <h3 class="mnp-panel__title">{{ b.title }}</h3>
           <p class="mnp-panel__body{% if b.body_mobile != blank %} mnp-hide-m{% endif %}">{{ b.body }}</p>
@@ -83,6 +104,8 @@
     { "type": "tab", "name": "Tab", "settings": [
       { "type": "text", "id": "name", "label": "Tab name", "default": "Cut" },
       { "type": "image_picker", "id": "image", "label": "Illustration" },
+      { "type": "select", "id": "theme_image", "label": "Built-in theme photo", "info": "Used when Illustration is empty. Ships with the theme, so it shows on every store. Auto matches the tab name (Cut, Colour, Clarity, Carat) on the Lab-grown diamonds page.", "default": "auto",
+        "options": [{ "value": "auto", "label": "Auto" }, { "value": "none", "label": "None" }, { "value": "mn-4c-cut", "label": "Cut" }, { "value": "mn-4c-colour", "label": "Colour" }, { "value": "mn-4c-clarity", "label": "Clarity" }, { "value": "mn-4c-carat", "label": "Carat" }] },
       { "type": "text", "id": "image_label", "label": "Placeholder label" },
       { "type": "text", "id": "title", "label": "Title", "default": "Cut: the source of sparkle" },
       { "type": "textarea", "id": "body", "label": "Text" },
