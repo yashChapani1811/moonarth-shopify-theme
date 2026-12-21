@@ -471,3 +471,20 @@ a:hover .mn-media img { transform: scale(1.03); }
 .mn-review__meta { text-transform: none; letter-spacing: .02em; font-weight: 400; }
 .mn-review__date { display: block; margin-top: .4rem; font-size: 1.2rem; letter-spacing: .04em; text-transform: none; font-weight: 400; color: var(--mn-wine-mid); }
 .mn-shape-photo { display: block; object-fit: contain; flex: 0 0 auto; }
+
+/* engagement banner: full image behind text */
+.mn-banner--full .mn-split { position: relative; display: block; min-height: 56rem; background: var(--mn-wine-deep); }
+.mn-banner--full .mn-split__media { position: absolute; inset: 0; min-height: 0; height: auto; border: 0; order: 0; }
+.mn-banner--full .mn-split__media .mn-media { position: absolute; inset: 0; height: 100%; border-radius: 0; }
+.mn-banner--full .mn-split__media .mn-media img { object-position: var(--mn-banner-focus, 70% center); }
+.mn-banner--full .mn-split__media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(26,4,7,.94) 0%, rgba(42,7,12,.86) 30%, rgba(42,7,12,.45) 55%, rgba(42,7,12,0) 78%); }
+.mn-banner--full .mn-split__copy { position: relative; z-index: 1; min-height: 56rem; max-width: 66rem; }
+.mn-banner--full .mn-title { white-space: normal; overflow: visible; }
+@media screen and (max-width: 749px) {
+  .mn-banner--full .mn-split { display: flex; flex-direction: column; min-height: 0; }
+  .mn-banner--full .mn-split__media { position: relative; inset: auto; height: 28rem; min-height: 28rem; border: 0; order: -1; }
+  .mn-banner--full .mn-split__media::after { background: linear-gradient(0deg, rgba(26,4,7,1) 0%, rgba(26,4,7,.6) 22%, rgba(26,4,7,0) 50%); }
+  .mn-banner--full .mn-split__media .mn-media img { object-position: 85% center; }
+  .mn-banner--full .mn-split__copy { min-height: 0; max-width: none; padding: 1.6rem 2rem 3.2rem; }
+}

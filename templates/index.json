@@ -143,12 +143,14 @@
     "engagement": {
       "type": "mn-split-banner",
       "settings": {
-        "image": "shopify://shop_images/Product_Only_Holiday_P2_8_2x3_1773620755797_1400x1400_32373ded-16d8-4e30-a6b4-b6d925e042ad.webp",
+        "image": "shopify://shop_images/moonarth-engagement-banner-full.jpg",
         "eyebrow": "Engagement",
         "heading": "The Engagement Collection",
         "text": "Designed for the moment you'll remember forever. Lab-grown diamond and moissanite rings in solid gold.",
         "button_label": "Explore the Collection",
         "button_link": "shopify://collections/all",
+        "layout": "full",
+        "image_focus": "70% center",
         "full_width": false
       }
     },

@@ -1,4 +1,4 @@
-<section class="mn mn-banner {% if section.settings.full_width %}{% else %}mn-wrap{% endif %}">
+<section class="mn mn-banner{% if section.settings.layout == 'full' %} mn-banner--full{% endif %} {% if section.settings.full_width %}{% else %}mn-wrap{% endif %}" style="--mn-banner-focus: {{ section.settings.image_focus | default: 'center' }};">
   <div class="mn-split mn-velvet">
     <div class="mn-split__copy">
       {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow" style="color: var(--mn-gold)">{{ section.settings.eyebrow }}</span>{%- endif -%}
@@ -10,7 +10,13 @@
     </div>
     <div class="mn-split__media">
       {%- if section.settings.image != blank -%}
-        <div class="mn-media">{{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '500, 800, 1200', alt: section.settings.image.alt | default: section.settings.heading }}</div>
+        {%- liquid
+          assign banner_sizes = '(min-width: 990px) 50vw, 100vw'
+          if section.settings.layout == 'full'
+            assign banner_sizes = '100vw'
+          endif
+        -%}
+        <div class="mn-media">{{ section.settings.image | image_url: width: 2400 | image_tag: loading: 'lazy', sizes: banner_sizes, widths: '600, 900, 1200, 1600, 2000, 2400', alt: section.settings.image.alt | default: section.settings.heading }}</div>
       {%- else -%}
         <div class="mn-ph-dark">{% render 'mn-ring-placeholder', size: 120, color: '#DDC8B3' %}</div>
       {%- endif -%}
@@ -21,7 +27,16 @@
 {
   "name": "Dazzluxe banner",
   "settings": [
-    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Full image layout: use a wide 21:9 photo (about 2400 x 1030 px) with the ring on the right side." },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "full", "options": [
+      { "value": "full", "label": "Full image behind text" },
+      { "value": "split", "label": "Image on the right" }
+    ] },
+    { "type": "select", "id": "image_focus", "label": "Image focus point", "default": "70% center", "options": [
+      { "value": "center", "label": "Center" },
+      { "value": "70% center", "label": "Right of center" },
+      { "value": "right center", "label": "Right" }
+    ] },
     { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Engagement" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "The Engagement Collection" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Designed for the moment you'll remember forever. Lab-grown diamond and moissanite rings in solid gold." },
