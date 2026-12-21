@@ -17,13 +17,14 @@
         "heading": "Moissanite",
         "text": "First found in the dust of a fallen meteorite, now crafted in the lab. Moissanite is a gemstone of its own, with more fire than a diamond, hardness made for everyday wear and a price that leaves room for the life you are planning together.",
         "text_mobile": "First found in a fallen meteorite, now crafted in the lab. More fire than a diamond, made for everyday wear, at a fraction of the price.",
-        "image_label": "Photo · Moissanite catching rainbow light, macro",
-        "image_label_mobile": "Photo · Moissanite, rainbow light",
+        "image_label": "",
+        "image_label_mobile": "",
         "art": "sparkle",
         "button_1": "Shop Moissanite Rings",
         "link_1": "/collections/engagement-rings/moissanite",
         "button_2": "Moissanite vs Diamond",
-        "link_2": "/pages/moissanite#vs-diamond"
+        "link_2": "/pages/moissanite#vs-diamond",
+        "image": "shopify://shop_images/moonarth-moissanite-hero.jpg"
       }
     },
     "facts": {
