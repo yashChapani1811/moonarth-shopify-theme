@@ -40,10 +40,13 @@
         "quote": "We started Dazzluxe to make the ring we could never find: an honest stone, solid gold, and a goldsmith’s care in every claw.",
         "quote_mobile": "An honest stone, solid gold, and a goldsmith’s care in every claw.",
         "author": "Aarav Mehta · Founder",
-        "label_1": "Photo · Founder at the design bench, sketching",
-        "label_2": "Photo · Original pencil sketch of a ring",
-        "label_3": "Photo · The finished ring on the hand",
-        "anchor": "story"
+        "label_1": "",
+        "label_2": "",
+        "label_3": "",
+        "anchor": "story",
+        "image_1": "shopify://shop_images/moonarth-about-founder-sketching.jpg",
+        "image_2": "shopify://shop_images/moonarth-about-pencil-sketch.jpg",
+        "image_3": "shopify://shop_images/moonarth-about-finished-ring.jpg"
       }
     },
     "values": {
