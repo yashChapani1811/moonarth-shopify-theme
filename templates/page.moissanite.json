@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -47,8 +56,8 @@
           "settings": {
             "icon": "certificate",
             "title": "Top-grade, certified",
-            "text": "Colourless [D–E–F] grade, with certificate",
-            "text_mobile": "Colourless [D–E–F] grade"
+            "text": "Colourless D–E–F grade, with certificate",
+            "text_mobile": "Colourless D–E–F grade"
           }
         },
         "f4": {
@@ -123,12 +132,12 @@
             "title": "Brilliance: the white sparkle",
             "body": "Brilliance is the white light a stone sends back to your eye. It depends on how strongly the stone bends light, called its refractive index. Moissanite bends light more than any other popular gemstone, so it looks exceptionally bright.",
             "body_mobile": "Brilliance is the white light a stone sends back to your eye. Moissanite bends light more than any other popular gemstone, so it looks exceptionally bright.",
-            "tip_mobile": "Every Dazzluxe moissanite is cut to an [CUT GRADE, e.g. Excellent] standard.",
+            "tip_mobile": "Every Dazzluxe moissanite is cut to an Excellent standard.",
             "scale_label": "Refractive index (higher is brighter)",
             "scale_type": "bars",
             "bars": "Moissanite | 2.65 | 2.65 | *\nDiamond | 2.42 | 2.42\nCubic zirconia | 2.15 | 2.15\nWhite sapphire | 1.77 | 1.77",
             "note": "Published gemmological values, rounded.",
-            "tip": "Brilliance also depends on the cut. Every Dazzluxe moissanite is cut to an [CUT GRADE, e.g. Excellent] standard."
+            "tip": "Brilliance also depends on the cut. Every Dazzluxe moissanite is cut to an Excellent standard."
           }
         },
         "t2": {
@@ -171,12 +180,12 @@
             "title": "Size: measured in millimetres",
             "body": "Moissanite is lighter than diamond, so a stone that looks the same size weighs less. That is why moissanite is sold by its millimetre size, with a \"diamond equivalent weight\" (DEW) to show which diamond carat it looks like.",
             "body_mobile": "Moissanite is lighter than diamond, so it is sold by millimetre size, with a diamond equivalent weight (DEW) to show the carat it looks like.",
-            "tip_mobile": "1.5–2 ct DEW is our most popular range. [CONFIRM]",
+            "tip_mobile": "1.5–2 ct DEW is our most popular range.",
             "scale_label": "Round brilliant, face-up size",
             "scale_type": "bars",
             "bars": "1.0 ct DEW | 6.5 mm | 6.5\n1.5 ct DEW | 7.5 mm | 7.5 | *\n2.0 ct DEW | 8.0 mm | 8.0\n3.0 ct DEW | 9.0 mm | 9.0",
             "note": "Approximate sizes. Exact measurements are listed on each ring.",
-            "tip": "Going bigger costs far less with moissanite than with diamond. 1.5–2 ct DEW is our most popular range. [CONFIRM]"
+            "tip": "Going bigger costs far less with moissanite than with diamond. 1.5–2 ct DEW is our most popular range."
           }
         }
       },
@@ -276,10 +285,10 @@
           "type": "row",
           "settings": {
             "label": "Grading",
-            "v1": "Colour, clarity, cut. Certificate from [PROVIDER]",
-            "v2": "4Cs, certified by [CERTIFYING LAB]",
+            "v1": "Colour, clarity, cut. Certificate from GRA",
+            "v2": "4Cs, certified by IGI",
             "v3": "4Cs, usually GIA or IGI",
-            "v1_mobile": "Certificate from [PROVIDER]",
+            "v1_mobile": "Certificate from GRA",
             "v2_mobile": "4Cs, IGI or GIA"
           }
         },
@@ -323,18 +332,18 @@
       "settings": {
         "eyebrow": "Grades & certification",
         "heading": "How We Grade Our Moissanite",
-        "text": "Moissanite is graded for colour, clarity and cut, much like a diamond. We only set our top grade, and every centre stone comes with a certificate from [GRADING CERTIFICATE PROVIDER] and our own [WARRANTY LENGTH, e.g. lifetime] warranty.",
-        "text_mobile": "We only set our top grade. Every centre stone comes with a certificate from [GRADING CERTIFICATE PROVIDER] and a [WARRANTY LENGTH] warranty.",
+        "text": "Moissanite is graded for colour, clarity and cut, much like a diamond. We only set our top grade, and every centre stone comes with a certificate from GRA (Global Gemological Research Association) and our own lifetime warranty.",
+        "text_mobile": "We only set our top grade. Every centre stone comes with a certificate from GRA (Global Gemological Research Association) and a lifetime warranty.",
         "card_title": "Moissanite certificate · Sample",
         "card_title_mobile": "Certificate · Sample",
-        "card_logo_text": "[PROVIDER LOGO]"
+        "card_logo_text": "GRA"
       },
       "blocks": {
         "x1": {
           "type": "grade",
           "settings": {
             "label": "Colour",
-            "value": "[D–E–F]",
+            "value": "D–E–F",
             "text": "Colourless. No warm tint, even in white gold.",
             "text_mobile": "Colourless, no warm tint."
           }
@@ -343,7 +352,7 @@
           "type": "grade",
           "settings": {
             "label": "Clarity",
-            "value": "[VVS1]",
+            "value": "VVS1",
             "text": "Clean under magnification, flawless to the eye.",
             "text_mobile": "Flawless to the eye."
           }
@@ -352,7 +361,7 @@
           "type": "grade",
           "settings": {
             "label": "Cut",
-            "value": "[Excellent]",
+            "value": "Excellent",
             "text": "Hand-polished for maximum brilliance.",
             "text_mobile": "Hand-polished for brilliance."
           }
@@ -366,13 +375,13 @@
         "x5": {
           "type": "check",
           "settings": {
-            "text": "[WARRANTY LENGTH] warranty against colour change and cloudiness"
+            "text": "Lifetime warranty against colour change and cloudiness"
           }
         },
         "x6": {
           "type": "check",
           "settings": {
-            "text": "Report number to look up online [CONFIRM WITH PROVIDER]"
+            "text": "Report number you can look up online"
           }
         },
         "x7": {
@@ -435,7 +444,7 @@
           "type": "report_row",
           "settings": {
             "label": "Report no.",
-            "value": "[REPORT NUMBER]",
+            "value": "GRA-2411-58271",
             "label_mobile": ""
           }
         }
@@ -498,8 +507,8 @@
           "settings": {
             "icon": "check-clock",
             "title": "Check the setting",
-            "text": "Have the claws checked once a year. [FREE CHECK-UPS AND CLEANING OFFER, if any]",
-            "text_mobile": "Claws checked yearly. [CHECK-UP OFFER]"
+            "text": "Have the claws checked once a year. We clean and check it free, for life.",
+            "text_mobile": "Claws checked yearly. Free for life."
           }
         }
       },
@@ -665,7 +674,7 @@
           "type": "question",
           "settings": {
             "question": "Will my moissanite get cloudy or change colour?",
-            "answer": "<p>No. Top-grade moissanite does not cloud, fade or change colour over time. If it looks dull, it simply needs a clean. Our [WARRANTY LENGTH] warranty covers colour change and cloudiness.</p>"
+            "answer": "<p>No. Top-grade moissanite does not cloud, fade or change colour over time. If it looks dull, it simply needs a clean. Our lifetime warranty covers colour change and cloudiness.</p>"
           }
         },
         "q4": {
@@ -700,7 +709,7 @@
           "type": "question",
           "settings": {
             "question": "Is your moissanite ethically made?",
-            "answer": "<p>Yes. Our moissanite is lab-created, so no mining is involved. [ADD YOUR SUPPLIER AND SOURCING DETAILS]</p>"
+            "answer": "<p>Yes. Our moissanite is lab-created, so no mining is involved. Every stone is grown and cut by our long-standing partner in Surat, and graded before it is set.</p>"
           }
         }
       },

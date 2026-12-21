@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -6,7 +15,7 @@
         "hero": true,
         "crumb": "Custom Design",
         "align": "left",
-        "caption": "Photo \u00b7 Designer sketching a ring beside loose stones",
+        "caption": "Photo · Designer sketching a ring beside loose stones",
         "tone": "main",
         "height": 720,
         "height_mobile": 640,
@@ -25,8 +34,8 @@
       "settings": {
         "eyebrow": "How it works",
         "heading": "From Idea to Heirloom",
-        "note": "Fully custom designs usually take [CUSTOM LEAD TIME, e.g. 3\u20134 weeks] from approval to dispatch.",
-        "note_mobile": "Custom designs take [CUSTOM LEAD TIME] from approval.",
+        "note": "Fully custom designs usually take 4–6 weeks from approval to dispatch.",
+        "note_mobile": "Custom designs take 4–6 weeks from approval.",
         "anchor": "how-it-works"
       },
       "blocks": {
@@ -35,7 +44,7 @@
           "settings": {
             "title": "Share your idea",
             "text": "Send us a sketch, a photo you love or a few words about the ring you picture. Add your budget and stone preference.",
-            "image_label": "Photo \u00b7 Sketches and inspiration photos on a desk",
+            "image_label": "Photo · Sketches and inspiration photos on a desk",
             "text_mobile": "Send a sketch, photo or a few words, with your budget."
           }
         },
@@ -44,7 +53,7 @@
           "settings": {
             "title": "See it in 3D",
             "text": "Our designers build a precise 3D model and send you renders from every angle. Ask for as many changes as you need.",
-            "image_label": "Photo \u00b7 3D render of a ring on screen",
+            "image_label": "Photo · 3D render of a ring on screen",
             "text_mobile": "We send 3D renders and refine them with you."
           }
         },
@@ -53,7 +62,7 @@
           "settings": {
             "title": "Approve & we make it",
             "text": "Once you approve, your ring is cast in solid gold, your stone is hand-picked, and a master setter finishes it by hand.",
-            "image_label": "Photo \u00b7 Goldsmith at the bench",
+            "image_label": "Photo · Goldsmith at the bench",
             "text_mobile": "Approve, and we cast, set and polish it by hand."
           }
         },
@@ -62,7 +71,7 @@
           "settings": {
             "title": "Delivered to you",
             "text": "Your ring is checked, certified and shipped insured to your door, anywhere in the world.",
-            "image_label": "Photo \u00b7 Ring box being wrapped",
+            "image_label": "Photo · Ring box being wrapped",
             "text_mobile": "Certified and shipped insured, worldwide."
           }
         }
@@ -154,14 +163,14 @@
           "type": "question",
           "settings": {
             "question": "How much does a custom ring cost?",
-            "answer": "<p>It depends on the metal, the stone and the detail of the design. Custom rings start from [STARTING PRICE]. We share a full quote with your first 3D renders, before you pay anything.</p>"
+            "answer": "<p>It depends on the metal, the stone and the detail of the design. Custom rings start from ₹45,000. We share a full quote with your first 3D renders, before you pay anything.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "How long does it take?",
-            "answer": "<p>Most custom designs are ready to ship [CUSTOM LEAD TIME, e.g. 3\u20134 weeks] after you approve the final 3D design.</p>"
+            "answer": "<p>Most custom designs are ready to ship 4–6 weeks after you approve the final 3D design.</p>"
           }
         },
         "q3": {
@@ -191,7 +200,7 @@
       "settings": {
         "hero": false,
         "align": "center",
-        "caption": "Photo \u00b7 Finished custom ring in its box",
+        "caption": "Photo · Finished custom ring in its box",
         "tone": "alt",
         "height": 600,
         "height_mobile": 540,

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -28,7 +37,7 @@
           "type": "accordion",
           "settings": {
             "title": "Shipping & Returns",
-            "content": "<p>Free, fully insured shipping worldwide. Each ring is made to order in 7–14 days before it ships. [YOUR RETURNS POLICY]</p>"
+            "content": "<p>Free, fully insured shipping worldwide. Each ring is made to order in 7–14 days before it ships. Not in love? Return it within 30 days for a full refund.</p>"
           }
         },
         "acc_care": {
@@ -86,8 +95,8 @@
       "settings": {
         "eyebrow": "Choose your stone",
         "heading": "Diamond or Moissanite?",
-        "text": "[ring] can be made with either stone. Both are made to last a lifetime. Our team can help you choose.",
-        "text_mobile": "[ring] can be made with either stone. Both are made to last a lifetime.",
+        "text": "This ring can be made with either stone. Both are made to last a lifetime. Our team can help you choose.",
+        "text_mobile": "This ring can be made with either stone. Both are made to last a lifetime.",
         "button": "Compare the stones",
         "button_link": "/pages/moissanite#vs-diamond"
       }
@@ -134,7 +143,7 @@
         "heading": "Reviews",
         "button": "Write a review",
         "show_placeholder": true,
-        "placeholder": "[REVIEWS APP WIDGET] · Star rating and customer reviews for this ring appear here."
+        "placeholder": "No reviews yet. Be the first to share your Dazzluxe ring."
       }
     },
     "related": {

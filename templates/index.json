@@ -20,7 +20,7 @@
         "alignment": "left",
         "eyebrow": "Designed in India, made for the world",
         "heading": "Fine Jewellery, Made for Your Story.",
-        "subheading": "Lab-Grown Diamonds \u00b7 Moissanite \u00b7 Solid Gold",
+        "subheading": "Lab-Grown Diamonds · Moissanite · Solid Gold",
         "button_1_label": "Shop Engagement Rings",
         "button_1_link": "shopify://collections/all",
         "button_2_label": "Shop All Jewellery",
@@ -191,7 +191,7 @@
           "settings": {
             "icon": "clock",
             "title": "Made to Order",
-            "text": "Crafted for you in 7\u201314 days, never mass-made."
+            "text": "Crafted for you in 7–14 days, never mass-made."
           }
         },
         "v4": {
@@ -310,7 +310,7 @@
       ],
       "settings": {
         "heading": "Bring Us Your Inspiration",
-        "handle": "@[INSTAGRAM HANDLE]",
+        "handle": "@dazzluxejewellery",
         "handle_link": "https://www.instagram.com/"
       }
     },

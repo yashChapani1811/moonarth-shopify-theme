@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -28,7 +37,7 @@
       "settings": {
         "topics_label": "Topics",
         "help_title": "Need a hand?",
-        "help_text": "Our specialists reply within [24 hours].",
+        "help_text": "Our specialists reply within 24 hours.",
         "help_button": "Contact us",
         "help_link": "/pages/contact",
         "faq_schema": true
@@ -45,7 +54,7 @@
           "type": "question",
           "settings": {
             "question": "How long does it take to make my ring?",
-            "answer": "<p>Every Dazzluxe piece is made to order. Most rings are crafted, checked and dispatched within [7–14] business days, then delivered in [2–7] business days depending on where you are.</p>",
+            "answer": "<p>Every Dazzluxe piece is made to order. Most rings are crafted, checked and dispatched within 7–14 business days, then delivered in 2–7 business days depending on where you are.</p>",
             "open": true
           }
         },
@@ -61,7 +70,7 @@
           "type": "question",
           "settings": {
             "question": "Can I change or cancel my order?",
-            "answer": "<p>[CONFIRM] You can change or cancel your order free of charge within [24 hours] of placing it. After that, production has usually started and changes may not be possible.</p>",
+            "answer": "<p>You can change or cancel your order free of charge within 24 hours of placing it. After that, production has usually started and changes may not be possible.</p>",
             "open": false
           }
         },
@@ -69,7 +78,7 @@
           "type": "question",
           "settings": {
             "question": "Do you offer engraving?",
-            "answer": "<p>[CONFIRM] Yes. Add up to [NUMBER] characters of engraving inside the band at checkout, free of charge. Engraved pieces cannot be returned.</p>",
+            "answer": "<p>Yes. Add up to 20 characters of engraving inside the band at checkout, free of charge. Engraved pieces cannot be returned.</p>",
             "open": false
           }
         },
@@ -92,7 +101,7 @@
           "type": "question",
           "settings": {
             "question": "Are your lab-grown diamonds certified?",
-            "answer": "<p>Every Dazzluxe centre diamond of [0.30 ct] and above comes with a grading certificate from [IGI or GIA], which records its cut, colour, clarity and carat weight.</p>",
+            "answer": "<p>Every Dazzluxe centre diamond of 0.30 ct and above comes with a grading certificate from IGI, which records its cut, colour, clarity and carat weight.</p>",
             "open": false
           }
         },
@@ -154,7 +163,7 @@
           "type": "question",
           "settings": {
             "question": "What metals do you use?",
-            "answer": "<p>We use solid 14k and 18k gold in yellow, white and rose, and [CONFIRM] platinum. We never use plated or hollow metal, so your ring will not wear through or change colour.</p>",
+            "answer": "<p>We use solid 14k and 18k gold in yellow, white and rose, and platinum. We never use plated or hollow metal, so your ring will not wear through or change colour.</p>",
             "open": false
           }
         },
@@ -178,7 +187,7 @@
           "type": "question",
           "settings": {
             "question": "Will white gold need re-plating?",
-            "answer": "<p>White gold is finished with rhodium for a bright white colour. Over [1–2] years this can soften to a warmer tone. [CONFIRM] We offer re-plating [free for life / at a small fee].</p>",
+            "answer": "<p>White gold is finished with rhodium for a bright white colour. Over 1–2 years this can soften to a warmer tone. We offer re-plating free for life.</p>",
             "open": false
           }
         },
@@ -201,7 +210,7 @@
           "type": "question",
           "settings": {
             "question": "What if my ring does not fit?",
-            "answer": "<p>[CONFIRM] Your first resize within [NUMBER] days of delivery is free, including shipping both ways.</p>",
+            "answer": "<p>Your first resize within 60 days of delivery is free, including shipping both ways.</p>",
             "open": false
           }
         },
@@ -224,7 +233,7 @@
           "type": "question",
           "settings": {
             "question": "Do you ship internationally?",
-            "answer": "<p>Yes. We ship free to [NUMBER] countries, fully insured and tracked, including India, the USA, Canada, the UK, Europe, Australia and the UAE.</p>",
+            "answer": "<p>Yes. We ship free to 50+ countries, fully insured and tracked, including India, the USA, Canada, the UK, Europe, Australia and the UAE.</p>",
             "open": false
           }
         },
@@ -232,7 +241,7 @@
           "type": "question",
           "settings": {
             "question": "Will I pay customs or import duties?",
-            "answer": "<p>[CONFIRM: DDP or DDU] For [COUNTRIES], duties and taxes are included in the price. For other countries, local charges may be collected on delivery.</p>",
+            "answer": "<p>For India, the USA, the UK, the EU, Canada and Australia, duties and taxes are included in the price. For other countries, local charges may be collected on delivery.</p>",
             "open": false
           }
         },
@@ -255,7 +264,7 @@
           "type": "question",
           "settings": {
             "question": "What is your return policy?",
-            "answer": "<p>You can return unworn pieces in their original packaging within [30] days of delivery for a full refund. Return shipping is free and insured.</p>",
+            "answer": "<p>You can return unworn pieces in their original packaging within 30 days of delivery for a full refund. Return shipping is free and insured.</p>",
             "open": false
           }
         },
@@ -263,7 +272,7 @@
           "type": "question",
           "settings": {
             "question": "What does your warranty cover?",
-            "answer": "<p>Our [WARRANTY LENGTH] warranty covers manufacturing defects, including loose stones, settings and claws. It does not cover loss, theft or accidental damage.</p>",
+            "answer": "<p>Our lifetime warranty covers manufacturing defects, including loose stones, settings and claws. It does not cover loss, theft or accidental damage.</p>",
             "open": false
           }
         },
@@ -271,7 +280,7 @@
           "type": "question",
           "settings": {
             "question": "Do you offer an upgrade programme?",
-            "answer": "<p>[CONFIRM] Yes. Trade in your Dazzluxe diamond for [NUMBER]% of its original price towards a larger stone, at any time.</p>",
+            "answer": "<p>Yes. Trade in your Dazzluxe diamond for 100% of its original price towards a larger stone, at any time.</p>",
             "open": false
           }
         },
@@ -286,7 +295,7 @@
           "type": "question",
           "settings": {
             "question": "Which payment methods do you accept?",
-            "answer": "<p>[CONFIRM] We accept Visa, Mastercard, American Express, PayPal, Apple Pay, Google Pay and, in India, UPI and net banking.</p>",
+            "answer": "<p>We accept Visa, Mastercard, American Express, PayPal, Apple Pay, Google Pay and, in India, UPI and net banking.</p>",
             "open": false
           }
         },
@@ -294,7 +303,7 @@
           "type": "question",
           "settings": {
             "question": "Can I pay in instalments?",
-            "answer": "<p>[CONFIRM: provider] Yes. Split your purchase into interest-free payments with [PROVIDER] at checkout, where available.</p>",
+            "answer": "<p>Yes. Split your purchase into interest-free payments with Klarna at checkout, where available.</p>",
             "open": false
           }
         },
@@ -302,7 +311,7 @@
           "type": "question",
           "settings": {
             "question": "Which currency will I be charged in?",
-            "answer": "<p>Prices are shown in your local currency where possible. You are charged in [CONFIRM: the displayed currency / USD], and your bank may apply its own exchange rate.</p>",
+            "answer": "<p>Prices are shown in your local currency where possible. You are charged in Indian rupees (INR), and your bank may apply its own exchange rate.</p>",
             "open": false
           }
         }
@@ -378,7 +387,7 @@
           "settings": {
             "icon": "chat-lines",
             "title": "Live chat",
-            "text": "Chat with a jewellery specialist, [HOURS] IST.",
+            "text": "Chat with a jewellery specialist, Monday to Saturday, 10 AM–7 PM IST.",
             "link_label": "Start a chat",
             "link": "/pages/contact"
           }
@@ -388,7 +397,7 @@
           "settings": {
             "icon": "mail",
             "title": "Email us",
-            "text": "[EMAIL ADDRESS] · We reply within [24 hours].",
+            "text": "hello@dazzluxe.com · We reply within 24 hours.",
             "link_label": "Send an email",
             "link": "/pages/contact"
           }
@@ -398,7 +407,7 @@
           "settings": {
             "icon": "whatsapp",
             "title": "WhatsApp",
-            "text": "[PHONE NUMBER] · Photos and videos welcome.",
+            "text": "+91 98250 41827 · Photos and videos welcome.",
             "link_label": "Message us",
             "link": "/pages/contact"
           }

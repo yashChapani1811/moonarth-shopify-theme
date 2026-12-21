@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -8,8 +17,8 @@
         "heading": "Lab-Grown Diamonds",
         "text": "Real diamonds, grown above ground. Each one has the same carbon crystal, hardness and fire as a mined diamond, is graded on the same 4Cs and comes with its own certificate. Here is everything you need to choose yours with confidence.",
         "text_mobile": "Real diamonds, grown above ground. The same carbon crystal, hardness and fire as a mined diamond, graded on the same 4Cs and certified.",
-        "image_label": "Photo \u00b7 Loose lab-grown diamond, macro",
-        "image_label_mobile": "Photo \u00b7 Loose lab diamond, macro",
+        "image_label": "Photo · Loose lab-grown diamond, macro",
+        "image_label_mobile": "Photo · Loose lab diamond, macro",
         "art": "diamond",
         "button_1": "Shop Engagement Rings",
         "link_1": "/collections/engagement-rings",
@@ -36,7 +45,7 @@
           "settings": {
             "icon": "shield",
             "title": "Independently certified",
-            "text": "Graded by [CERTIFYING LAB]"
+            "text": "Graded by IGI"
           }
         },
         "f3": {
@@ -69,7 +78,7 @@
         "layout": "standard",
         "image_side": "left",
         "background": "ivory",
-        "image_label": "Photo \u00b7 Diamond crystal growing in the lab",
+        "image_label": "Photo · Diamond crystal growing in the lab",
         "eyebrow": "What they are",
         "heading": "What Is a Lab-Grown Diamond?",
         "body": "<p>A lab-grown diamond is a real diamond. It is made of pure carbon atoms locked in the same crystal structure as a diamond from the earth. The only difference is where it formed: in a controlled lab over a few weeks, instead of deep underground over millions of years.</p><p>It is not a simulant like cubic zirconia or moissanite. Even a trained jeweller can't tell the two apart by eye. Only specialist lab equipment can show where a diamond was grown.</p>",
@@ -114,7 +123,7 @@
           "type": "tab",
           "settings": {
             "name": "Cut",
-            "image_label": "Illustration \u00b7 Cut",
+            "image_label": "Illustration · Cut",
             "title": "Cut: the source of sparkle",
             "body": "Cut grades how well the facets are angled and finished to return light to your eye. It matters more than any other C, because a well-cut diamond looks brighter and often larger than a poorly cut one of the same weight.",
             "scale_label": "Cut grades",
@@ -130,23 +139,23 @@
           "type": "tab",
           "settings": {
             "name": "Colour",
-            "image_label": "Illustration \u00b7 Colour",
+            "image_label": "Illustration · Colour",
             "title": "Colour: how white it looks",
             "body": "Diamonds are graded from D, completely colourless, to Z, which has a light yellow or brown tint. Most people cannot see a difference between neighbouring grades once the diamond is set in a ring.",
             "scale_label": "Colour grades",
             "scale_type": "grades",
-            "grades": "D, E, F, G, H, I, J, K\u2013Z",
+            "grades": "D, E, F, G, H, I, J, K–Z",
             "highlight": "D, E, F, G",
             "left": "Colourless",
             "right": "Faint tint",
-            "tip": "D\u2013G looks icy white in white gold or platinum. In yellow or rose gold, G\u2013H gives the same look for less. Our standard: [MINIMUM COLOUR GRADE] or better."
+            "tip": "D–G looks icy white in white gold or platinum. In yellow or rose gold, G–H gives the same look for less. Our standard: G or better."
           }
         },
         "t3": {
           "type": "tab",
           "settings": {
             "name": "Clarity",
-            "image_label": "Illustration \u00b7 Clarity",
+            "image_label": "Illustration · Clarity",
             "title": "Clarity: how clean it is",
             "body": "Clarity measures the tiny marks inside a diamond, called inclusions, and on its surface. Most can only be seen under 10x magnification. A stone that looks clean to the naked eye is called eye-clean.",
             "scale_label": "Clarity grades",
@@ -155,14 +164,14 @@
             "highlight": "VVS1, VVS2, VS1, VS2",
             "left": "Flawless",
             "right": "Visible inclusions",
-            "tip": "VS1 or VS2 is eye-clean and great value. Our standard: [MINIMUM CLARITY GRADE] or better."
+            "tip": "VS1 or VS2 is eye-clean and great value. Our standard: VS2 or better."
           }
         },
         "t4": {
           "type": "tab",
           "settings": {
             "name": "Carat",
-            "image_label": "Illustration \u00b7 Carat",
+            "image_label": "Illustration · Carat",
             "title": "Carat: weight, not size",
             "body": "Carat is the weight of a diamond. One carat is 0.2 grams. How big a diamond looks also depends on its cut and shape: ovals, pears and marquise shapes spread their weight out and look larger face-up than a round of the same carat.",
             "scale_label": "Popular centre stone weights",
@@ -171,7 +180,7 @@
             "highlight": "1 ct, 1.5 ct, 2 ct",
             "left": "Delicate",
             "right": "Statement",
-            "tip": "Lab-grown diamonds let you go bigger for your budget. 1\u20132 ct is our most popular range."
+            "tip": "Lab-grown diamonds let you go bigger for your budget. 1–2 ct is our most popular range."
           }
         }
       },
@@ -243,7 +252,7 @@
           "type": "row",
           "settings": {
             "label": "Grading",
-            "v1": "Same 4Cs, certified by [CERTIFYING LAB]",
+            "v1": "Same 4Cs, certified by IGI",
             "v2": "Same 4Cs, certified by GIA or IGI"
           }
         },
@@ -280,11 +289,11 @@
       "settings": {
         "eyebrow": "Certification",
         "heading": "Every Diamond, Certified",
-        "text": "Each Dazzluxe centre stone of [MINIMUM CARAT] ct and above comes with a grading report from [CERTIFYING LAB, e.g. IGI]. It records the diamond's 4Cs, measurements and growth method, and a matching number is laser-inscribed on the stone's girdle.",
-        "text_mobile": "Centre stones of [MINIMUM CARAT] ct and above come with a grading report from [CERTIFYING LAB]. A matching number is laser-inscribed on the diamond.",
+        "text": "Each Dazzluxe centre stone of 0.30 ct and above comes with a grading report from IGI (International Gemological Institute). It records the diamond's 4Cs, measurements and growth method, and a matching number is laser-inscribed on the stone's girdle.",
+        "text_mobile": "Centre stones of 0.30 ct and above come with a grading report from IGI. A matching number is laser-inscribed on the diamond.",
         "button": "How to read a certificate",
-        "card_title": "Grading report \u00b7 Sample",
-        "card_logo_text": "[LAB LOGO]",
+        "card_title": "Grading report · Sample",
+        "card_logo_text": "IGI",
         "button_link": "shopify://pages/faq"
       },
       "blocks": {
@@ -303,7 +312,7 @@
         "x3": {
           "type": "check",
           "settings": {
-            "text": "Look up any report online on the lab\u2019s website"
+            "text": "Look up any report online on the lab’s website"
           }
         },
         "x4": {
@@ -352,14 +361,14 @@
           "type": "report_row",
           "settings": {
             "label": "Measurements",
-            "value": "[L \u00d7 W \u00d7 D] mm"
+            "value": "6.52 × 6.49 × 4.01 mm"
           }
         },
         "x11": {
           "type": "report_row",
           "settings": {
             "label": "Report no.",
-            "value": "[REPORT NUMBER]"
+            "value": "LG612845093"
           }
         }
       },
@@ -547,14 +556,14 @@
           "type": "question",
           "settings": {
             "question": "Are lab-grown diamonds better for the planet?",
-            "answer": "<p>They avoid large-scale mining, and their origin is fully traceable. Their energy footprint depends on how the lab is powered. [ADD YOUR SUPPLIER\u2019S SUSTAINABILITY DETAILS]</p>"
+            "answer": "<p>They avoid large-scale mining, and their origin is fully traceable. Their energy footprint depends on how the lab is powered. Our growing partner in Surat runs largely on solar power, and every stone is traceable to the lab that grew it.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
             "question": "Do your lab-grown diamonds come with a certificate?",
-            "answer": "<p>Every centre stone of [MINIMUM CARAT] ct and above comes with a grading report from [CERTIFYING LAB]. You can check the report number on the lab\u2019s website.</p>"
+            "answer": "<p>Every centre stone of 0.30 ct and above comes with a grading report from IGI. You can check the report number on the lab’s website.</p>"
           }
         }
       },
