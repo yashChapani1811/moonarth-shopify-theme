@@ -84,11 +84,12 @@
         "layout": "standard",
         "image_side": "left",
         "background": "ivory",
-        "image_label": "Photo · Rough moissanite crystal beside a cut stone",
+        "image_label": "",
         "eyebrow": "What it is",
         "heading": "What Is Moissanite?",
         "body": "<p>Moissanite is a gemstone made of silicon carbide. Its story starts in 1893, when the French chemist Henri Moissan found tiny sparkling crystals in a meteorite crater in Arizona. In nature it is so rare that it could never be used in jewellery.</p><p>Every moissanite in fine jewellery today is created in a lab, then cut and polished by hand like any precious stone. It is not a diamond and does not pretend to be one. It is its own gem, loved for its colourless look and its bright, rainbow sparkle.</p>",
-        "body_mobile": "<p>Moissanite is a gemstone made of silicon carbide. Henri Moissan first found it in 1893, in a meteorite crater in Arizona. In nature it is far too rare for jewellery.</p><p>Every moissanite in fine jewellery today is created in a lab, then cut and polished by hand. It is not a diamond and never pretends to be. It is its own gem.</p>"
+        "body_mobile": "<p>Moissanite is a gemstone made of silicon carbide. Henri Moissan first found it in 1893, in a meteorite crater in Arizona. In nature it is far too rare for jewellery.</p><p>Every moissanite in fine jewellery today is created in a lab, then cut and polished by hand. It is not a diamond and never pretends to be. It is its own gem.</p>",
+        "image": "shopify://shop_images/moonarth-moissanite-rough-and-cut.jpg"
       },
       "blocks": {
         "c1": {
