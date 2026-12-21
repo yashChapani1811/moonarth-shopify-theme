@@ -901,3 +901,14 @@
   .mnp-grade { row-gap: 0; }
   .mn-faq--sans .mn-faq__item summary { min-height: 7.6rem; }
 }
+
+/* Our workshop: photo behind the numbers. Deeper shade so text and stats stay readable over the benches. */
+.mnp-ov--center.mnp-ov--stats .mnp-ov__shade { background: radial-gradient(ellipse 60% 70% at 50% 45%, rgba(20,3,5,.62) 0%, rgba(20,3,5,.5) 60%, rgba(20,3,5,.4) 100%), linear-gradient(180deg, rgba(20,3,5,0) 55%, rgba(20,3,5,.45) 100%); }
+.mnp-ov--stats .mnp-h2, .mnp-ov--stats .mnp-ov__text, .mnp-ov--stats .mnp-stat dd, .mnp-ov--stats .mnp-stat dt { text-shadow: 0 1px 14px rgba(20,3,5,.9), 0 0 3px rgba(20,3,5,.6); }
+@media (max-width: 749px) {
+  .mnp-ov--center.mnp-ov--stats .mnp-ov__shade { background: linear-gradient(180deg, rgba(20,3,5,.72) 0%, rgba(20,3,5,.66) 50%, rgba(20,3,5,.8) 100%); }
+}
+@media (min-width: 750px) {
+  .mnp-ov--center.mnp-ov--stats .mnp-ov__copy { max-width: 100rem; }
+  .mnp-ov--center.mnp-ov--stats .mnp-ov__shade { background: linear-gradient(90deg, rgba(20,3,5,.5) 0%, rgba(20,3,5,0) 28%, rgba(20,3,5,0) 72%, rgba(20,3,5,.35) 100%), radial-gradient(ellipse 60% 70% at 50% 45%, rgba(20,3,5,.62) 0%, rgba(20,3,5,.5) 60%, rgba(20,3,5,.4) 100%), linear-gradient(180deg, rgba(20,3,5,0) 55%, rgba(20,3,5,.45) 100%); }
+}

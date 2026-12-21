@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -193,14 +202,16 @@
       "settings": {
         "hero": false,
         "align": "center",
-        "caption": "Photo · Wide shot of the workshop benches at golden hour",
+        "caption": "",
         "tone": "main",
         "height": 640,
         "height_mobile": 580,
         "eyebrow": "Our workshop",
         "heading": "[WORKSHOP CITY], India",
         "body": "<p>One studio, one team, one standard. Designing and making everything under our own roof means we can stand behind every detail.</p>",
-        "body_mobile": "<p>One studio, one team, one standard, all under our own roof.</p>"
+        "body_mobile": "<p>One studio, one team, one standard, all under our own roof.</p>",
+        "image": "shopify://shop_images/moonarth-about-workshop.jpg",
+        "image_mobile": "shopify://shop_images/moonarth-about-workshop-mobile.jpg"
       },
       "blocks": {
         "n1": {
