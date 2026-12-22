@@ -71,6 +71,18 @@
             {%- liquid
               assign key = 'image_' | append: i
               assign img = s[key]
+              for block in section.blocks
+                assign match = false
+                if block.settings.on_products and collection.handle == 'all'
+                  assign match = true
+                endif
+                if block.settings.collection != blank and block.settings.collection.handle == collection.handle
+                  assign match = true
+                endif
+                if match and block.settings[key] != blank
+                  assign img = block.settings[key]
+                endif
+              endfor
               assign capkey = 'image_' | append: i | append: '_caption'
             -%}
             <div class="mn-chero__img{% if img == blank %} mn-ph{% endif %}{% if forloop.last %} mn-hide-mobile{% endif %}">
@@ -135,6 +147,15 @@
     { "type": "text", "id": "image_1_caption", "label": "Placeholder note for photo 1", "info": "Only shown until a photo is added" },
     { "type": "image_picker", "id": "image_2", "label": "Photo 2", "info": "Hidden on mobile" },
     { "type": "text", "id": "image_2_caption", "label": "Placeholder note for photo 2" }
+  ],
+  "blocks": [
+    { "type": "photos", "name": "Photos for one page", "settings": [
+      { "type": "paragraph", "content": "These photos show only on the page you choose here, in place of the photos above." },
+      { "type": "collection", "id": "collection", "label": "Collection" },
+      { "type": "checkbox", "id": "on_products", "label": "Show on the Products page (all products)", "default": false },
+      { "type": "image_picker", "id": "image_1", "label": "Photo 1" },
+      { "type": "image_picker", "id": "image_2", "label": "Photo 2", "info": "Hidden on mobile" }
+    ] }
   ],
   "presets": [{ "name": "Dazzluxe collection hero" }]
 }

@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -17,7 +26,31 @@
         "point_2": "30-day returns",
         "point_3_icon": "certificate",
         "point_3": "Certified centre stones"
-      }
+      },
+      "blocks": {
+        "products": {
+          "type": "photos",
+          "settings": {
+            "collection": "",
+            "on_products": true,
+            "image_1": "shopify://shop_images/dazzluxe-products-ring-worn.jpg",
+            "image_2": "shopify://shop_images/dazzluxe-products-ring-closeup.jpg"
+          }
+        },
+        "wedding": {
+          "type": "photos",
+          "settings": {
+            "collection": "wedding-bands",
+            "on_products": false,
+            "image_1": "shopify://shop_images/dazzluxe-wedding-bands-couple.jpg",
+            "image_2": "shopify://shop_images/dazzluxe-wedding-bands-closeup.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "products",
+        "wedding"
+      ]
     },
     "grid": {
       "type": "mn-collection-grid",
