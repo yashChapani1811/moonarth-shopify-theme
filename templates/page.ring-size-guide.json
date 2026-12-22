@@ -17,10 +17,11 @@
         "hero": true,
         "crumb": "Ring Size Guide",
         "align": "left",
-        "caption": "Photo · Close-up of a hand trying on a solitaire, soft window light",
+        "caption": "",
         "tone": "main",
         "height": 640,
-        "height_mobile": 600,
+        "height_mobile": 700,
+        "copy_width": 540,
         "eyebrow": "Ring size guide",
         "heading": "How to Find Your Ring Size",
         "body": "<p>Measure your ring size at home in minutes with our printable ring sizer, a simple string method or a ring you already own. Then convert it with our US, UK, EU and Indian ring size chart.</p>",
@@ -28,7 +29,11 @@
         "button_1": "Download printable sizer",
         "link_1": "/pages/ring-size-guide#sizer",
         "button_2": "View size chart",
-        "link_2": "/pages/ring-size-guide#chart"
+        "link_2": "/pages/ring-size-guide#chart",
+        "image": "shopify://shop_images/dazzluxe-ring-size-try-on.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-ring-size-try-on-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top"
       }
     },
     "ways": {
@@ -87,25 +92,27 @@
         "m1": {
           "type": "method",
           "settings": {
-            "image_label": "Photo · Paper strip wrapped around a ring finger, pen mark at the overlap",
+            "image_label": "",
             "eyebrow": "Method 1",
             "heading": "Measure Your Finger With Paper or String",
             "heading_mobile": "Measure With Paper or String",
             "intro": "The quickest way to measure your ring size with things you already have at home.",
-            "steps": "Cut a thin strip | Cut a strip of paper or a piece of non-stretchy string about 15 cm long and 5 mm wide.\nWrap the finger | Wrap it around the base of the finger the ring is for. It should sit snugly without pinching.\nMark the overlap | Mark the point where the end meets the strip with a fine pen.\nMeasure the length | Lay it flat and measure from the end to your mark in millimetres. This is your finger’s circumference.\nMatch it to the chart | Find the nearest circumference in the chart below. If you fall between two sizes, choose the larger."
+            "steps": "Cut a thin strip | Cut a strip of paper or a piece of non-stretchy string about 15 cm long and 5 mm wide.\nWrap the finger | Wrap it around the base of the finger the ring is for. It should sit snugly without pinching.\nMark the overlap | Mark the point where the end meets the strip with a fine pen.\nMeasure the length | Lay it flat and measure from the end to your mark in millimetres. This is your finger’s circumference.\nMatch it to the chart | Find the nearest circumference in the chart below. If you fall between two sizes, choose the larger.",
+            "image": "shopify://shop_images/dazzluxe-ring-size-paper-strip.jpg"
           }
         },
         "m2": {
           "type": "method",
           "settings": {
-            "image_label": "Photo · Ring laid on a ruler, measuring the inside diameter",
+            "image_label": "",
             "eyebrow": "Method 2",
             "heading": "Measure a Ring That Already Fits",
             "heading_mobile": "Measure a Ring That Fits",
             "intro": "The most accurate home method, and the best choice for a surprise proposal.",
             "steps": "Pick the right ring | Choose a ring that fits the same finger well. A ring from the other hand can differ by half a size.\nMeasure across the inside | Lay it on a ruler and measure straight across the inside edge, not including the metal.\nMatch the diameter | Find that diameter in the chart below to get your size in US, UK, EU and Indian sizing.",
             "note": "<p><strong>Planning a surprise?</strong> Press a ring she wears into a bar of soap or trace its inside edge on paper, then bring it to us on a video call and we will size it for you.</p>",
-            "note_mobile": "<p><strong>Planning a surprise?</strong> Press a ring she wears into a bar of soap or trace its inside edge, then show us on a video call.</p>"
+            "note_mobile": "<p><strong>Planning a surprise?</strong> Press a ring she wears into a bar of soap or trace its inside edge, then show us on a video call.</p>",
+            "image": "shopify://shop_images/dazzluxe-ring-size-ruler.jpg"
           }
         }
       },
@@ -157,12 +164,16 @@
       "settings": {
         "hero": false,
         "align": "right",
-        "caption": "Photo · Two hands with stacked bands, warm evening light",
+        "caption": "",
         "tone": "alt",
         "height": 680,
-        "height_mobile": 760,
+        "height_mobile": 960,
         "eyebrow": "Get it right first time",
-        "heading": "Tips for a Perfect Fit"
+        "heading": "Tips for a Perfect Fit",
+        "image": "shopify://shop_images/dazzluxe-ring-size-stacked-bands.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-ring-size-stacked-bands-mobile.jpg",
+        "image_position": "left",
+        "image_mobile_position": "top"
       },
       "blocks": {
         "t1": {
@@ -255,11 +266,11 @@
       "type": "mn-overlay",
       "settings": {
         "hero": false,
-        "align": "center",
-        "caption": "Photo · Stylist on a video call holding up a ring sizer",
+        "align": "left",
+        "caption": "",
         "tone": "main",
         "height": 560,
-        "height_mobile": 540,
+        "height_mobile": 720,
         "eyebrow": "Still not sure?",
         "heading": "Let Us Find Your Size Together",
         "heading_size": "56",
@@ -268,7 +279,11 @@
         "button_1": "Book a consultation",
         "link_1": "/pages/contact",
         "button_2": "Shop engagement rings",
-        "link_2": "/collections/engagement-rings"
+        "link_2": "/collections/engagement-rings",
+        "image": "shopify://shop_images/dazzluxe-ring-size-stylist.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-ring-size-stylist-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top"
       }
     }
   },
