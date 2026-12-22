@@ -912,3 +912,9 @@
   .mnp-ov--center.mnp-ov--stats .mnp-ov__copy { max-width: 100rem; }
   .mnp-ov--center.mnp-ov--stats .mnp-ov__shade { background: linear-gradient(90deg, rgba(20,3,5,.5) 0%, rgba(20,3,5,0) 28%, rgba(20,3,5,0) 72%, rgba(20,3,5,.35) 100%), radial-gradient(ellipse 60% 70% at 50% 45%, rgba(20,3,5,.62) 0%, rgba(20,3,5,.5) 60%, rgba(20,3,5,.4) 100%), linear-gradient(180deg, rgba(20,3,5,0) 55%, rgba(20,3,5,.45) 100%); }
 }
+
+/* Side photos (Shipping page): on tablets the text sits over the subject, so deepen the shade. */
+@media (min-width: 750px) and (max-width: 1199px) {
+  .mnp-ov--side.mnp-ov--left .mnp-ov__shade { background: linear-gradient(90deg, rgba(20,3,5,.9) 0%, rgba(20,3,5,.78) 55%, rgba(20,3,5,.1) 100%); }
+  .mnp-ov--side.mnp-ov--right .mnp-ov__shade { background: linear-gradient(270deg, rgba(20,3,5,.9) 0%, rgba(20,3,5,.78) 55%, rgba(20,3,5,.1) 100%); }
+}

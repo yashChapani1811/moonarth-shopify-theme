@@ -17,10 +17,10 @@
         "hero": true,
         "crumb": "Shipping & Returns",
         "align": "left",
-        "caption": "Photo · Dazzluxe gift box tied with ribbon, on linen, morning light",
+        "caption": "",
         "tone": "main",
         "height": 640,
-        "height_mobile": 620,
+        "height_mobile": 760,
         "eyebrow": "Shipping & returns",
         "heading": "Free, Insured Delivery Worldwide",
         "copy_width": 660,
@@ -29,7 +29,11 @@
         "button_1": "Track my order",
         "link_1": "/account",
         "button_2": "Start a return",
-        "link_2": "/pages/shipping-returns#returns"
+        "link_2": "/pages/shipping-returns#returns",
+        "image": "shopify://shop_images/dazzluxe-shipping-gift-box.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-shipping-gift-box-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top"
       }
     },
     "facts": {
@@ -161,14 +165,18 @@
       "settings": {
         "hero": false,
         "align": "right",
-        "caption": "Photo · Open ring box beside its certificate and care card",
+        "caption": "",
         "tone": "alt",
         "height": 600,
-        "height_mobile": 600,
+        "height_mobile": 720,
         "eyebrow": "What arrives at your door",
         "heading": "Ready to Give, Ready to Wear",
         "body": "<p>Your piece arrives in a Dazzluxe ring box inside plain, tamper-proof outer packaging, so no one can guess what is inside.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Certificate of authenticity for your metal</li><li>Care guide and polishing cloth</li></ul>",
-        "body_mobile": "<p>A Dazzluxe ring box inside plain, tamper-proof outer packaging.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Metal certificate of authenticity</li><li>Care guide and polishing cloth</li></ul>"
+        "body_mobile": "<p>A Dazzluxe ring box inside plain, tamper-proof outer packaging.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Metal certificate of authenticity</li><li>Care guide and polishing cloth</li></ul>",
+        "image": "shopify://shop_images/dazzluxe-shipping-ring-box.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-shipping-ring-box-mobile.jpg",
+        "image_position": "left",
+        "image_mobile_position": "top"
       }
     },
     "returns": {
@@ -357,11 +365,11 @@
       "type": "mn-overlay",
       "settings": {
         "hero": false,
-        "align": "center",
-        "caption": "Photo · Customer care specialist smiling on a video call",
+        "align": "left",
+        "caption": "",
         "tone": "main",
         "height": 560,
-        "height_mobile": 500,
+        "height_mobile": 680,
         "eyebrow": "We are here to help",
         "heading": "Questions About Your Order?",
         "body": "<p>Our customer care team replies within 24 hours, Monday to Saturday. Have your order number ready.</p>",
@@ -369,7 +377,11 @@
         "button_1": "Contact us",
         "link_1": "/pages/contact",
         "button_2": "Chat on WhatsApp",
-        "link_2": "/pages/contact"
+        "link_2": "/pages/contact",
+        "image": "shopify://shop_images/dazzluxe-shipping-customer-care.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-shipping-customer-care-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top"
       }
     }
   },
