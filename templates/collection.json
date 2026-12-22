@@ -45,11 +45,21 @@
             "image_1": "shopify://shop_images/dazzluxe-wedding-bands-couple.jpg",
             "image_2": "shopify://shop_images/dazzluxe-wedding-bands-closeup.jpg"
           }
+        },
+        "earrings": {
+          "type": "photos",
+          "settings": {
+            "collection": "earrings",
+            "on_products": false,
+            "image_1": "shopify://shop_images/dazzluxe-earrings-worn.jpg",
+            "image_2": "shopify://shop_images/dazzluxe-earrings-closeup.jpg"
+          }
         }
       },
       "block_order": [
         "products",
-        "wedding"
+        "wedding",
+        "earrings"
       ]
     },
     "grid": {
