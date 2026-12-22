@@ -54,12 +54,22 @@
             "image_1": "shopify://shop_images/dazzluxe-earrings-worn.jpg",
             "image_2": "shopify://shop_images/dazzluxe-earrings-closeup.jpg"
           }
+        },
+        "necklaces": {
+          "type": "photos",
+          "settings": {
+            "collection": "necklaces",
+            "on_products": false,
+            "image_1": "shopify://shop_images/dazzluxe-necklaces-worn.jpg",
+            "image_2": "shopify://shop_images/dazzluxe-necklaces-closeup.jpg"
+          }
         }
       },
       "block_order": [
         "products",
         "wedding",
-        "earrings"
+        "earrings",
+        "necklaces"
       ]
     },
     "grid": {
