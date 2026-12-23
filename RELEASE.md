@@ -89,6 +89,12 @@ Same as above on the dev store, with these scopes:
    one part, for example `pages,menus`.
 
 What it copies, and what it doesn't:
+- Theme photos: every image the theme's JSON files use from the dev store's
+  Files, under the same file name. Photos already in the client store are kept.
+- The workflow drops the `moonarth-` prefix from product handles and writes
+  Dazzluxe instead of Moonarth in vendor, SEO and image alt text.
+- An empty Engagement Rings collection is created as an automatic one that holds
+  every product of type "Engagement Ring".
 - Products with options, variants, prices, SKUs, weights, images, SEO, template
   and metafields. Active products are published to the Online Store channel.
   Stock levels are not copied (made to order). Images are only re-sent when the
@@ -97,8 +103,7 @@ What it copies, and what it doesn't:
 - Pages with their template (`page.faq` etc.), menus (links re-pointed at the
   client store's collections, pages and products), redirects.
 - Not copied: metaobjects and metafields that point at them (including Shopify's
-  category metafields like Color), files that aren't product or collection
-  images, blogs, markets, currencies, payments, shipping, policies, apps. Set
+  category metafields like Color), other files, blogs, markets, currencies, payments, shipping, policies, apps. Set
   these up in the client admin.
 
 Page and collection handles must match the ones on the dev store, because the
@@ -148,6 +153,6 @@ Before a big release, duplicate the live theme in the client store as a backup.
 
 ## Rules
 - Never commit directly to `main`. Everything goes through `dev`.
-- Don't connect any theme to `main` through Shopify's GitHub connection. The workflow deploys it.
+- Only the client store's theme is connected to `main`.
 - Never commit the Theme Access password or the app Client secrets. They live only in repo secrets.
 - The client edits content in their theme editor and admin. Yash edits code on `dev`.
