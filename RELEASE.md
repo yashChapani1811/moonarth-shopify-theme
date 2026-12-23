@@ -25,7 +25,7 @@ integration. It needs no GitHub Actions minutes, and the client needs no GitHub
 account: Yash connects it while logged in to the client store as a collaborator
 (collaborators don't use a staff seat).
 
-1. Log in to the client store (yweaax-md) as collaborator.
+1. Log in to the client store (fxv1x3-uj) as collaborator.
 2. Online Store > Themes > Add theme > **Connect from GitHub**. Sign in with
    Yash's GitHub, allow the Shopify app access to `moonarth-shopify-theme`.
 3. Pick repo `moonarth-shopify-theme`, branch **`main`**. A new theme is created.
@@ -61,7 +61,7 @@ so each store makes its own.
 3. In the new version, under **Access > Scopes**, add:
    `write_products, write_content, write_online_store_pages, write_online_store_navigation, write_publications, write_files, write_inventory`
    (write scopes include read). Click **Release**.
-4. **Home** of the app > **Install app** > pick the store `yweaax-md` > Install.
+4. **Home** of the app > **Install app** > pick the store `fxv1x3-uj` > Install.
 5. **Settings** of the app: copy the **Client ID** and **Secret**, and send both
    to Yash privately (not by email in plain text if avoidable). Or add Yash as a
    staff member with the **App developer** role, and Yash copies them.
@@ -77,7 +77,7 @@ Same as above on the dev store, with these scopes:
 | `SHOPIFY_DEV_STORE` | the dev store's `xxxx.myshopify.com` |
 | `SHOPIFY_DEV_API_CLIENT_ID` | dev store app's Client ID |
 | `SHOPIFY_DEV_API_CLIENT_SECRET` | dev store app's Secret |
-| `SHOPIFY_CLIENT_STORE` | already set for the theme deploy (`yweaax-md.myshopify.com`) |
+| `SHOPIFY_CLIENT_STORE` | already set for the theme deploy (`fxv1x3-uj.myshopify.com`) |
 | `SHOPIFY_CLIENT_API_CLIENT_ID` | client store app's Client ID |
 | `SHOPIFY_CLIENT_API_CLIENT_SECRET` | client store app's Secret |
 
@@ -104,6 +104,12 @@ What it copies, and what it doesn't:
 Page and collection handles must match the ones on the dev store, because the
 theme links to them (for example `/pages/faq`, `/collections/engagement-rings`).
 The script keeps the handles, so this holds as long as you don't rename them.
+
+## Product addresses differ between the stores
+Client store products have no `moonarth-` prefix in their handle (for example
+`oval-pave-engagement-ring`), while the dev store still uses
+`moonarth-oval-pave-engagement-ring`. So `templates/index.json` lists different
+featured rings on `main` and `dev`. Keep each branch's own list when merging.
 
 ## Releasing a new version
 

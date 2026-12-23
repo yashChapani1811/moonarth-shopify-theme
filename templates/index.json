@@ -163,11 +163,11 @@
       "settings": {
         "collection": "all",
         "products": [
-          "moonarth-oval-solitaire-with-bold-band",
-          "moonarth-emerald-cut-hidden-halo-solitaire-ring",
-          "moonarth-oval-bezel-solitaire-engagement-ring",
-          "moonarth-oval-pave-engagement-ring",
-          "moonarth-oval-and-emerald-two-stone-ring"
+          "oval-solitaire-with-bold-band",
+          "emerald-cut-hidden-halo-solitaire-ring",
+          "oval-bezel-solitaire-engagement-ring",
+          "oval-pave-engagement-ring",
+          "oval-and-emerald-two-stone-ring"
         ],
         "lead": true,
         "limit": 5,
