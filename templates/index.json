@@ -268,36 +268,38 @@
         "g1": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Screenshot_2025-04-28_at_1.57.34_PM_700x700_42a67b7b-2605-471a-94e5-d7e0aafa42e0.webp"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-1.jpg"
           }
         },
         "g2": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Cullen_Jewellery_London_549_retouched_high_res_700x700_144a974d-e334-4ab8-aecd-c540efead54e.webp"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-2.jpg"
           }
         },
         "g3": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/East-West-Campaign-Talent-Photography-2nd-Priority-2-4x5_700x700_8cacdfdf-a485-4fa8-9bbc-8ef47ffc0869.jpg"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-3.jpg"
           }
         },
         "g4": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Product_Only_Holiday_P2_13_2x3_1773620769297_800x800_e41b9c6b-f8b0-4176-a610-987f6cbc0e4d.webp"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-4.jpg"
           }
         },
         "g5": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Screenshot_2025-04-28_at_1.57.34_PM_700x700_42a67b7b-2605-471a-94e5-d7e0aafa42e0.webp"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-5.jpg"
           }
         },
         "g6": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-6.jpg"
+          }
         }
       },
       "block_order": [
