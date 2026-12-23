@@ -1,16 +1,16 @@
-<section class="mn mn-section mn-gallery" style="padding-top: 0;">
+<section class="mn mn-section mn-gallery">
   <div class="mn-wrap">
-    <div class="mn-head mn-center" style="margin-bottom: 3.2rem;">
+    <div class="mn-head mn-center">
       <h2 class="mn-title">{{ section.settings.heading }}</h2>
       {%- if section.settings.handle != blank -%}
-        <a href="{{ section.settings.handle_link | default: '#' }}" style="display:inline-block;margin-top:1rem;font-size:1.4rem;letter-spacing:.1em;color:var(--mn-wine);">{{ section.settings.handle }}</a>
+        <a href="{{ section.settings.handle_link | default: '#' }}" class="mn-gallery__handle">{{ section.settings.handle }}</a>
       {%- endif -%}
     </div>
     <div class="mn-row mn-gallery__row" style="--mn-cols: {{ section.blocks.size | at_least: 1 | at_most: 6 }}; --mn-mobile-w: 44%; gap: 1.2rem;">
       {%- for block in section.blocks -%}
         <div class="mn-media mn-ratio-11 {% if block.settings.image == blank %}{% cycle 'mn-ph', 'mn-velvet' %}{% endif %}" {{ block.shopify_attributes }}>
           {%- if block.settings.image != blank -%}
-            {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 20vw, 44vw', widths: '300, 600' }}
+            {{ block.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 23vw, 50vw', widths: '300, 600, 1000' }}
           {%- else -%}
             {% render 'mn-ring-placeholder', size: 56 %}
           {%- endif -%}

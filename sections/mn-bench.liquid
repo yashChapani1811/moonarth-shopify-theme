@@ -1,0 +1,40 @@
+{%- comment -%} One ring followed from first sketch to finished box, in photographs. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="mn mn-bench">
+  <div class="mn-wrap">
+    <div class="mn-bench__head">
+      <h2 class="mn-title">{{ s.heading }}</h2>
+      <div>
+        {%- if s.text != blank -%}<p class="mn-text">{{ s.text }}</p>{%- endif -%}
+        {%- if s.button_label != blank -%}<a class="mn-btn mn-btn--wine" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label }}</a>{%- endif -%}
+      </div>
+    </div>
+    <ol class="mn-bench__row" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <div class="mn-media">{%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 1122 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 25vw, 70vw', widths: '400, 600, 900, 1122', alt: block.settings.image.alt }}{%- endif -%}</div>
+          <p>{{ block.settings.caption }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Dazzluxe idea to ring",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your Vision, Our Craft" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    { "type": "photo", "name": "Photo", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Photo" },
+      { "type": "text", "id": "caption", "label": "Caption" }
+    ] }
+  ],
+  "presets": [{ "name": "Dazzluxe idea to ring" }]
+}
+{% endschema %}

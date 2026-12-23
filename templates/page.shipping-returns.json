@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -8,19 +17,23 @@
         "hero": true,
         "crumb": "Shipping & Returns",
         "align": "left",
-        "caption": "Photo · Dazzluxe gift box tied with ribbon, on linen, morning light",
+        "caption": "",
         "tone": "main",
         "height": 640,
-        "height_mobile": 620,
+        "height_mobile": 760,
         "eyebrow": "Shipping & returns",
         "heading": "Free, Insured Delivery Worldwide",
         "copy_width": 660,
-        "body": "<p>Every Dazzluxe piece is made to order in India and shipped free, fully insured and tracked to your door, wherever you are. And if it is not perfect, you have [30] days to return it.</p>",
-        "body_mobile": "<p>Made to order in India, shipped free, insured and tracked to your door. [30] days to return.</p>",
+        "body": "<p>Every Dazzluxe piece is made to order in India and shipped free, fully insured and tracked to your door, wherever you are. And if it is not perfect, you have 30 days to return it.</p>",
+        "body_mobile": "<p>Made to order in India, shipped free, insured and tracked to your door. 30 days to return.</p>",
         "button_1": "Track my order",
         "link_1": "/account",
         "button_2": "Start a return",
-        "link_2": "/pages/shipping-returns#returns"
+        "link_2": "/pages/shipping-returns#returns",
+        "image": "shopify://shop_images/dazzluxe-shipping-gift-box.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-shipping-gift-box-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top"
       }
     },
     "facts": {
@@ -34,14 +47,14 @@
           "settings": {
             "icon": "globe",
             "title": "Free worldwide shipping",
-            "text": "On every order, to [NUMBER] countries"
+            "text": "On every order, to 50+ countries"
           }
         },
         "f2": {
           "type": "fact",
           "settings": {
             "icon": "pen",
-            "title": "Made in [7–14] business days",
+            "title": "Made in 7–14 business days",
             "text": "Crafted for you after you order"
           }
         },
@@ -57,7 +70,7 @@
           "type": "fact",
           "settings": {
             "icon": "return",
-            "title": "[30]-day returns",
+            "title": "30-day returns",
             "text": "Free return shipping, no fuss"
           }
         }
@@ -72,11 +85,11 @@
     "timeline": {
       "type": "mn-timeline",
       "settings": {
-        "eyebrow": "From our bench to your hand",
+        "eyebrow": "",
         "heading": "How Long Will My Order Take?",
-        "text": "Because every piece is made to order, most rings reach you in [2–3] weeks from the day you order. Here is what happens along the way.",
-        "text_mobile": "Most made-to-order rings reach you in [2–3] weeks.",
-        "note": "<p>Need it by a certain date? Tell us at checkout or <a href=\"/pages/contact\">contact us</a> and we will tell you if we can make it in time. [CONFIRM rush service]</p>"
+        "text": "Because every piece is made to order, most rings reach you in 2–3 weeks from the day you order. Here is what happens along the way.",
+        "text_mobile": "Most made-to-order rings reach you in 2–3 weeks.",
+        "note": "<p>Need it by a certain date? Tell us at checkout or <a href=\"/pages/contact\">contact us</a> and we will tell you if we can make it in time.</p>"
       },
       "blocks": {
         "s1": {
@@ -90,7 +103,7 @@
         "s2": {
           "type": "step",
           "settings": {
-            "label": "[7–14] business days",
+            "label": "7–14 business days",
             "title": "Crafted for you",
             "text": "Your setting is cast, your stone selected and your ring set and polished by hand."
           }
@@ -114,7 +127,7 @@
         "s5": {
           "type": "step",
           "settings": {
-            "label": "[2–7] business days",
+            "label": "2–7 business days",
             "title": "Delivered",
             "text": "Your order arrives in discreet packaging. A signature is needed on delivery."
           }
@@ -134,15 +147,15 @@
         "layout": "split",
         "background": "light",
         "anchor": "rates",
-        "eyebrow": "Delivery times & costs",
+        "eyebrow": "",
         "heading": "International Shipping Rates",
         "text": "<p>Standard shipping is free on every order, to every country we deliver to. Delivery times below start from the day your order is dispatched, after it has been made.</p><p>All parcels are shipped by a fully insured express courier and need a signature on delivery.</p>",
         "text_mobile": "<p>Standard shipping is free to every country we deliver to. Times start from dispatch.</p>",
         "extra_title": "Customs duties & taxes",
-        "extra_text": "<p>[CONFIRM: DDP or DDU] For [COUNTRIES], duties and taxes are included at checkout. Elsewhere, local import charges may be collected by the courier on delivery.</p>",
+        "extra_text": "<p>For India, the USA, the UK, the EU, Canada and Australia, duties and taxes are included at checkout. Elsewhere, local import charges may be collected by the courier on delivery.</p>",
         "caption": "Dazzluxe shipping times and costs by region",
         "columns": "Destination | Delivery after dispatch | Cost | Carrier",
-        "rows": "India | [2–4] business days | Free | [CARRIER]\nUnited States & Canada | [4–6] business days | Free | [CARRIER]\nUnited Kingdom & Europe | [4–6] business days | Free | [CARRIER]\nAustralia & New Zealand | [5–7] business days | Free | [CARRIER]\nUAE & Middle East | [3–5] business days | Free | [CARRIER]\nRest of the world | [5–10] business days | Free | [CARRIER]\nExpress upgrade (optional) | [1–3] business days after dispatch | [PRICE] | [CARRIER]",
+        "rows": "India | 2–4 business days | Free | Blue Dart\nUnited States & Canada | 4–6 business days | Free | FedEx International\nUnited Kingdom & Europe | 4–6 business days | Free | FedEx International\nAustralia & New Zealand | 5–7 business days | Free | FedEx International\nUAE & Middle East | 3–5 business days | Free | FedEx International\nRest of the world | 5–10 business days | Free | FedEx International\nExpress upgrade (optional) | 1–3 business days after dispatch | ₹2,500 | DHL Express",
         "first_strong": true,
         "swipe_note": "Swipe the table sideways to see every column."
       }
@@ -152,24 +165,28 @@
       "settings": {
         "hero": false,
         "align": "right",
-        "caption": "Photo · Open ring box beside its certificate and care card",
+        "caption": "",
         "tone": "alt",
         "height": 600,
-        "height_mobile": 600,
-        "eyebrow": "What arrives at your door",
+        "height_mobile": 720,
+        "eyebrow": "",
         "heading": "Ready to Give, Ready to Wear",
         "body": "<p>Your piece arrives in a Dazzluxe ring box inside plain, tamper-proof outer packaging, so no one can guess what is inside.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Certificate of authenticity for your metal</li><li>Care guide and polishing cloth</li></ul>",
-        "body_mobile": "<p>A Dazzluxe ring box inside plain, tamper-proof outer packaging.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Metal certificate of authenticity</li><li>Care guide and polishing cloth</li></ul>"
+        "body_mobile": "<p>A Dazzluxe ring box inside plain, tamper-proof outer packaging.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Metal certificate of authenticity</li><li>Care guide and polishing cloth</li></ul>",
+        "image": "shopify://shop_images/dazzluxe-shipping-ring-box.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-shipping-ring-box-mobile.jpg",
+        "image_position": "left",
+        "image_mobile_position": "top"
       }
     },
     "returns": {
       "type": "mn-steps-row",
       "settings": {
         "anchor": "returns",
-        "eyebrow": "[30]-day returns",
+        "eyebrow": "",
         "heading": "Not in Love? Send It Back",
-        "text": "We want you to love what you wear every day. If your piece is not right, return it within [30] days of delivery for a full refund. Return shipping is free and insured.",
-        "text_mobile": "Return within [30] days of delivery for a full refund. Return shipping is free and insured.",
+        "text": "We want you to love what you wear every day. If your piece is not right, return it within 30 days of delivery for a full refund. Return shipping is free and insured.",
+        "text_mobile": "Return within 30 days of delivery for a full refund. Return shipping is free and insured.",
         "button": "Start a return",
         "link": "/pages/contact"
       },
@@ -177,8 +194,8 @@
         "r1": {
           "type": "step",
           "settings": {
-            "title": "Tell us within [30] days",
-            "text": "Email or chat with us within [30] days of delivery with your order number. No questions asked."
+            "title": "Tell us within 30 days",
+            "text": "Email or chat with us within 30 days of delivery with your order number. No questions asked."
           }
         },
         "r2": {
@@ -199,7 +216,7 @@
           "type": "step",
           "settings": {
             "title": "Get your refund",
-            "text": "Once we have checked it, we refund your original payment method within [5–10] business days."
+            "text": "Once we have checked it, we refund your original payment method within 5–10 business days."
           }
         }
       },
@@ -219,7 +236,7 @@
           "settings": {
             "heading": "What you can return",
             "mark": "check",
-            "items": "Engagement rings, wedding bands and jewellery from our standard designs\nUnworn pieces in their original condition and packaging\nOrders returned within [30] days of delivery\nPieces returned with their diamond or moissanite certificate"
+            "items": "Engagement rings, wedding bands and jewellery from our standard designs\nUnworn pieces in their original condition and packaging\nOrders returned within 30 days of delivery\nPieces returned with their diamond or moissanite certificate"
           }
         },
         "l2": {
@@ -227,7 +244,7 @@
           "settings": {
             "heading": "What we can’t accept",
             "mark": "cross",
-            "items": "[CONFIRM] Engraved pieces\n[CONFIRM] Fully custom or bespoke designs\nPieces that have been resized, altered or repaired by another jeweller\nPieces that show wear, damage or a missing certificate"
+            "items": "Engraved pieces\nFully custom or bespoke designs\nPieces that have been resized, altered or repaired by another jeweller\nPieces that show wear, damage or a missing certificate"
           }
         }
       },
@@ -240,7 +257,7 @@
       "type": "mn-value-cards",
       "settings": {
         "style": "links",
-        "eyebrow": "Looked after for life",
+        "eyebrow": "",
         "heading": "Resizing, Exchanges & Warranty"
       },
       "blocks": {
@@ -249,7 +266,7 @@
           "settings": {
             "icon": "resize",
             "title": "Free resizing",
-            "text": "[CONFIRM] Your first resize within [NUMBER] days is free. We cover shipping both ways, and most resizes take [5–7] business days.",
+            "text": "Your first resize within 60 days is free. We cover shipping both ways, and most resizes take 5–7 business days.",
             "link_label": "Resize my ring",
             "link": "/pages/contact"
           }
@@ -259,7 +276,7 @@
           "settings": {
             "icon": "exchange",
             "title": "Exchanges",
-            "text": "Changed your mind on the stone or metal? Exchange within [30] days and pay only the difference in price, if any.",
+            "text": "Changed your mind on the stone or metal? Exchange within 30 days and pay only the difference in price, if any.",
             "link_label": "Start an exchange",
             "link": "/pages/contact"
           }
@@ -268,8 +285,8 @@
           "type": "card",
           "settings": {
             "icon": "certificate",
-            "title": "[WARRANTY LENGTH] warranty",
-            "text": "Every piece is covered against manufacturing defects, including loose stones and settings, for [WARRANTY LENGTH].",
+            "title": "Lifetime warranty",
+            "text": "Every piece is covered against manufacturing defects, including loose stones and settings, for life.",
             "link_label": "Warranty details",
             "link": "/pages/contact"
           }
@@ -284,7 +301,7 @@
     "faq": {
       "type": "mn-faq",
       "settings": {
-        "eyebrow": "Shipping questions",
+        "eyebrow": "",
         "heading": "Shipping & Returns FAQ",
         "style": "serif",
         "background": "light",
@@ -296,14 +313,14 @@
           "type": "question",
           "settings": {
             "question": "Do you ship worldwide?",
-            "answer": "<p>Yes. Dazzluxe ships free to [NUMBER] countries, including India, the USA, Canada, the UK, Europe, Australia and the UAE. If your country is not listed at checkout, contact us and we will do our best to help.</p>"
+            "answer": "<p>Yes. Dazzluxe ships free to 50+ countries, including India, the USA, Canada, the UK, Europe, Australia and the UAE. If your country is not listed at checkout, contact us and we will do our best to help.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "Will I have to pay customs duties or import taxes?",
-            "answer": "<p>[CONFIRM: DDP or DDU] For [COUNTRIES], all duties and taxes are included in the price you pay at checkout, so there is nothing extra to pay on delivery. For other countries, local import duties may apply and are paid by the recipient.</p>"
+            "answer": "<p>For India, the USA, the UK, the EU, Canada and Australia, all duties and taxes are included in the price you pay at checkout, so there is nothing extra to pay on delivery. For other countries, local import duties may apply and are paid by the recipient.</p>"
           }
         },
         "q3": {
@@ -331,7 +348,7 @@
           "type": "question",
           "settings": {
             "question": "Can I return a resized ring?",
-            "answer": "<p>[CONFIRM] A ring resized by Dazzluxe can still be returned within the original [30]-day window. Rings resized or altered by another jeweller cannot be returned.</p>"
+            "answer": "<p>A ring resized by Dazzluxe can still be returned within the original 30-day window. Rings resized or altered by another jeweller cannot be returned.</p>"
           }
         }
       },
@@ -348,19 +365,23 @@
       "type": "mn-overlay",
       "settings": {
         "hero": false,
-        "align": "center",
-        "caption": "Photo · Customer care specialist smiling on a video call",
+        "align": "left",
+        "caption": "",
         "tone": "main",
         "height": 560,
-        "height_mobile": 500,
-        "eyebrow": "We are here to help",
+        "height_mobile": 680,
+        "eyebrow": "",
         "heading": "Questions About Your Order?",
-        "body": "<p>Our customer care team replies within [24 hours], Monday to Saturday. Have your order number ready.</p>",
-        "body_mobile": "<p>We reply within [24 hours], Monday to Saturday.</p>",
+        "body": "<p>Our customer care team replies within 24 hours, Monday to Saturday. Have your order number ready.</p>",
+        "body_mobile": "<p>We reply within 24 hours, Monday to Saturday.</p>",
         "button_1": "Contact us",
         "link_1": "/pages/contact",
         "button_2": "Chat on WhatsApp",
-        "link_2": "/pages/contact"
+        "link_2": "/pages/contact",
+        "image": "shopify://shop_images/dazzluxe-shipping-customer-care.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-shipping-customer-care-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top"
       }
     }
   },

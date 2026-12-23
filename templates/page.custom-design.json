@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -6,10 +15,10 @@
         "hero": true,
         "crumb": "Custom Design",
         "align": "left",
-        "caption": "Photo \u00b7 Designer sketching a ring beside loose stones",
+        "caption": "",
         "tone": "main",
         "height": 720,
-        "height_mobile": 640,
+        "height_mobile": 780,
         "eyebrow": "Custom design",
         "heading": "Design the Ring Only You Could Imagine",
         "body": "<p>Share a sketch, a photo or just an idea. Our designers in India turn it into a one-of-a-kind ring in solid gold, set with lab-grown diamonds or moissanite, and ship it to you anywhere in the world.</p>",
@@ -17,16 +26,21 @@
         "button_1": "Start your design",
         "link_1": "/pages/custom-design#ContactForm",
         "button_2": "Book a consultation",
-        "link_2": "shopify://pages/contact"
+        "link_2": "shopify://pages/contact",
+        "image": "shopify://shop_images/dazzluxe-custom-design-banner.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-custom-design-banner-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top",
+        "copy_width": 580
       }
     },
     "process": {
       "type": "mn-process",
       "settings": {
-        "eyebrow": "How it works",
+        "eyebrow": "",
         "heading": "From Idea to Heirloom",
-        "note": "Fully custom designs usually take [CUSTOM LEAD TIME, e.g. 3\u20134 weeks] from approval to dispatch.",
-        "note_mobile": "Custom designs take [CUSTOM LEAD TIME] from approval.",
+        "note": "Fully custom designs usually take 4–6 weeks from approval to dispatch.",
+        "note_mobile": "Custom designs take 4–6 weeks from approval.",
         "anchor": "how-it-works"
       },
       "blocks": {
@@ -35,8 +49,9 @@
           "settings": {
             "title": "Share your idea",
             "text": "Send us a sketch, a photo you love or a few words about the ring you picture. Add your budget and stone preference.",
-            "image_label": "Photo \u00b7 Sketches and inspiration photos on a desk",
-            "text_mobile": "Send a sketch, photo or a few words, with your budget."
+            "image_label": "",
+            "text_mobile": "Send a sketch, photo or a few words, with your budget.",
+            "image": "shopify://shop_images/dazzluxe-custom-step-1-idea.jpg"
           }
         },
         "p2": {
@@ -44,8 +59,9 @@
           "settings": {
             "title": "See it in 3D",
             "text": "Our designers build a precise 3D model and send you renders from every angle. Ask for as many changes as you need.",
-            "image_label": "Photo \u00b7 3D render of a ring on screen",
-            "text_mobile": "We send 3D renders and refine them with you."
+            "image_label": "",
+            "text_mobile": "We send 3D renders and refine them with you.",
+            "image": "shopify://shop_images/dazzluxe-custom-step-2-3d.jpg"
           }
         },
         "p3": {
@@ -53,8 +69,9 @@
           "settings": {
             "title": "Approve & we make it",
             "text": "Once you approve, your ring is cast in solid gold, your stone is hand-picked, and a master setter finishes it by hand.",
-            "image_label": "Photo \u00b7 Goldsmith at the bench",
-            "text_mobile": "Approve, and we cast, set and polish it by hand."
+            "image_label": "",
+            "text_mobile": "Approve, and we cast, set and polish it by hand.",
+            "image": "shopify://shop_images/dazzluxe-custom-step-3-setting.jpg"
           }
         },
         "p4": {
@@ -62,8 +79,9 @@
           "settings": {
             "title": "Delivered to you",
             "text": "Your ring is checked, certified and shipped insured to your door, anywhere in the world.",
-            "image_label": "Photo \u00b7 Ring box being wrapped",
-            "text_mobile": "Certified and shipped insured, worldwide."
+            "image_label": "",
+            "text_mobile": "Certified and shipped insured, worldwide.",
+            "image": "shopify://shop_images/dazzluxe-custom-step-4-delivery.jpg"
           }
         }
       },
@@ -77,7 +95,7 @@
     "values": {
       "type": "mn-value-cards",
       "settings": {
-        "eyebrow": "Why design with us",
+        "eyebrow": "",
         "heading": "Made Only for You",
         "text": "A custom ring should feel personal at every step, not only when it arrives."
       },
@@ -139,7 +157,7 @@
     "faq": {
       "type": "mn-faq",
       "settings": {
-        "eyebrow": "Custom questions",
+        "eyebrow": "",
         "heading": "Custom Design FAQ",
         "style": "serif",
         "background": "ivory",
@@ -154,14 +172,14 @@
           "type": "question",
           "settings": {
             "question": "How much does a custom ring cost?",
-            "answer": "<p>It depends on the metal, the stone and the detail of the design. Custom rings start from [STARTING PRICE]. We share a full quote with your first 3D renders, before you pay anything.</p>"
+            "answer": "<p>It depends on the metal, the stone and the detail of the design. Custom rings start from ₹45,000. We share a full quote with your first 3D renders, before you pay anything.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "How long does it take?",
-            "answer": "<p>Most custom designs are ready to ship [CUSTOM LEAD TIME, e.g. 3\u20134 weeks] after you approve the final 3D design.</p>"
+            "answer": "<p>Most custom designs are ready to ship 4–6 weeks after you approve the final 3D design.</p>"
           }
         },
         "q3": {
@@ -190,12 +208,12 @@
       "type": "mn-overlay",
       "settings": {
         "hero": false,
-        "align": "center",
-        "caption": "Photo \u00b7 Finished custom ring in its box",
+        "align": "left",
+        "caption": "",
         "tone": "alt",
         "height": 600,
-        "height_mobile": 540,
-        "eyebrow": "Prefer to talk it through?",
+        "height_mobile": 740,
+        "eyebrow": "",
         "heading": "Book a Free Design Consultation",
         "heading_size": "56",
         "body": "<p>Meet our designers by video call. Bring your ideas and we'll sketch them with you, with no pressure to buy.</p>",
@@ -203,7 +221,11 @@
         "button_1": "Book a consultation",
         "link_1": "shopify://pages/contact",
         "button_2": "Shop engagement rings",
-        "link_2": "shopify://collections/engagement-rings"
+        "link_2": "shopify://collections/all",
+        "image": "shopify://shop_images/dazzluxe-custom-consultation.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-custom-consultation-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top"
       }
     }
   },

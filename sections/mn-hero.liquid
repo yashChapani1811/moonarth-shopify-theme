@@ -6,6 +6,41 @@
   endif
   assign overlay = s.overlay_opacity | divided_by: 100.0
 -%}
+{%- if s.layout == 'collage' -%}
+<section class="mn mn-hero--collage">
+  <div class="mn-hero__copy">
+    <h1 class="mn-hero__title">{{ s.heading }}</h1>
+    {%- if s.subheading != blank -%}<p class="mn-hero__sub">{{ s.subheading }}</p>{%- endif -%}
+    <div class="mn-btns">
+      {%- if s.button_1_label != blank -%}<a class="mn-btn mn-btn--wine" href="{{ s.button_1_link | default: routes.all_products_collection_url }}">{{ s.button_1_label }}</a>{%- endif -%}
+      {%- if s.button_2_label != blank -%}<a class="mn-hero__link" href="{{ s.button_2_link | default: routes.all_products_collection_url }}">{{ s.button_2_label }}</a>{%- endif -%}
+    </div>
+  </div>
+  <div class="mn-hero__photo">
+    {%- if s.image != blank -%}{{ s.image | image_url: width: 1254 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 56vw, 100vw', widths: '600, 900, 1254', alt: s.image.alt }}{%- endif -%}
+  </div>
+  {%- if s.image_2 != blank -%}<div class="mn-hero__inset">{{ s.image_2 | image_url: width: 800 | image_tag: loading: 'eager', sizes: '(min-width: 990px) 20vw, 40vw', widths: '300, 500, 800', alt: s.image_2.alt }}</div>{%- endif -%}
+</section>
+{%- elsif s.layout == 'split' -%}
+<section class="mn mn-hero--split">
+  <div class="mn-hero__copy">
+    {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+    <h1 class="mn-hero__title">{{ s.heading }}</h1>
+    {%- if s.subheading != blank -%}<p class="mn-hero__sub">{{ s.subheading }}</p>{%- endif -%}
+    <div class="mn-btns">
+      {%- if s.button_1_label != blank -%}<a class="mn-btn mn-btn--cream" href="{{ s.button_1_link | default: routes.all_products_collection_url }}">{{ s.button_1_label }}</a>{%- endif -%}
+      {%- if s.button_2_label != blank -%}<a class="mn-btn mn-btn--ghost" href="{{ s.button_2_link | default: routes.all_products_collection_url }}">{{ s.button_2_label }}</a>{%- endif -%}
+    </div>
+  </div>
+  <div class="mn-hero__photo mn-ph">
+    {%- if s.image != blank -%}
+      {{ s.image | image_url: width: 2000 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1600, 2000', alt: s.image.alt }}
+    {%- else -%}
+      {% render 'mn-ring-placeholder', size: 120 %}
+    {%- endif -%}
+  </div>
+</section>
+{%- else -%}
 <section class="mn mn-velvet mn-hero mn-hero--{{ s.height }}{% if has_video and s.image != blank and s.mobile_image_only %} mn-hero--img-mobile{% endif %}" id="mn-hero-{{ section.id }}" style="--mn-overlay: {{ overlay }};">
   <div class="mn-hero__bg" aria-hidden="true">
     {%- if s.video != blank -%}
@@ -64,11 +99,14 @@
     </script>
   {%- endif -%}
 </section>
+{%- endif -%}
 {% schema %}
 {
   "name": "Dazzluxe hero",
   "class": "section-mn-hero",
   "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [ { "value": "collage", "label": "Large photo with a small second photo" }, { "value": "split", "label": "Text left, photo right" }, { "value": "full", "label": "Photo or video behind text" } ] },
+    { "type": "image_picker", "id": "image_2", "label": "Small second photo", "info": "Used by the layout with two photos" },
     { "type": "header", "content": "Background" },
     { "type": "video", "id": "video", "label": "Background video", "info": "Upload an MP4 to Shopify. It plays muted on a loop behind the text." },
     { "type": "url", "id": "video_url", "label": "Or video file link (MP4)", "info": "Used only when no video is picked above" },

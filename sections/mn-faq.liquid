@@ -1,10 +1,16 @@
 {%- assign s = section.settings -%}
-{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
-{%- if s.style == 'sans' or s.eyebrow != blank or s.background == 'light' -%}{{ 'mn-pages.css' | asset_url | stylesheet_tag }}{%- endif -%}
-<section class="mn mn-section mn-faq{% if s.style == 'sans' %} mn-faq--sans{% endif %}{% if s.eyebrow != blank %} mn-faq--eyebrow{% endif %}{% if s.background == 'light' %} mn-faq--light{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
-  <div class="mn-wrap mn-faq__wrap">
-    {%- if s.eyebrow != blank -%}<span class="mn-eyebrow mn-faq__eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
-    <h2 class="mn-title mn-center mn-faq__title">{%- if s.heading_mobile != blank -%}<span class="mn-hide-mobile">{{ s.heading }}</span><span class="mn-show-mobile">{{ s.heading_mobile }}</span>{%- else -%}{{ s.heading }}{%- endif -%}</h2>
+<section class="mn mn-section mn-faq{% if s.style == 'sans' %} mn-faq--sans{% endif %}{% if s.background == 'light' %} mn-faq--light{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
+  <div class="mn-wrap mn-faq__wrap mn-faq__grid">
+    <div class="mn-faq__head">
+      {%- if s.eyebrow != blank -%}<span class="mn-eyebrow mn-faq__eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="mn-title mn-faq__title">{%- if s.heading_mobile != blank -%}<span class="mn-hide-mobile">{{ s.heading }}</span><span class="mn-show-mobile">{{ s.heading_mobile }}</span>{%- else -%}{{ s.heading }}{%- endif -%}</h2>
+      {%- if s.footer_text != blank or s.footer_link_label != blank -%}
+        <p class="mn-faq__foot">{{ s.footer_text }} {% if s.footer_link_label != blank %}<a href="{{ s.footer_link | default: '#' }}">{{ s.footer_link_label }}</a>{% endif %}</p>
+      {%- endif -%}
+      {%- if s.button_label != blank -%}
+        <div class="mn-faq__more"><a class="mn-btn mn-btn--line" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a></div>
+      {%- endif -%}
+    </div>
     <div class="mn-faq__list">
       {%- for block in section.blocks -%}
         <details class="mn-faq__item" {{ block.shopify_attributes }}>
@@ -13,12 +19,6 @@
         </details>
       {%- endfor -%}
     </div>
-    {%- if s.footer_text != blank or s.footer_link_label != blank -%}
-      <p class="mn-faq__foot">{{ s.footer_text }} {% if s.footer_link_label != blank %}<a href="{{ s.footer_link | default: '#' }}">{{ s.footer_link_label }}</a>{% endif %}</p>
-    {%- endif -%}
-    {%- if s.button_label != blank -%}
-      <div class="mn-center mn-faq__more mn-hide-mobile"><a class="mn-btn mn-btn--wine" href="{{ s.button_link | default: '#' }}">{{ s.button_label }}</a></div>
-    {%- endif -%}
   </div>
 </section>
 {%- if s.faq_schema and section.blocks.size > 0 -%}

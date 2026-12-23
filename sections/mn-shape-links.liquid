@@ -1,6 +1,6 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
-<section class="mnp mnp-shapes-sec{% if s.border_top %} mnp-border-t{% endif %}">
+
+<section class="mnp mnp-shapes-sec{% if s.soft %} mnp-shapes-sec--soft mnp-bg-light{% endif %}{% if s.counts %} mnp-shapes-sec--big{% endif %}">
   <div class="mnp-wrap">
     <div class="mnp-head--split">
       <div>{%- render 'mn-sec-head', s: s -%}</div>
@@ -16,9 +16,24 @@
             assign url = base | append: '/' | append: tag
           endif
         -%}
+        {%- liquid
+          assign n = 0
+          assign want = block.settings.tag | default: block.settings.shape | handleize
+          if s.counts and collections.all.products_count <= 50
+            for p in collections.all.products limit: 50
+              for t in p.tags
+                assign th = t | handleize
+                if th == want
+                  assign n = n | plus: 1
+                endif
+              endfor
+            endfor
+          endif
+        -%}
         <a class="mnp-shape" href="{{ url }}" {{ block.shopify_attributes }}>
-          {%- render 'mn-shape-icon', shape: block.settings.shape, size: 52 -%}
+          {%- render 'mn-shape-icon', shape: block.settings.shape, size: 120 -%}
           <span class="mnp-shape__n">{{ block.settings.label | default: block.settings.shape }}</span>
+          {%- if n > 0 -%}<span class="mnp-shape__count">{{ n }} {% if n == 1 %}ring{% else %}rings{% endif %}</span>{%- endif -%}
           {%- if block.settings.note != blank -%}<span class="mnp-shape__note">{{ block.settings.note }}</span>{%- endif -%}
         </a>
       {%- endfor -%}
@@ -36,7 +51,9 @@
     { "type": "text", "id": "link_label", "label": "Link label", "default": "View all engagement rings" },
     { "type": "url", "id": "link", "label": "Link" },
     { "type": "text", "id": "base_url", "label": "Collection path for shape links", "default": "/collections/engagement-rings", "info": "Each shape opens this collection filtered by its tag" },
-    { "type": "checkbox", "id": "border_top", "label": "Line above section", "default": false }
+    { "type": "checkbox", "id": "border_top", "label": "Line above section", "default": false },
+    { "type": "checkbox", "id": "counts", "label": "Show how many rings", "default": false },
+    { "type": "checkbox", "id": "soft", "label": "Cream background", "default": false }
   ],
   "blocks": [
     { "type": "shape", "name": "Shape", "settings": [

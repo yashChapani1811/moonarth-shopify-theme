@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
@@ -10,16 +19,74 @@
     "form": {
       "type": "contact-form",
       "settings": {
-        "heading": "",
-        "heading_size": "h1",
+        "heading": "Send Us a Message",
+        "heading_size": "h2",
         "color_scheme": "scheme-1",
         "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "cards": {
+      "type": "mn-contact-cards",
+      "settings": {
+        "eyebrow": "",
+        "heading": "Talk to a Jewellery Specialist",
+        "text": "Real people, not bots. Reach us however suits you and we will help you choose, size and care for your ring.",
+        "text_mobile": "Real people, not bots. Reach us however suits you."
+      },
+      "blocks": {
+        "k1": {
+          "type": "card",
+          "settings": {
+            "icon": "chat-lines",
+            "title": "Live chat",
+            "text": "Chat with a jewellery specialist, Monday to Saturday, 10 AM–7 PM IST.",
+            "link_label": "Start a chat",
+            "link": "/pages/contact"
+          }
+        },
+        "k2": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email us",
+            "text": "hello@dazzluxe.com · We reply within 24 hours.",
+            "link_label": "Send an email",
+            "link": "/pages/contact"
+          }
+        },
+        "k3": {
+          "type": "card",
+          "settings": {
+            "icon": "whatsapp",
+            "title": "WhatsApp",
+            "text": "+91 98250 41827 · Photos and videos welcome.",
+            "link_label": "Message us",
+            "link": "/pages/contact"
+          }
+        },
+        "k4": {
+          "type": "card",
+          "settings": {
+            "icon": "video",
+            "title": "Virtual consultation",
+            "text": "See rings live on video with a specialist.",
+            "link_label": "Book a time",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "k1",
+        "k2",
+        "k3",
+        "k4"
+      ]
     }
   },
   "order": [
     "main",
-    "form"
+    "form",
+    "cards"
   ]
 }

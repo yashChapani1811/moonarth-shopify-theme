@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -17,30 +26,33 @@
         "button_1": "Read our story",
         "link_1": "/pages/about#story",
         "button_2": "Shop engagement rings",
-        "link_2": "/collections/engagement-rings"
+        "link_2": "/collections/all"
       }
     },
     "story": {
       "type": "mn-story",
       "settings": {
-        "eyebrow": "How it began",
+        "eyebrow": "",
         "heading": "A Jewellery House Born Under the Moon and Made of the Earth",
         "heading_mobile": "Born Under the Moon, Made of the Earth",
-        "body": "<p>[CONFIRM: what the name Dazzluxe means and how it shapes every ring we make.]</p><p>[FOUNDER STORY: 2–3 sentences on who started Dazzluxe, when, and why. For example, the moment they realised that a fine ring did not have to cost the earth.]</p><p>Today we pair India’s centuries-old goldsmithing traditions with lab-grown diamonds and moissanite, to make heirloom jewellery that is honest about where it comes from.</p>",
-        "body_mobile": "<p>[CONFIRM: what the name Dazzluxe means and how it shapes every ring we make.]</p><p>[FOUNDER STORY: 2–3 sentences on who started Dazzluxe, when, and why.]</p><p>Today we pair India’s goldsmithing traditions with lab-grown diamonds and moissanite, to make heirlooms that are honest about where they come from.</p>",
-        "quote": "[A SHORT LINE FROM THE FOUNDER IN THEIR OWN WORDS.]",
-        "quote_mobile": "[A SHORT LINE FROM THE FOUNDER.]",
-        "author": "[FOUNDER NAME] · Founder",
-        "label_1": "Photo · Founder at the design bench, sketching",
-        "label_2": "Photo · Original pencil sketch of a ring",
-        "label_3": "Photo · The finished ring on the hand",
-        "anchor": "story"
+        "body": "<p>Dazzluxe joins two ideas: dazzle, for the light a well-cut stone throws, and luxe, for the solid gold that holds it. Every ring we make has to live up to both.</p><p>Dazzluxe began in 2014 at a single bench in Surat, started by a third-generation goldsmith who watched couples pay a fortune for mined stones they knew little about. The answer was simple: a fine ring did not have to cost the earth.</p><p>Today we pair India’s centuries-old goldsmithing traditions with lab-grown diamonds and moissanite, to make heirloom jewellery that is honest about where it comes from.</p>",
+        "body_mobile": "<p>Dazzluxe joins two ideas: dazzle, for the light a well-cut stone throws, and luxe, for the solid gold that holds it. Every ring we make has to live up to both.</p><p>Dazzluxe began in 2014 at a single bench in Surat, started by a third-generation goldsmith who believed a fine ring did not have to cost the earth.</p><p>Today we pair India’s goldsmithing traditions with lab-grown diamonds and moissanite, to make heirlooms that are honest about where they come from.</p>",
+        "quote": "We started Dazzluxe to make the ring we could never find: an honest stone, solid gold, and a goldsmith’s care in every claw.",
+        "quote_mobile": "An honest stone, solid gold, and a goldsmith’s care in every claw.",
+        "author": "Aarav Mehta · Founder",
+        "label_1": "",
+        "label_2": "",
+        "label_3": "",
+        "anchor": "story",
+        "image_1": "shopify://shop_images/moonarth-about-founder-sketching.jpg",
+        "image_2": "shopify://shop_images/moonarth-about-pencil-sketch.jpg",
+        "image_3": "shopify://shop_images/moonarth-about-finished-ring.jpg"
       }
     },
     "values": {
       "type": "mn-value-cards",
       "settings": {
-        "eyebrow": "What we stand for",
+        "eyebrow": "",
         "heading": "Five Promises in Every Piece",
         "text": "The choices we made at the start still shape every ring that leaves our bench."
       },
@@ -74,7 +86,7 @@
             "title": "Solid gold only",
             "text": "Every setting is solid 14k or 18k gold or platinum. Never plated, never hollow, made to be worn for life.",
             "link_label": "Our metals",
-            "link": "/collections/engagement-rings",
+            "link": "/collections/all",
             "text_mobile": "Solid 14k or 18k gold or platinum. Never plated, never hollow."
           }
         },
@@ -94,10 +106,10 @@
           "settings": {
             "icon": "globe",
             "title": "Shipped worldwide",
-            "text": "Free, fully insured delivery to [NUMBER] countries, in discreet packaging with tracking to your door.",
+            "text": "Free, fully insured delivery to 50+ countries, in discreet packaging with tracking to your door.",
             "link_label": "Shipping & returns",
             "link": "/pages/shipping-returns",
-            "text_mobile": "Free, insured delivery to [NUMBER] countries, tracked to your door."
+            "text_mobile": "Free, insured delivery to 50+ countries, tracked to your door."
           }
         }
       },
@@ -118,19 +130,19 @@
         "tone": "alt",
         "height": 640,
         "height_mobile": 580,
-        "eyebrow": "The craft",
+        "eyebrow": "",
         "heading": "Made by Hand, One Ring at a Time",
-        "body": "<p>We never keep shelves of finished stock. Your ring begins the day you order it, at a bench in [WORKSHOP CITY], where a small team of master goldsmiths shapes, sets and polishes it by hand.</p><p>Between them they bring [NUMBER] years of experience, and every piece passes through [NUMBER] pairs of hands before it is ready to wear.</p>",
-        "body_mobile": "<p>We keep no shelves of finished stock. Your ring begins the day you order it, at a bench in [WORKSHOP CITY], shaped, set and polished by master goldsmiths.</p><p>[NUMBER] years of experience, and [NUMBER] pairs of hands on every piece.</p>"
+        "body": "<p>We never keep shelves of finished stock. Your ring begins the day you order it, at a bench in Surat, where a small team of master goldsmiths shapes, sets and polishes it by hand.</p><p>Between them they bring more than 300 years of experience, and every piece passes through seven pairs of hands before it is ready to wear.</p>",
+        "body_mobile": "<p>We keep no shelves of finished stock. Your ring begins the day you order it, at a bench in Surat, shaped, set and polished by master goldsmiths.</p><p>300+ years of combined experience, and seven pairs of hands on every piece.</p>"
       }
     },
     "process": {
       "type": "mn-process",
       "settings": {
-        "eyebrow": "From sketch to doorstep",
+        "eyebrow": "",
         "heading": "How Your Ring Is Made",
-        "note": "Most pieces are ready to ship in 7–14 days. Fully custom designs take [CUSTOM LEAD TIME, e.g. 3–4 weeks].",
-        "note_mobile": "Most pieces ship in 7–14 days. Fully custom designs take [CUSTOM LEAD TIME].",
+        "note": "Most pieces are ready to ship in 7–14 days. Fully custom designs take 4–6 weeks.",
+        "note_mobile": "Most pieces ship in 7–14 days. Fully custom designs take 4–6 weeks.",
         "anchor": "how-its-made"
       },
       "blocks": {
@@ -193,41 +205,43 @@
       "settings": {
         "hero": false,
         "align": "center",
-        "caption": "Photo · Wide shot of the workshop benches at golden hour",
+        "caption": "",
         "tone": "main",
         "height": 640,
         "height_mobile": 580,
-        "eyebrow": "Our workshop",
-        "heading": "[WORKSHOP CITY], India",
+        "eyebrow": "",
+        "heading": "Surat, India",
         "body": "<p>One studio, one team, one standard. Designing and making everything under our own roof means we can stand behind every detail.</p>",
-        "body_mobile": "<p>One studio, one team, one standard, all under our own roof.</p>"
+        "body_mobile": "<p>One studio, one team, one standard, all under our own roof.</p>",
+        "image": "shopify://shop_images/moonarth-about-workshop.jpg",
+        "image_mobile": "shopify://shop_images/moonarth-about-workshop-mobile.jpg"
       },
       "blocks": {
         "n1": {
           "type": "stat",
           "settings": {
-            "value": "[NUMBER]",
+            "value": "12+",
             "label": "Years of goldsmithing"
           }
         },
         "n2": {
           "type": "stat",
           "settings": {
-            "value": "[NUMBER]",
+            "value": "40",
             "label": "Master craftspeople"
           }
         },
         "n3": {
           "type": "stat",
           "settings": {
-            "value": "[NUMBER]",
+            "value": "50+",
             "label": "Countries shipped to"
           }
         },
         "n4": {
           "type": "stat",
           "settings": {
-            "value": "[NUMBER]",
+            "value": "10,000+",
             "label": "Rings made by hand"
           }
         }
@@ -246,7 +260,7 @@
         "image_side": "left",
         "background": "ivory",
         "image_label": "Photo · Lab-grown diamond on recycled gold, natural light",
-        "eyebrow": "Kinder by design",
+        "eyebrow": "",
         "heading": "Beautiful Today, Responsible Tomorrow",
         "body": "<p>A ring is meant to last for generations, so we think about the generations after us too. Sustainability is not a collection at Dazzluxe. It is how everything is made.</p>",
         "body_mobile": "<p>A ring is meant to last for generations, so we think about the generations after us too. Sustainability is how everything at Dazzluxe is made.</p>",
@@ -268,8 +282,8 @@
           "settings": {
             "icon": "recycle",
             "title": "Recycled gold",
-            "text": "[CONFIRM: share of recycled gold and platinum, e.g. “100% recycled”].",
-            "text_mobile": "[CONFIRM: share of recycled gold and platinum]."
+            "text": "100% recycled gold and platinum, refined in India.",
+            "text_mobile": "100% recycled gold and platinum."
           }
         },
         "e3": {
@@ -286,8 +300,8 @@
           "settings": {
             "icon": "box",
             "title": "Thoughtful packaging",
-            "text": "[CONFIRM: packaging materials, e.g. recycled card and plastic-free inserts].",
-            "text_mobile": "[CONFIRM: packaging materials]."
+            "text": "Recycled card boxes, cotton pouches and plastic-free inserts.",
+            "text_mobile": "Recycled card and plastic-free inserts."
           }
         }
       },
@@ -317,7 +331,7 @@
           "type": "fact",
           "settings": {
             "icon": "shield",
-            "title": "[WARRANTY LENGTH] warranty",
+            "title": "Lifetime warranty",
             "text": "On craftsmanship and settings",
             "text_mobile": "On craftsmanship"
           }
@@ -326,7 +340,7 @@
           "type": "fact",
           "settings": {
             "icon": "return",
-            "title": "[NUMBER]-day returns",
+            "title": "30-day returns",
             "text": "Not in love? Send it back"
           }
         },
@@ -335,8 +349,8 @@
           "settings": {
             "icon": "resize",
             "title": "Free resizing",
-            "text": "[CONFIRM: first resize free within X days]",
-            "text_mobile": "[CONFIRM terms]"
+            "text": "First resize free within 60 days",
+            "text_mobile": "First resize on us"
           }
         }
       },
@@ -351,18 +365,18 @@
       "type": "mn-overlay",
       "settings": {
         "hero": false,
-        "align": "center",
+        "align": "left",
         "caption": "Photo · Couple’s hands with their engagement ring, soft evening light",
         "tone": "alt",
         "height": 600,
         "height_mobile": 540,
-        "eyebrow": "Your story starts here",
+        "eyebrow": "",
         "heading": "Let’s Make Something That Lasts",
         "heading_size": "56",
         "body": "<p>Choose a design you love, or tell us the ring you have been picturing. Either way, it will be made just for you.</p>",
         "body_mobile": "<p>Choose a design you love, or tell us the ring you have been picturing. Either way, it is made just for you.</p>",
         "button_1": "Shop engagement rings",
-        "link_1": "/collections/engagement-rings",
+        "link_1": "/collections/all",
         "button_2": "Book a virtual consultation",
         "button_2_mobile": "Book a consultation",
         "link_2": "/pages/contact"

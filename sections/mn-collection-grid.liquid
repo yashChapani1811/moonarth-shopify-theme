@@ -29,7 +29,7 @@
   assign why_blocks = section.blocks | where: 'type', 'why'
   assign promo_blocks = section.blocks | where: 'type', 'promo'
 -%}
-{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+
 <script src="{{ 'mn-collection.js' | asset_url }}" defer="defer"></script>
 
 <div class="mn mn-cgrid" data-mn-collection>
@@ -59,9 +59,10 @@
                 endfor
               endif
               if url == blank
-                assign handle = shape | handleize
+                assign handle = shape | append: ' cut' | handleize
                 assign url = collection.url | append: '/' | append: handle
-                if current_tags contains handle or current_tags contains shape
+                assign tag_name = shape | append: ' Cut'
+                if current_tags contains handle or current_tags contains tag_name
                   assign is_on = true
                   assign url = collection.url
                 endif

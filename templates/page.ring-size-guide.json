@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "hero": {
@@ -8,10 +17,11 @@
         "hero": true,
         "crumb": "Ring Size Guide",
         "align": "left",
-        "caption": "Photo \u00b7 Close-up of a hand trying on a solitaire, soft window light",
+        "caption": "",
         "tone": "main",
         "height": 640,
-        "height_mobile": 600,
+        "height_mobile": 700,
+        "copy_width": 540,
         "eyebrow": "Ring size guide",
         "heading": "How to Find Your Ring Size",
         "body": "<p>Measure your ring size at home in minutes with our printable ring sizer, a simple string method or a ring you already own. Then convert it with our US, UK, EU and Indian ring size chart.</p>",
@@ -19,14 +29,18 @@
         "button_1": "Download printable sizer",
         "link_1": "/pages/ring-size-guide#sizer",
         "button_2": "View size chart",
-        "link_2": "/pages/ring-size-guide#chart"
+        "link_2": "/pages/ring-size-guide#chart",
+        "image": "shopify://shop_images/dazzluxe-ring-size-try-on.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-ring-size-try-on-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top"
       }
     },
     "ways": {
       "type": "mn-value-cards",
       "settings": {
         "style": "links",
-        "eyebrow": "Three easy ways",
+        "eyebrow": "",
         "heading": "Measure Your Ring Size at Home",
         "text": "No jeweller needed. Pick the method that suits you best. Each one takes less than five minutes.",
         "text_mobile": "No jeweller needed. Each method takes less than five minutes."
@@ -57,7 +71,7 @@
           "settings": {
             "icon": "box",
             "title": "Order a free ring sizer",
-            "text": "[CONFIRM: offer] We post a reusable plastic ring sizer to you, free and anywhere in the world, so you can find your size at home.",
+            "text": "We post a reusable plastic ring sizer to you, free and anywhere in the world, so you can find your size at home.",
             "link_label": "Request a sizer",
             "link": "/pages/contact"
           }
@@ -78,25 +92,27 @@
         "m1": {
           "type": "method",
           "settings": {
-            "image_label": "Photo \u00b7 Paper strip wrapped around a ring finger, pen mark at the overlap",
+            "image_label": "",
             "eyebrow": "Method 1",
             "heading": "Measure Your Finger With Paper or String",
             "heading_mobile": "Measure With Paper or String",
             "intro": "The quickest way to measure your ring size with things you already have at home.",
-            "steps": "Cut a thin strip | Cut a strip of paper or a piece of non-stretchy string about 15 cm long and 5 mm wide.\nWrap the finger | Wrap it around the base of the finger the ring is for. It should sit snugly without pinching.\nMark the overlap | Mark the point where the end meets the strip with a fine pen.\nMeasure the length | Lay it flat and measure from the end to your mark in millimetres. This is your finger\u2019s circumference.\nMatch it to the chart | Find the nearest circumference in the chart below. If you fall between two sizes, choose the larger."
+            "steps": "Cut a thin strip | Cut a strip of paper or a piece of non-stretchy string about 15 cm long and 5 mm wide.\nWrap the finger | Wrap it around the base of the finger the ring is for. It should sit snugly without pinching.\nMark the overlap | Mark the point where the end meets the strip with a fine pen.\nMeasure the length | Lay it flat and measure from the end to your mark in millimetres. This is your finger’s circumference.\nMatch it to the chart | Find the nearest circumference in the chart below. If you fall between two sizes, choose the larger.",
+            "image": "shopify://shop_images/dazzluxe-ring-size-paper-strip.jpg"
           }
         },
         "m2": {
           "type": "method",
           "settings": {
-            "image_label": "Photo \u00b7 Ring laid on a ruler, measuring the inside diameter",
+            "image_label": "",
             "eyebrow": "Method 2",
             "heading": "Measure a Ring That Already Fits",
             "heading_mobile": "Measure a Ring That Fits",
             "intro": "The most accurate home method, and the best choice for a surprise proposal.",
             "steps": "Pick the right ring | Choose a ring that fits the same finger well. A ring from the other hand can differ by half a size.\nMeasure across the inside | Lay it on a ruler and measure straight across the inside edge, not including the metal.\nMatch the diameter | Find that diameter in the chart below to get your size in US, UK, EU and Indian sizing.",
             "note": "<p><strong>Planning a surprise?</strong> Press a ring she wears into a bar of soap or trace its inside edge on paper, then bring it to us on a video call and we will size it for you.</p>",
-            "note_mobile": "<p><strong>Planning a surprise?</strong> Press a ring she wears into a bar of soap or trace its inside edge, then show us on a video call.</p>"
+            "note_mobile": "<p><strong>Planning a surprise?</strong> Press a ring she wears into a bar of soap or trace its inside edge, then show us on a video call.</p>",
+            "image": "shopify://shop_images/dazzluxe-ring-size-ruler.jpg"
           }
         }
       },
@@ -111,7 +127,7 @@
         "layout": "stacked",
         "background": "none",
         "anchor": "chart",
-        "eyebrow": "Ring size chart",
+        "eyebrow": "",
         "heading": "International Ring Size Conversion Chart",
         "heading_mobile": "Ring Size Conversion Chart",
         "text": "<p>Convert your ring size between US and Canada, UK and Australia, EU (ISO) and Indian sizing. Diameter and circumference are measured on the inside of the ring.</p>",
@@ -120,10 +136,10 @@
         "button_link": "/pages/ring-size-guide#sizer",
         "caption": "International ring size conversion chart: US and Canada, UK and Australia, EU (ISO), India, inner diameter and inner circumference",
         "columns": "US / Canada | UK / Australia | EU / ISO | India | Diameter (mm) | Circumference (mm)",
-        "rows": "4 | H | 47 | 7 | 14.9 | 46.8\n4.5 | I | 48 | 8 | 15.3 | 48.0\n5 | J\u00bd | 49 | 9 | 15.7 | 49.3\n5.5 | K\u00bd | 51 | 11 | 16.1 | 50.6\n6 | L\u00bd | 52 | 12 | 16.5 | 51.9\n6.5 | M\u00bd | 53 | 13 | 16.9 | 53.1\n*7 | N\u00bd | 54 | 14 | 17.3 | 54.4\n7.5 | O\u00bd | 56 | 16 | 17.7 | 55.7\n8 | P\u00bd | 57 | 17 | 18.1 | 57.0\n8.5 | Q\u00bd | 58 | 18 | 18.5 | 58.3\n9 | R\u00bd | 60 | 20 | 18.9 | 59.5\n9.5 | S\u00bd | 61 | 21 | 19.4 | 60.8\n10 | T\u00bd | 62 | 22 | 19.8 | 62.1\n10.5 | U\u00bd | 63 | 23 | 20.2 | 63.4\n11 | V\u00bd | 65 | 25 | 20.6 | 64.6",
+        "rows": "4 | H | 47 | 7 | 14.9 | 46.8\n4.5 | I | 48 | 8 | 15.3 | 48.0\n5 | J½ | 49 | 9 | 15.7 | 49.3\n5.5 | K½ | 51 | 11 | 16.1 | 50.6\n6 | L½ | 52 | 12 | 16.5 | 51.9\n6.5 | M½ | 53 | 13 | 16.9 | 53.1\n*7 | N½ | 54 | 14 | 17.3 | 54.4\n7.5 | O½ | 56 | 16 | 17.7 | 55.7\n8 | P½ | 57 | 17 | 18.1 | 57.0\n8.5 | Q½ | 58 | 18 | 18.5 | 58.3\n9 | R½ | 60 | 20 | 18.9 | 59.5\n9.5 | S½ | 61 | 21 | 19.4 | 60.8\n10 | T½ | 62 | 22 | 19.8 | 62.1\n10.5 | U½ | 63 | 23 | 20.2 | 63.4\n11 | V½ | 65 | 25 | 20.6 | 64.6",
         "first_strong": true,
-        "note": "Highlighted: US 7, our most ordered engagement ring size. Need a size outside this chart? We make rings from US 3 to 13 on request. [CONFIRM size range and Indian sizes with the workshop]",
-        "note_mobile": "Highlighted: US 7, our most ordered size. [CONFIRM with workshop]",
+        "note": "Highlighted: US 7, our most ordered engagement ring size. Need a size outside this chart? We make rings from US 3 to 13 on request.",
+        "note_mobile": "Highlighted: US 7, our most ordered size.",
         "swipe_note": "Swipe the table sideways to see every column."
       }
     },
@@ -131,12 +147,12 @@
       "type": "mn-sizer",
       "settings": {
         "anchor": "sizer",
-        "eyebrow": "Free download",
+        "eyebrow": "",
         "heading": "Printable Ring Sizer",
         "text": "Our printable ring sizer has a paper strip to wrap around your finger and a set of circles to match against a ring you own. Print it on A4 or US Letter paper.",
         "text_mobile": "A paper strip and sizing circles, ready to print on A4 or US Letter.",
-        "steps": "Print at 100% scale. Turn off \u201cfit to page\u201d.\nCheck the 5 cm line with a ruler before you start.\nCut out the strip and slide the end through the slot.\nPull it snug around your finger and read your size.",
-        "steps_mobile": "Print at 100% scale. Turn off \u201cfit to page\u201d.\nCheck the 5 cm line with a ruler.\nCut out the strip and slide it through the slot.\nPull it snug and read your size.",
+        "steps": "Print at 100% scale. Turn off “fit to page”.\nCheck the 5 cm line with a ruler before you start.\nCut out the strip and slide the end through the slot.\nPull it snug around your finger and read your size.",
+        "steps_mobile": "Print at 100% scale. Turn off “fit to page”.\nCheck the 5 cm line with a ruler.\nCut out the strip and slide it through the slot.\nPull it snug and read your size.",
         "button_1": "Download PDF sizer",
         "button_2": "Request a free plastic sizer",
         "link_2": "/pages/contact",
@@ -148,12 +164,16 @@
       "settings": {
         "hero": false,
         "align": "right",
-        "caption": "Photo \u00b7 Two hands with stacked bands, warm evening light",
+        "caption": "",
         "tone": "alt",
         "height": 680,
-        "height_mobile": 760,
-        "eyebrow": "Get it right first time",
-        "heading": "Tips for a Perfect Fit"
+        "height_mobile": 960,
+        "eyebrow": "",
+        "heading": "Tips for a Perfect Fit",
+        "image": "shopify://shop_images/dazzluxe-ring-size-stacked-bands.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-ring-size-stacked-bands-mobile.jpg",
+        "image_position": "left",
+        "image_mobile_position": "top"
       },
       "blocks": {
         "t1": {
@@ -195,7 +215,7 @@
     "faq": {
       "type": "mn-faq",
       "settings": {
-        "eyebrow": "Sizing questions",
+        "eyebrow": "",
         "heading": "Ring Size FAQ",
         "style": "serif",
         "background": "ivory",
@@ -210,21 +230,21 @@
           "type": "question",
           "settings": {
             "question": "What size is the average engagement ring?",
-            "answer": "<p>The most common women\u2019s ring sizes are US 6 to 7 (UK L\u00bd to N\u00bd, Indian 12 to 14), and the most common men\u2019s sizes are US 9 to 10. Every hand is different, so we always recommend measuring.</p>"
+            "answer": "<p>The most common women’s ring sizes are US 6 to 7 (UK L½ to N½, Indian 12 to 14), and the most common men’s sizes are US 9 to 10. Every hand is different, so we always recommend measuring.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
             "question": "Can I resize my ring after it arrives?",
-            "answer": "<p>[CONFIRM: policy] Yes. Your first resize within [NUMBER] days of delivery is free on most designs. Eternity and full pav\u00e9 bands can only be resized a little, so please check your size before ordering these.</p>"
+            "answer": "<p>Yes. Your first resize within 60 days of delivery is free on most designs. Eternity and full pavé bands can only be resized a little, so please check your size before ordering these.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
             "question": "How do I find her ring size for a surprise proposal?",
-            "answer": "<p>Borrow a ring she wears on her ring finger and measure it, or press it into a bar of soap to keep an outline. You can also ask a close friend or family member. If you are unsure, choose a size 7 (UK N\u00bd) and use your free resize after the proposal.</p>"
+            "answer": "<p>Borrow a ring she wears on her ring finger and measure it, or press it into a bar of soap to keep an outline. You can also ask a close friend or family member. If you are unsure, choose a size 7 (UK N½) and use your free resize after the proposal.</p>"
           }
         },
         "q4": {
@@ -246,20 +266,24 @@
       "type": "mn-overlay",
       "settings": {
         "hero": false,
-        "align": "center",
-        "caption": "Photo \u00b7 Stylist on a video call holding up a ring sizer",
+        "align": "left",
+        "caption": "",
         "tone": "main",
         "height": 560,
-        "height_mobile": 540,
-        "eyebrow": "Still not sure?",
+        "height_mobile": 720,
+        "eyebrow": "",
         "heading": "Let Us Find Your Size Together",
         "heading_size": "56",
-        "body": "<p>Book a free virtual consultation and one of our jewellery specialists will walk you through sizing, step by step. And if it is not quite right, your first resize is on us. [CONFIRM]</p>",
-        "body_mobile": "<p>Book a free virtual consultation, and your first resize is on us. [CONFIRM]</p>",
+        "body": "<p>Book a free virtual consultation and one of our jewellery specialists will walk you through sizing, step by step. And if it is not quite right, your first resize is on us.</p>",
+        "body_mobile": "<p>Book a free virtual consultation, and your first resize is on us.</p>",
         "button_1": "Book a consultation",
         "link_1": "/pages/contact",
         "button_2": "Shop engagement rings",
-        "link_2": "/collections/engagement-rings"
+        "link_2": "/collections/all",
+        "image": "shopify://shop_images/dazzluxe-ring-size-stylist.jpg",
+        "image_mobile": "shopify://shop_images/dazzluxe-ring-size-stylist-mobile.jpg",
+        "image_position": "right",
+        "image_mobile_position": "top"
       }
     }
   },

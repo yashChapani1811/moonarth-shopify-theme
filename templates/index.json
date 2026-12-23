@@ -12,15 +12,17 @@
     "hero": {
       "type": "mn-hero",
       "settings": {
+        "layout": "collage",
+        "image_2": "shopify://shop_images/dazzluxe-products-ring-closeup.jpg",
         "video_url": "",
-        "image": "shopify://shop_images/f18ca14a68c2f2cbc03faff4e6abb0bce30c23dc_2300x2300_4a371665-7f58-4760-892b-35c1a26d1891.webp",
+        "image": "shopify://shop_images/dazzluxe-engagement-oval-solitaire.jpg",
         "mobile_image_only": false,
         "overlay_opacity": 45,
         "height": "large",
         "alignment": "left",
         "eyebrow": "Designed in India, made for the world",
         "heading": "Fine Jewellery, Made for Your Story.",
-        "subheading": "Lab-Grown Diamonds \u00b7 Moissanite \u00b7 Solid Gold",
+        "subheading": "Lab-Grown Diamonds · Moissanite · Solid Gold",
         "button_1_label": "Shop Engagement Rings",
         "button_1_link": "shopify://collections/all",
         "button_2_label": "Shop All Jewellery",
@@ -65,6 +67,7 @@
         "t3",
         "t4"
       ],
+      "disabled": true,
       "settings": {}
     },
     "categories": {
@@ -74,17 +77,17 @@
           "type": "category",
           "settings": {
             "title": "Engagement Rings",
-            "theme_image": "mn-cat-engagement-rings",
             "collection": "",
-            "link": "shopify://collections/engagement-rings"
+            "theme_image": "mn-cat-engagement-rings",
+            "link": "shopify://collections/all"
           }
         },
         "c2": {
           "type": "category",
           "settings": {
             "title": "Wedding Bands",
-            "theme_image": "mn-cat-wedding-bands",
             "collection": "",
+            "theme_image": "mn-cat-wedding-bands",
             "link": "shopify://collections/wedding-bands"
           }
         },
@@ -92,8 +95,8 @@
           "type": "category",
           "settings": {
             "title": "Earrings",
-            "theme_image": "mn-cat-earrings",
             "collection": "",
+            "theme_image": "mn-cat-earrings",
             "link": "shopify://collections/earrings"
           }
         },
@@ -101,8 +104,8 @@
           "type": "category",
           "settings": {
             "title": "Bracelets",
-            "theme_image": "mn-cat-bracelets",
             "collection": "",
+            "theme_image": "mn-cat-bracelets",
             "link": "shopify://collections/bracelets"
           }
         },
@@ -110,8 +113,8 @@
           "type": "category",
           "settings": {
             "title": "Necklaces",
-            "theme_image": "mn-cat-necklaces",
             "collection": "",
+            "theme_image": "mn-cat-necklaces",
             "link": "shopify://collections/necklaces"
           }
         },
@@ -119,8 +122,8 @@
           "type": "category",
           "settings": {
             "title": "Tennis Jewellery",
-            "theme_image": "mn-cat-tennis-jewellery",
             "collection": "",
+            "theme_image": "mn-cat-tennis-jewellery",
             "link": "shopify://collections/all"
           }
         }
@@ -133,35 +136,46 @@
         "c5",
         "c6"
       ],
+      "disabled": true,
       "settings": {
-        "eyebrow": "Shop by category",
+        "eyebrow": "",
         "heading": "Find Your Perfect Piece",
-        "button_label": "Shop All",
+        "button_label": "Shop all",
         "button_link": "shopify://collections/all"
       }
     },
     "engagement": {
       "type": "mn-split-banner",
       "settings": {
-        "image": "shopify://shop_images/Product_Only_Holiday_P2_8_2x3_1773620755797_1400x1400_32373ded-16d8-4e30-a6b4-b6d925e042ad.webp",
-        "eyebrow": "Engagement",
+        "image": "shopify://shop_images/moonarth-engagement-banner-full.jpg",
+        "layout": "full",
+        "image_focus": "70% center",
+        "eyebrow": "",
         "heading": "The Engagement Collection",
         "text": "Designed for the moment you'll remember forever. Lab-grown diamond and moissanite rings in solid gold.",
         "button_label": "Explore the Collection",
         "button_link": "shopify://collections/all",
-        "full_width": false
+        "full_width": true
       }
     },
     "best_sellers": {
       "type": "mn-products",
       "settings": {
         "collection": "all",
+        "products": [
+          "moonarth-oval-solitaire-with-bold-band",
+          "moonarth-emerald-cut-hidden-halo-solitaire-ring",
+          "moonarth-oval-bezel-solitaire-engagement-ring",
+          "moonarth-oval-pave-engagement-ring",
+          "moonarth-oval-and-emerald-two-stone-ring"
+        ],
+        "lead": true,
         "limit": 5,
-        "columns": 5,
-        "eyebrow": "Best sellers",
-        "heading": "Most Loved by Dazzluxe",
-        "heading_mobile": "Most Loved",
-        "view_all_label": "View all best sellers",
+        "columns": 4,
+        "eyebrow": "",
+        "heading": "Rings to Begin With",
+        "heading_mobile": "Rings to Begin With",
+        "view_all_label": "View all rings",
         "view_all_label_mobile": "View all"
       }
     },
@@ -189,7 +203,7 @@
           "settings": {
             "icon": "clock",
             "title": "Made to Order",
-            "text": "Crafted for you in 7\u201314 days, never mass-made."
+            "text": "Crafted for you in 7–14 days, never mass-made."
           }
         },
         "v4": {
@@ -207,19 +221,24 @@
         "v3",
         "v4"
       ],
+      "disabled": true,
       "settings": {
-        "eyebrow": "Our promise",
-        "heading": "Crafted With Intention"
+        "eyebrow": "",
+        "heading": "Crafted With Intention",
+        "tone": "light"
       }
     },
     "custom_design": {
       "type": "mn-feature-box",
+      "disabled": true,
       "settings": {
-        "eyebrow": "Custom design",
+        "eyebrow": "",
         "heading": "Your Vision, Our Craft",
         "text": "Share a sketch, a photo or just an idea. Our designers in India turn it into CAD, then into a piece made only for you.",
         "button_label": "Start Your Custom Design",
-        "button_link": "shopify://pages/contact"
+        "button_link": "shopify://pages/custom-design",
+        "image_1": "shopify://shop_images/dazzluxe-custom-step-2-3d.jpg",
+        "image_2": "shopify://shop_images/dazzluxe-custom-step-3-setting.jpg"
       }
     },
     "reviews": {
@@ -255,8 +274,9 @@
         "r2",
         "r3"
       ],
+      "disabled": true,
       "settings": {
-        "eyebrow": "Reviews",
+        "eyebrow": "",
         "heading": "Loved Around the World"
       }
     },
@@ -266,36 +286,38 @@
         "g1": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Screenshot_2025-04-28_at_1.57.34_PM_700x700_42a67b7b-2605-471a-94e5-d7e0aafa42e0.webp"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-1.jpg"
           }
         },
         "g2": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Cullen_Jewellery_London_549_retouched_high_res_700x700_144a974d-e334-4ab8-aecd-c540efead54e.webp"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-2.jpg"
           }
         },
         "g3": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/East-West-Campaign-Talent-Photography-2nd-Priority-2-4x5_700x700_8cacdfdf-a485-4fa8-9bbc-8ef47ffc0869.jpg"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-3.jpg"
           }
         },
         "g4": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Product_Only_Holiday_P2_13_2x3_1773620769297_800x800_e41b9c6b-f8b0-4176-a610-987f6cbc0e4d.webp"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-4.jpg"
           }
         },
         "g5": {
           "type": "photo",
           "settings": {
-            "image": "shopify://shop_images/Screenshot_2025-04-28_at_1.57.34_PM_700x700_42a67b7b-2605-471a-94e5-d7e0aafa42e0.webp"
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-5.jpg"
           }
         },
         "g6": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-home-inspiration-6.jpg"
+          }
         }
       },
       "block_order": [
@@ -308,30 +330,348 @@
       ],
       "settings": {
         "heading": "Bring Us Your Inspiration",
-        "handle": "@[INSTAGRAM HANDLE]",
+        "handle": "@dazzluxejewellery",
         "handle_link": "https://www.instagram.com/"
       }
     },
     "closing": {
       "type": "mn-cta",
+      "disabled": true,
       "settings": {
         "heading": "Discover Dazzluxe",
         "text": "Timeless pieces for every chapter. Take your time, our team is here to help.",
         "button_label": "Contact Us",
         "button_link": "shopify://pages/contact"
       }
+    },
+    "shapes": {
+      "type": "mn-shape-links",
+      "blocks": {
+        "s1": {
+          "type": "shape",
+          "settings": {
+            "shape": "Oval",
+            "label": "",
+            "note": "",
+            "tag": "oval-cut"
+          }
+        },
+        "s2": {
+          "type": "shape",
+          "settings": {
+            "shape": "Emerald",
+            "label": "",
+            "note": "",
+            "tag": "emerald-cut"
+          }
+        },
+        "s3": {
+          "type": "shape",
+          "settings": {
+            "shape": "Round",
+            "label": "",
+            "note": "",
+            "tag": "round-cut"
+          }
+        },
+        "s4": {
+          "type": "shape",
+          "settings": {
+            "shape": "Pear",
+            "label": "",
+            "note": "",
+            "tag": "pear-cut"
+          }
+        },
+        "s5": {
+          "type": "shape",
+          "settings": {
+            "shape": "Marquise",
+            "label": "",
+            "note": "",
+            "tag": "marquise-cut"
+          }
+        },
+        "s6": {
+          "type": "shape",
+          "settings": {
+            "shape": "Radiant",
+            "label": "",
+            "note": "",
+            "tag": "radiant-cut"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Shop by Shape",
+        "heading_mobile": "",
+        "link_label": "View all rings",
+        "link": "shopify://collections/all",
+        "base_url": "/collections/all",
+        "border_top": false,
+        "counts": true,
+        "soft": true
+      }
+    },
+    "faq": {
+      "type": "mn-faq",
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "Are lab-grown diamonds real diamonds?",
+            "answer": "<p>Yes. Lab-grown diamonds are real diamonds. They have the same chemical, physical and optical properties as mined diamonds, and even a trained gemologist cannot tell them apart without specialist equipment.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "What is the difference between moissanite and a diamond?",
+            "answer": "<p>Moissanite is a different gem from diamond. It is slightly less hard (9.25 on the Mohs scale), shows more rainbow sparkle and costs much less. A diamond shows more white brilliance. Both are excellent choices for an everyday ring.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How long does it take to make my ring?",
+            "answer": "<p>Every Dazzluxe piece is made to order. Most rings are crafted, checked and dispatched within 7–14 business days, then delivered in 2–7 business days depending on where you are.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find my ring size?",
+            "answer": "<p>Use our printable ring sizer, measure a ring that already fits, or request a free plastic sizer. Our Ring Size Guide walks you through each method and converts between US, UK, EU and Indian sizes.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>Yes. We ship free to 50+ countries, fully insured and tracked, including India, the USA, Canada, the UK, Europe, Australia and the UAE.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>You can return unworn pieces in their original packaging within 30 days of delivery for a full refund. Return shipping is free and insured.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Questions, Answered",
+        "heading_mobile": "",
+        "style": "sans",
+        "background": "light",
+        "footer_text": "",
+        "footer_link_label": "",
+        "button_label": "View all FAQs",
+        "button_link": "shopify://pages/faq",
+        "faq_schema": false
+      }
+    },
+    "index": {
+      "type": "mn-index",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Engagement Rings",
+            "theme_image": "mn-cat-engagement-rings",
+            "link": "shopify://collections/all"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Wedding Bands",
+            "theme_image": "mn-cat-wedding-bands",
+            "link": "shopify://collections/wedding-bands"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Earrings",
+            "theme_image": "mn-cat-earrings",
+            "link": "shopify://collections/earrings"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Bracelets",
+            "theme_image": "mn-cat-bracelets",
+            "link": "shopify://collections/bracelets"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "title": "Necklaces",
+            "theme_image": "mn-cat-necklaces",
+            "link": "shopify://collections/necklaces"
+          }
+        },
+        "c6": {
+          "type": "category",
+          "settings": {
+            "title": "Tennis Jewellery",
+            "theme_image": "mn-cat-tennis-jewellery",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "heading": "Find Your Perfect Piece",
+        "link_label": "Shop all jewellery",
+        "link": "shopify://collections/all"
+      }
+    },
+    "spec": {
+      "type": "mn-spec",
+      "blocks": {
+        "l1": {
+          "type": "line",
+          "settings": {
+            "label": "Stone",
+            "value": "Lab-grown diamond or moissanite",
+            "text": "Every centre stone comes with its certificate."
+          }
+        },
+        "l2": {
+          "type": "line",
+          "settings": {
+            "label": "Metal",
+            "value": "Solid 14k or 18k gold, or platinum",
+            "text": "Never plated, never hollow."
+          }
+        },
+        "l3": {
+          "type": "line",
+          "settings": {
+            "label": "Making",
+            "value": "7–14 business days at the bench",
+            "text": "Made for you in Surat, after you order."
+          }
+        },
+        "l4": {
+          "type": "line",
+          "settings": {
+            "label": "Delivery",
+            "value": "Free, insured and tracked",
+            "text": "To more than 50 countries."
+          }
+        },
+        "l5": {
+          "type": "line",
+          "settings": {
+            "label": "Returns",
+            "value": "30 days to decide",
+            "text": "Return shipping is free."
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/dazzluxe-engagement-hidden-halo.jpg",
+        "heading": "What You Receive"
+      }
+    },
+    "bench": {
+      "type": "mn-bench",
+      "blocks": {
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-custom-step-1-idea.jpg",
+            "caption": "Your idea, a sketch or a photo"
+          }
+        },
+        "p2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-custom-step-2-3d.jpg",
+            "caption": "A 3D design you approve"
+          }
+        },
+        "p3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-custom-step-3-setting.jpg",
+            "caption": "The stone, set by hand"
+          }
+        },
+        "p4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-custom-step-4-delivery.jpg",
+            "caption": "Boxed and sent to you"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "heading": "Your Vision, Our Craft",
+        "text": "Share a sketch, a photo or just an idea. Our designers in India turn it into CAD, then into a piece made only for you.",
+        "button_label": "Start Your Custom Design",
+        "button_link": "shopify://pages/custom-design"
+      }
     }
   },
   "order": [
     "hero",
     "trust",
+    "index",
     "categories",
-    "engagement",
     "best_sellers",
+    "shapes",
+    "engagement",
+    "spec",
     "promise",
+    "bench",
     "custom_design",
     "reviews",
     "gallery",
+    "faq",
     "closing"
   ]
 }

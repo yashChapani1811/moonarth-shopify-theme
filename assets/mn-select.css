@@ -33,7 +33,7 @@ select.mn-select-native {
   padding: 0 1.4rem 0 1.6rem;
   margin: 0;
   border: 1px solid var(--mn-cream, #DDC8B3);
-  border-radius: 8px;
+  border-radius: var(--mn-radius, 4px);
   background: var(--mn-ivory-light, #FBF7F2);
   color: var(--mn-wine, #2A070C);
   font-family: var(--font-body-family);

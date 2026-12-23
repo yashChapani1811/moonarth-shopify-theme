@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 {%- assign grades = section.blocks | where: 'type', 'grade' -%}
 {%- assign checks = section.blocks | where: 'type', 'check' -%}
 {%- assign rows = section.blocks | where: 'type', 'report_row' -%}

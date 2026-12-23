@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 <section class="mnp mnp-methods mnp-bg-light mnp-border-y"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
   <div class="mnp-wrap mnp-methods__grid">
     {%- for block in section.blocks -%}

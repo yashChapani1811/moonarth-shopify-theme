@@ -1,24 +1,33 @@
-<section class="mn mn-section mn-custom" style="padding-bottom: 0;">
-  <div class="mn-wrap">
-    <div class="mn-box">
-      {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-      <h2 class="mn-title">{{ section.settings.heading }}</h2>
-      {%- if section.settings.text != blank -%}<p class="mn-text">{{ section.settings.text }}</p>{%- endif -%}
-      {%- if section.settings.button_label != blank -%}
-        <a class="mn-btn mn-btn--wine" href="{{ section.settings.button_link | default: routes.root_url }}">{{ section.settings.button_label }}</a>
+{%- assign s = section.settings -%}
+<section class="mn mn-section mn-custom">
+  <div class="mn-wrap mn-custom__grid">
+    <div class="mn-custom__copy">
+      {%- if s.eyebrow != blank -%}<span class="mn-eyebrow">{{ s.eyebrow }}</span>{%- endif -%}
+      <h2 class="mn-title">{{ s.heading }}</h2>
+      {%- if s.text != blank -%}<p class="mn-text">{{ s.text }}</p>{%- endif -%}
+      {%- if s.button_label != blank -%}
+        <a class="mn-btn mn-btn--wine" href="{{ s.button_link | default: routes.root_url }}">{{ s.button_label }}</a>
       {%- endif -%}
     </div>
+    {%- if s.image_1 != blank or s.image_2 != blank -%}
+      <div class="mn-custom__photos">
+        {%- if s.image_1 != blank -%}<div class="mn-media">{{ s.image_1 | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 28vw, 50vw', widths: '400, 600, 900, 1200', alt: s.image_1.alt }}</div>{%- endif -%}
+        {%- if s.image_2 != blank -%}<div class="mn-media">{{ s.image_2 | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 750px) 28vw, 50vw', widths: '400, 600, 900, 1200', alt: s.image_2.alt }}</div>{%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
 {% schema %}
 {
   "name": "Dazzluxe custom design",
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Custom design" },
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Your Vision, Our Craft" },
     { "type": "textarea", "id": "text", "label": "Text", "default": "Share a sketch, a photo or just an idea. Our designers in India turn it into CAD, then into a piece made only for you." },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Start Your Custom Design" },
-    { "type": "url", "id": "button_link", "label": "Button link" }
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image_1", "label": "First photo", "info": "Portrait, about 1100 x 1400 px" },
+    { "type": "image_picker", "id": "image_2", "label": "Second photo", "info": "Portrait, about 1100 x 1400 px" }
   ],
   "presets": [{ "name": "Dazzluxe custom design" }]
 }

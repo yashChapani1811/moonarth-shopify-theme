@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "banner": {
@@ -17,7 +26,51 @@
         "point_2": "30-day returns",
         "point_3_icon": "certificate",
         "point_3": "Certified centre stones"
-      }
+      },
+      "blocks": {
+        "products": {
+          "type": "photos",
+          "settings": {
+            "collection": "",
+            "on_products": true,
+            "image_1": "shopify://shop_images/dazzluxe-products-ring-worn.jpg",
+            "image_2": "shopify://shop_images/dazzluxe-products-ring-closeup.jpg"
+          }
+        },
+        "wedding": {
+          "type": "photos",
+          "settings": {
+            "collection": "wedding-bands",
+            "on_products": false,
+            "image_1": "shopify://shop_images/dazzluxe-wedding-bands-couple.jpg",
+            "image_2": "shopify://shop_images/dazzluxe-wedding-bands-closeup.jpg"
+          }
+        },
+        "earrings": {
+          "type": "photos",
+          "settings": {
+            "collection": "earrings",
+            "on_products": false,
+            "image_1": "shopify://shop_images/dazzluxe-earrings-worn.jpg",
+            "image_2": "shopify://shop_images/dazzluxe-earrings-closeup.jpg"
+          }
+        },
+        "necklaces": {
+          "type": "photos",
+          "settings": {
+            "collection": "necklaces",
+            "on_products": false,
+            "image_1": "shopify://shop_images/dazzluxe-necklaces-worn.jpg",
+            "image_2": "shopify://shop_images/dazzluxe-necklaces-closeup.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "products",
+        "wedding",
+        "earrings",
+        "necklaces"
+      ]
     },
     "grid": {
       "type": "mn-collection-grid",
@@ -50,20 +103,23 @@
           "type": "shape",
           "settings": {
             "shape": "Cushion"
-          }
+          },
+          "disabled": true
         },
         "shape_6": {
           "type": "shape",
           "settings": {
             "shape": "Elongated Cushion",
             "label": "Elongated"
-          }
+          },
+          "disabled": true
         },
         "shape_7": {
           "type": "shape",
           "settings": {
             "shape": "Princess"
-          }
+          },
+          "disabled": true
         },
         "shape_8": {
           "type": "shape",
@@ -81,7 +137,8 @@
           "type": "shape",
           "settings": {
             "shape": "Asscher"
-          }
+          },
+          "disabled": true
         },
         "why_1": {
           "type": "why",
@@ -162,7 +219,7 @@
     "guides": {
       "type": "mn-guides",
       "settings": {
-        "eyebrow": "Before you choose",
+        "eyebrow": "",
         "heading": "Guides Worth Reading"
       },
       "blocks": {
@@ -276,7 +333,7 @@
       "type": "mn-reviews",
       "disabled": true,
       "settings": {
-        "eyebrow": "From our customers",
+        "eyebrow": "",
         "heading": "What Our Customers Say",
         "button_label": "Read all reviews",
         "button_link": ""
@@ -325,7 +382,7 @@
     "categories": {
       "type": "mn-categories",
       "settings": {
-        "eyebrow": "Keep exploring",
+        "eyebrow": "",
         "heading": "Explore Other Categories",
         "button_label": "",
         "button_link": ""
@@ -336,7 +393,7 @@
           "settings": {
             "title": "Engagement Rings",
             "collection": "",
-            "link": "shopify://collections/engagement-rings"
+            "link": "shopify://collections/all"
           }
         },
         "c2": {

@@ -1,4 +1,4 @@
-<section class="mn mn-dark mn-section mn-values">
+<section class="mn mn-section mn-values {% if section.settings.tone == 'light' %}mn-values--light{% else %}mn-dark{% endif %}">
   <div class="mn-wrap mn-center">
     <div class="mn-head">
       {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
@@ -21,7 +21,8 @@
   "max_blocks": 4,
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Our promise" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Crafted With Intention" }
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Crafted With Intention" },
+    { "type": "select", "id": "tone", "label": "Background", "default": "light", "options": [ { "value": "light", "label": "Light" }, { "value": "wine", "label": "Burgundy" } ] }
   ],
   "blocks": [
     {
