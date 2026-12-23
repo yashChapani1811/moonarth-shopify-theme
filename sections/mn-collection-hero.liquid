@@ -6,6 +6,9 @@
 {%- liquid
   assign s = section.settings
   assign title = s.heading | default: collection.title
+  if collection.handle == 'all' and s.heading == blank
+    assign title = s.all_heading | default: collection.title
+  endif
   assign intro = s.text
   if intro == blank and collection.description != blank
     assign intro = collection.description | strip_html | truncatewords: 60
@@ -20,11 +23,11 @@
     assign long_intro = true
   endif
 -%}
-{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+
 <section class="mn mn-velvet mn-chero{% if split %} mn-chero--split{% endif %}">
   <div class="mn-wrap">
     <nav class="mn-crumbs" aria-label="Breadcrumb">
-      <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ collection.title | default: title }}</span>
+      <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ title }}</span>
     </nav>
     <div class="mn-chero__grid">
       <div class="mn-chero__copy">
@@ -126,6 +129,7 @@
     ], "default": "split" },
     { "type": "text", "id": "eyebrow", "label": "Small line above heading" },
     { "type": "text", "id": "heading", "label": "Heading", "info": "Leave blank to use the collection title" },
+    { "type": "text", "id": "all_heading", "label": "Heading on the all products page", "default": "All Jewellery" },
     { "type": "textarea", "id": "text", "label": "Intro text", "info": "Leave blank to use the collection description" },
     { "type": "textarea", "id": "text_mobile", "label": "Intro text on mobile (centred layout only)" },
     { "type": "range", "id": "intro_words", "label": "Words shown before Read more", "min": 15, "max": 60, "step": 1, "default": 32 },

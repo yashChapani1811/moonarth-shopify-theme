@@ -40,7 +40,7 @@
       "type": "mn-value-cards",
       "settings": {
         "style": "links",
-        "eyebrow": "Three easy ways",
+        "eyebrow": "",
         "heading": "Measure Your Ring Size at Home",
         "text": "No jeweller needed. Pick the method that suits you best. Each one takes less than five minutes.",
         "text_mobile": "No jeweller needed. Each method takes less than five minutes."
@@ -127,7 +127,7 @@
         "layout": "stacked",
         "background": "none",
         "anchor": "chart",
-        "eyebrow": "Ring size chart",
+        "eyebrow": "",
         "heading": "International Ring Size Conversion Chart",
         "heading_mobile": "Ring Size Conversion Chart",
         "text": "<p>Convert your ring size between US and Canada, UK and Australia, EU (ISO) and Indian sizing. Diameter and circumference are measured on the inside of the ring.</p>",
@@ -147,7 +147,7 @@
       "type": "mn-sizer",
       "settings": {
         "anchor": "sizer",
-        "eyebrow": "Free download",
+        "eyebrow": "",
         "heading": "Printable Ring Sizer",
         "text": "Our printable ring sizer has a paper strip to wrap around your finger and a set of circles to match against a ring you own. Print it on A4 or US Letter paper.",
         "text_mobile": "A paper strip and sizing circles, ready to print on A4 or US Letter.",
@@ -168,7 +168,7 @@
         "tone": "alt",
         "height": 680,
         "height_mobile": 960,
-        "eyebrow": "Get it right first time",
+        "eyebrow": "",
         "heading": "Tips for a Perfect Fit",
         "image": "shopify://shop_images/dazzluxe-ring-size-stacked-bands.jpg",
         "image_mobile": "shopify://shop_images/dazzluxe-ring-size-stacked-bands-mobile.jpg",
@@ -215,7 +215,7 @@
     "faq": {
       "type": "mn-faq",
       "settings": {
-        "eyebrow": "Sizing questions",
+        "eyebrow": "",
         "heading": "Ring Size FAQ",
         "style": "serif",
         "background": "ivory",
@@ -271,7 +271,7 @@
         "tone": "main",
         "height": 560,
         "height_mobile": 720,
-        "eyebrow": "Still not sure?",
+        "eyebrow": "",
         "heading": "Let Us Find Your Size Together",
         "heading_size": "56",
         "body": "<p>Book a free virtual consultation and one of our jewellery specialists will walk you through sizing, step by step. And if it is not quite right, your first resize is on us.</p>",
@@ -279,7 +279,7 @@
         "button_1": "Book a consultation",
         "link_1": "/pages/contact",
         "button_2": "Shop engagement rings",
-        "link_2": "/collections/engagement-rings",
+        "link_2": "/collections/all",
         "image": "shopify://shop_images/dazzluxe-ring-size-stylist.jpg",
         "image_mobile": "shopify://shop_images/dazzluxe-ring-size-stylist-mobile.jpg",
         "image_position": "right",

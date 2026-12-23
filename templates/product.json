@@ -56,9 +56,9 @@
         "acc_care"
       ],
       "settings": {
-        "eyebrow": "Engagement Ring",
-        "collection": "engagement-rings",
-        "shapes_link": "/collections/engagement-rings",
+        "eyebrow": "",
+        "collection": "all",
+        "shapes_link": "/collections/all",
         "lead_time": "Made to order · Ships in 7–14 days",
         "lead_time_mobile": "Made to order · 7–14 days",
         "unknown_size": "I don't know her size yet",
@@ -93,7 +93,7 @@
         "c2"
       ],
       "settings": {
-        "eyebrow": "Choose your stone",
+        "eyebrow": "",
         "heading": "Diamond or Moissanite?",
         "text": "This ring can be made with either stone. Both are made to last a lifetime. Our team can help you choose.",
         "text_mobile": "This ring can be made with either stone. Both are made to last a lifetime.",
@@ -132,7 +132,7 @@
         "s3"
       ],
       "settings": {
-        "eyebrow": "Made to order",
+        "eyebrow": "",
         "heading": "From Our Bench to Your Hand",
         "heading_mobile": "From Our Bench to You"
       }
@@ -151,7 +151,7 @@
       "settings": {
         "heading": "You May Also Love",
         "limit": 4,
-        "collection": "engagement-rings"
+        "collection": "all"
       }
     }
   },

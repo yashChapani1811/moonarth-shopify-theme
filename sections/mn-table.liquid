@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 {%- capture extra -%}
   {%- if s.extra_title != blank -%}<h3 class="mnp-tbl-sec__h3">{{ s.extra_title }}</h3>{%- endif -%}
   {%- if s.extra_text != blank -%}<div class="mnp-tbl-sec__rte">{{ s.extra_text }}</div>{%- endif -%}

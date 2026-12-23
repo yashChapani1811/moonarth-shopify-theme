@@ -1,6 +1,6 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
-<section class="mnp mnp-shapes-sec{% if s.border_top %} mnp-border-t{% endif %}">
+
+<section class="mnp mnp-shapes-sec{% if s.soft %} mnp-shapes-sec--soft mnp-bg-light{% endif %}">
   <div class="mnp-wrap">
     <div class="mnp-head--split">
       <div>{%- render 'mn-sec-head', s: s -%}</div>
@@ -36,7 +36,8 @@
     { "type": "text", "id": "link_label", "label": "Link label", "default": "View all engagement rings" },
     { "type": "url", "id": "link", "label": "Link" },
     { "type": "text", "id": "base_url", "label": "Collection path for shape links", "default": "/collections/engagement-rings", "info": "Each shape opens this collection filtered by its tag" },
-    { "type": "checkbox", "id": "border_top", "label": "Line above section", "default": false }
+    { "type": "checkbox", "id": "border_top", "label": "Line above section", "default": false },
+    { "type": "checkbox", "id": "soft", "label": "Cream background", "default": false }
   ],
   "blocks": [
     { "type": "shape", "name": "Shape", "settings": [

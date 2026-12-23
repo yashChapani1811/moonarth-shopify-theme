@@ -1,7 +1,7 @@
 {%- assign s = section.settings -%}
 {%- assign apps = section.blocks | where: 'type', '@app' -%}
 {%- if apps.size > 0 or request.design_mode or s.show_placeholder -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 <section class="mnp mnp-reviews" id="reviews">
   <div class="mnp-wrap">
     <div class="mnp-head--split">

@@ -37,7 +37,7 @@
     "process": {
       "type": "mn-process",
       "settings": {
-        "eyebrow": "How it works",
+        "eyebrow": "",
         "heading": "From Idea to Heirloom",
         "note": "Fully custom designs usually take 4–6 weeks from approval to dispatch.",
         "note_mobile": "Custom designs take 4–6 weeks from approval.",
@@ -95,7 +95,7 @@
     "values": {
       "type": "mn-value-cards",
       "settings": {
-        "eyebrow": "Why design with us",
+        "eyebrow": "",
         "heading": "Made Only for You",
         "text": "A custom ring should feel personal at every step, not only when it arrives."
       },
@@ -157,7 +157,7 @@
     "faq": {
       "type": "mn-faq",
       "settings": {
-        "eyebrow": "Custom questions",
+        "eyebrow": "",
         "heading": "Custom Design FAQ",
         "style": "serif",
         "background": "ivory",
@@ -213,7 +213,7 @@
         "tone": "alt",
         "height": 600,
         "height_mobile": 740,
-        "eyebrow": "Prefer to talk it through?",
+        "eyebrow": "",
         "heading": "Book a Free Design Consultation",
         "heading_size": "56",
         "body": "<p>Meet our designers by video call. Bring your ideas and we'll sketch them with you, with no pressure to buy.</p>",
@@ -221,7 +221,7 @@
         "button_1": "Book a consultation",
         "link_1": "shopify://pages/contact",
         "button_2": "Shop engagement rings",
-        "link_2": "shopify://collections/engagement-rings",
+        "link_2": "shopify://collections/all",
         "image": "shopify://shop_images/dazzluxe-custom-consultation.jpg",
         "image_mobile": "shopify://shop_images/dazzluxe-custom-consultation-mobile.jpg",
         "image_position": "right",

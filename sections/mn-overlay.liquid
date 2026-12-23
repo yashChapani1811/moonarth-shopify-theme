@@ -1,7 +1,7 @@
 {%- assign s = section.settings -%}
 {%- assign stats = section.blocks | where: 'type', 'stat' -%}
 {%- assign tips = section.blocks | where: 'type', 'tip' -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 <section class="mnp mnp-ov mnp-ov--{{ s.align }}{% if s.hero %} mnp-ov--hero{% endif %}{% if stats.size > 0 %} mnp-ov--stats{% else %} mnp-ov--fixed{% endif %}{% if s.tone == 'alt' %} mnp-ov--alt{% endif %}{% if tips.size > 0 %} mnp-ov--tips{% endif %}{% if s.search %} mnp-ov--search{% endif %}{% if s.image_position == "left" or s.image_position == "right" %} mnp-ov--side{% endif %}"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %} style="--h: {{ s.height }}px; --hm: {{ s.height_mobile }}px; --ovw: {{ s.copy_width | default: 640 }}px;">
   {%- assign pos_d = s.image_position | default: 'center' | prepend: 'object-position: ' | append: ' center;' -%}
   {%- assign sizes_d = '100vw' -%}{%- if s.image_position == 'left' or s.image_position == 'right' -%}{%- assign sizes_d = '(min-width: 1200px) 160vw, 280vw' -%}{%- endif -%}

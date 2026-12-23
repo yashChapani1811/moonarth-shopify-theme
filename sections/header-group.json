@@ -1,32 +1,39 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.header.name",
   "type": "header",
   "sections": {
     "announcement-bar": {
       "type": "announcement-bar",
-      "settings": {
-        "color_scheme": "scheme-4",
-        "show_line_separator": false,
-        "show_social": false,
-        "auto_rotate": false,
-        "change_slides_speed": 5,
-        "enable_country_selector": false,
-        "enable_language_selector": false
-      },
       "blocks": {
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Free worldwide shipping on all orders \u00b7 Made to order in 7\u201314 days",
-            "text_alignment": "center",
-            "color_scheme": "scheme-4",
+            "text": "Free worldwide shipping on all orders · Made to order in 7–14 days",
             "link": ""
           }
         }
       },
       "block_order": [
         "announcement-bar-0"
-      ]
+      ],
+      "settings": {
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "color_scheme": "scheme-4",
+        "show_line_separator": false,
+        "show_social": false,
+        "enable_country_selector": false,
+        "enable_language_selector": false
+      }
     },
     "header": {
       "type": "mn-header",
@@ -34,43 +41,57 @@
         "nav1": {
           "type": "link",
           "settings": {
-            "label": "Shop",
-            "link": "shopify://collections/engagement-rings"
+            "label": "Engagement Rings",
+            "link": "shopify://collections/all",
+            "children": "Shop all rings | /collections/all\nSolitaire | /collections/all/solitaire\nHidden Halo | /collections/all/hidden-halo\nBezel | /collections/all/bezel\nThree Stone | /collections/all/three-stone\nToi et Moi | /collections/all/toi-et-moi"
           }
         },
         "nav2": {
           "type": "link",
           "settings": {
-            "label": "Diamonds",
-            "link": "shopify://pages/lab-grown-diamonds"
+            "label": "Shop by Shape",
+            "link": "shopify://collections/all",
+            "children": "Oval | /collections/all/oval-cut\nRound | /collections/all/round-cut\nEmerald | /collections/all/emerald-cut\nPear | /collections/all/pear-cut\nMarquise | /collections/all/marquise-cut\nRadiant | /collections/all/radiant-cut"
           }
         },
         "nav3": {
           "type": "link",
           "settings": {
-            "label": "Collections",
-            "link": "shopify://collections/all"
+            "label": "Jewellery",
+            "link": "shopify://collections/all",
+            "children": "Wedding Bands | /collections/wedding-bands\nEarrings | /collections/earrings\nBracelets | /collections/bracelets\nNecklaces | /collections/necklaces"
           }
         },
         "nav4": {
           "type": "link",
           "settings": {
-            "label": "Custom",
-            "link": "shopify://pages/contact"
+            "label": "Diamonds & Moissanite",
+            "link": "shopify://pages/lab-grown-diamonds",
+            "children": "Lab-Grown Diamonds | /pages/lab-grown-diamonds\nMoissanite | /pages/moissanite"
           }
         },
         "nav5": {
           "type": "link",
           "settings": {
-            "label": "About",
-            "link": "shopify://pages/about"
+            "label": "Custom Design",
+            "link": "shopify://pages/custom-design",
+            "children": ""
           }
         },
         "nav6": {
           "type": "link",
           "settings": {
-            "label": "Guides",
-            "link": "shopify://pages/ring-size-guide"
+            "label": "About",
+            "link": "shopify://pages/about",
+            "children": ""
+          }
+        },
+        "nav7": {
+          "type": "link",
+          "settings": {
+            "label": "Help",
+            "link": "shopify://pages/faq",
+            "children": "Ring Size Guide | /pages/ring-size-guide\nShipping & Returns | /pages/shipping-returns\nFAQ | /pages/faq\nContact | /pages/contact"
           }
         }
       },
@@ -80,13 +101,16 @@
         "nav3",
         "nav4",
         "nav5",
-        "nav6"
+        "nav6",
+        "nav7"
       ],
       "settings": {
         "logo_name": "DAZZLUXE",
         "logo_sub": "JEWELLERY",
         "show_wishlist": true,
-        "wishlist_link": "/account"
+        "wishlist_link": "/account",
+        "consult_label": "Book a consultation",
+        "consult_link": "shopify://pages/contact"
       }
     }
   },

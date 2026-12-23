@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 <section class="mnp mn-velvet mnp-ghero" {% if s.anchor != blank %}id="{{ s.anchor }}"{% endif %}>
   <div class="mnp-wrap">
     <nav class="mnp-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span><span aria-current="page">{{ s.crumb | default: page.title | default: s.heading }}</span></nav>

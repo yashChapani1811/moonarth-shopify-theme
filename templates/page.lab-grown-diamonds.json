@@ -21,7 +21,7 @@
         "image_label_mobile": "Photo · Loose lab diamond, macro",
         "art": "diamond",
         "button_1": "Shop Engagement Rings",
-        "link_1": "/collections/engagement-rings",
+        "link_1": "/collections/all",
         "button_2": "Learn the 4Cs",
         "link_2": "/pages/lab-grown-diamonds#four-cs"
       }
@@ -79,7 +79,7 @@
         "image_side": "left",
         "background": "ivory",
         "image_label": "Photo · Diamond crystal growing in the lab",
-        "eyebrow": "What they are",
+        "eyebrow": "",
         "heading": "What Is a Lab-Grown Diamond?",
         "body": "<p>A lab-grown diamond is a real diamond. It is made of pure carbon atoms locked in the same crystal structure as a diamond from the earth. The only difference is where it formed: in a controlled lab over a few weeks, instead of deep underground over millions of years.</p><p>It is not a simulant like cubic zirconia or moissanite. Even a trained jeweller can't tell the two apart by eye. Only specialist lab equipment can show where a diamond was grown.</p>",
         "body_mobile": "<p>A lab-grown diamond is a real diamond: pure carbon in the same crystal structure as a diamond from the earth. It forms in a controlled lab over a few weeks, instead of underground over millions of years.</p><p>It is not a simulant like cubic zirconia or moissanite. Only specialist lab equipment can tell where a diamond was grown.</p>"
@@ -110,7 +110,7 @@
     "fourcs": {
       "type": "mn-explainer",
       "settings": {
-        "eyebrow": "Know your diamond",
+        "eyebrow": "",
         "heading": "The 4Cs, Explained",
         "text": "Every lab-grown diamond is graded on the same four qualities as a mined diamond. Together they decide how it looks and what it costs.",
         "text_mobile": "Lab-grown diamonds are graded on the same four qualities as mined diamonds.",
@@ -194,7 +194,7 @@
     "compare": {
       "type": "mn-compare",
       "settings": {
-        "eyebrow": "Side by side",
+        "eyebrow": "",
         "heading": "Lab-Grown vs Mined Diamonds",
         "heading_mobile": "Lab-Grown vs Mined",
         "col_1": "Lab-Grown Diamond",
@@ -287,7 +287,7 @@
     "cert": {
       "type": "mn-cert",
       "settings": {
-        "eyebrow": "Certification",
+        "eyebrow": "",
         "heading": "Every Diamond, Certified",
         "text": "Each Dazzluxe centre stone of 0.30 ct and above comes with a grading report from IGI (International Gemological Institute). It records the diamond's 4Cs, measurements and growth method, and a matching number is laser-inscribed on the stone's girdle.",
         "text_mobile": "Centre stones of 0.30 ct and above come with a grading report from IGI. A matching number is laser-inscribed on the diamond.",
@@ -389,12 +389,12 @@
     "shapes": {
       "type": "mn-shape-links",
       "settings": {
-        "eyebrow": "Find your shape",
+        "eyebrow": "",
         "heading": "Shop Lab Diamonds by Shape",
         "heading_mobile": "Shop by Shape",
         "link_label": "View all engagement rings",
-        "link": "/collections/engagement-rings",
-        "base_url": "/collections/engagement-rings",
+        "link": "/collections/all",
+        "base_url": "/collections/all",
         "border_top": false
       },
       "blocks": {
@@ -404,7 +404,7 @@
             "shape": "Round",
             "label": "",
             "note": "Most sparkle",
-            "tag": "round"
+            "tag": "round-cut"
           }
         },
         "s2": {
@@ -413,7 +413,7 @@
             "shape": "Oval",
             "label": "",
             "note": "Looks larger",
-            "tag": "oval"
+            "tag": "oval-cut"
           }
         },
         "s3": {
@@ -422,7 +422,7 @@
             "shape": "Emerald",
             "label": "",
             "note": "Clean lines",
-            "tag": "emerald"
+            "tag": "emerald-cut"
           }
         },
         "s4": {
@@ -431,34 +431,7 @@
             "shape": "Pear",
             "label": "",
             "note": "Soft and elegant",
-            "tag": "pear"
-          }
-        },
-        "s5": {
-          "type": "shape",
-          "settings": {
-            "shape": "Cushion",
-            "label": "",
-            "note": "Vintage glow",
-            "tag": "cushion"
-          }
-        },
-        "s6": {
-          "type": "shape",
-          "settings": {
-            "shape": "Elongated Cushion",
-            "label": "Elongated cushion",
-            "note": "Slimming",
-            "tag": "elongated-cushion"
-          }
-        },
-        "s7": {
-          "type": "shape",
-          "settings": {
-            "shape": "Princess",
-            "label": "",
-            "note": "Modern square",
-            "tag": "princess"
+            "tag": "pear-cut"
           }
         },
         "s8": {
@@ -467,7 +440,7 @@
             "shape": "Radiant",
             "label": "",
             "note": "Brilliant fire",
-            "tag": "radiant"
+            "tag": "radiant-cut"
           }
         },
         "s9": {
@@ -476,16 +449,7 @@
             "shape": "Marquise",
             "label": "",
             "note": "Long and bold",
-            "tag": "marquise"
-          }
-        },
-        "s10": {
-          "type": "shape",
-          "settings": {
-            "shape": "Asscher",
-            "label": "",
-            "note": "Art Deco",
-            "tag": "asscher"
+            "tag": "marquise-cut"
           }
         }
       },
@@ -494,12 +458,8 @@
         "s2",
         "s3",
         "s4",
-        "s5",
-        "s6",
-        "s7",
         "s8",
-        "s9",
-        "s10"
+        "s9"
       ]
     },
     "rings": {
@@ -507,11 +467,11 @@
       "settings": {
         "heading": "Lab Diamond Engagement Rings",
         "heading_mobile": "Lab Diamond Rings",
-        "collection": "engagement-rings",
+        "collection": "all",
         "tag": "lab-grown-diamond",
         "limit": 8,
         "button": "Shop all lab diamond rings",
-        "button_link": "/collections/engagement-rings"
+        "button_link": "/collections/all"
       }
     },
     "faq": {
@@ -662,10 +622,10 @@
         "c6"
       ],
       "settings": {
-        "eyebrow": "Find your style",
+        "eyebrow": "",
         "heading": "Explore by Category",
         "button_label": "Shop all lab diamond rings",
-        "button_link": "shopify://collections/engagement-rings"
+        "button_link": "shopify://collections/all"
       }
     }
   },

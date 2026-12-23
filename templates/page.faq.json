@@ -362,8 +362,8 @@
         "caption": "Photo · Lab-grown diamond and moissanite side by side under a loupe",
         "tone": "alt",
         "height": 520,
-        "height_mobile": 480,
-        "eyebrow": "Learn before you buy",
+        "height_mobile": 560,
+        "eyebrow": "",
         "heading": "Diamond or Moissanite?",
         "body": "<p>Compare sparkle, hardness and price side by side in our simple guides, and choose the stone that suits your life.</p>",
         "body_mobile": "<p>Compare sparkle, hardness and price side by side.</p>",
@@ -376,7 +376,7 @@
     "contact": {
       "type": "mn-contact-cards",
       "settings": {
-        "eyebrow": "Still have a question?",
+        "eyebrow": "",
         "heading": "Talk to a Jewellery Specialist",
         "text": "Real people, not bots. Reach us however suits you and we will help you choose, size and care for your ring.",
         "text_mobile": "Real people, not bots. Reach us however suits you."

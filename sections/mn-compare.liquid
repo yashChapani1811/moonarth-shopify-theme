@@ -9,7 +9,7 @@
     assign mcols = cols
   endif
 -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 <section class="mnp mnp-sec"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
   <div class="mnp-wrap {% if cols == 3 %}mnp-wrap--1200{% else %}mnp-wrap--1100{% endif %}">
     <div class="mnp-head mnp-head--center">{%- render 'mn-sec-head', s: s -%}</div>

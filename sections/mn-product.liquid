@@ -81,8 +81,8 @@
   assign first_media = current.featured_media | default: product.featured_media
   assign media_count = product.media.size
 -%}
-{{ 'mn-product.css' | asset_url | stylesheet_tag }}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
+
 
 <div class="mnpd" data-mnpd data-section="{{ section.id }}" data-url="{{ product.url }}">
   <nav class="mnpd-crumbs mnp-wrap" aria-label="Breadcrumb">
@@ -340,7 +340,7 @@
   assign rel_limit = s.related_limit | default: 4
 -%}
 {%- if s.show_related != false -%}
-  {{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+  
   <section class="mnpd-related" data-mnpd-related data-limit="{{ rel_limit }}" data-url="{{ routes.product_recommendations_url }}?section_id=mn-related-rings&product_id={{ product.id }}&limit={{ rel_limit | plus: 2 }}&intent=related" aria-labelledby="mnpd-related-h-{{ section.id }}">
     <div class="mnp-wrap">
       <h2 class="mnpd-related__h" id="mnpd-related-h-{{ section.id }}">{{ s.related_heading | default: 'Other Rings You Might Like' }}</h2>

@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 <section class="mnp mnp-facts{% if s.style == 'velvet' %} mnp-facts--velvet mn-velvet{% else %} mnp-bg-light{% endif %}">
   <div class="mnp-wrap">
     <div class="mnp-facts__row" style="--cols: {{ section.blocks.size | at_most: 4 | at_least: 1 }};">

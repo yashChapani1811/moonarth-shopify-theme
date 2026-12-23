@@ -1,7 +1,7 @@
 <section class="mn mn-banner{% if section.settings.layout == 'full' %} mn-banner--full{% endif %} {% if section.settings.full_width %}{% else %}mn-wrap{% endif %}" style="--mn-banner-focus: {{ section.settings.image_focus | default: 'center' }};">
   <div class="mn-split mn-velvet">
     <div class="mn-split__copy">
-      {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow" style="color: var(--mn-gold)">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      {%- if section.settings.eyebrow != blank -%}<span class="mn-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
       <h2 class="mn-title">{{ section.settings.heading }}</h2>
       {%- if section.settings.text != blank -%}<p class="mn-text">{{ section.settings.text }}</p>{%- endif -%}
       {%- if section.settings.button_label != blank -%}

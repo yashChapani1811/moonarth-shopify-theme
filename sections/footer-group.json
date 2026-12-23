@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "name": "t:sections.footer.name",
   "type": "footer",
@@ -10,7 +19,7 @@
           "settings": {
             "heading": "Explore",
             "label_1": "Engagement Rings",
-            "link_1": "shopify://collections/engagement-rings",
+            "link_1": "shopify://collections/all",
             "label_2": "Wedding Bands",
             "label_3": "Earrings",
             "label_4": "Necklaces",

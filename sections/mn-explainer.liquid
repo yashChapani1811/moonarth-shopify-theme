@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 <section class="mnp mnp-sec mnp-bg-light"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %} data-mnp-tabs>
   <div class="mnp-wrap">
     <div class="mnp-head mnp-head--center">{%- render 'mn-sec-head', s: s -%}</div>

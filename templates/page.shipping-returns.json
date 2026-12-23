@@ -85,7 +85,7 @@
     "timeline": {
       "type": "mn-timeline",
       "settings": {
-        "eyebrow": "From our bench to your hand",
+        "eyebrow": "",
         "heading": "How Long Will My Order Take?",
         "text": "Because every piece is made to order, most rings reach you in 2–3 weeks from the day you order. Here is what happens along the way.",
         "text_mobile": "Most made-to-order rings reach you in 2–3 weeks.",
@@ -147,7 +147,7 @@
         "layout": "split",
         "background": "light",
         "anchor": "rates",
-        "eyebrow": "Delivery times & costs",
+        "eyebrow": "",
         "heading": "International Shipping Rates",
         "text": "<p>Standard shipping is free on every order, to every country we deliver to. Delivery times below start from the day your order is dispatched, after it has been made.</p><p>All parcels are shipped by a fully insured express courier and need a signature on delivery.</p>",
         "text_mobile": "<p>Standard shipping is free to every country we deliver to. Times start from dispatch.</p>",
@@ -169,7 +169,7 @@
         "tone": "alt",
         "height": 600,
         "height_mobile": 720,
-        "eyebrow": "What arrives at your door",
+        "eyebrow": "",
         "heading": "Ready to Give, Ready to Wear",
         "body": "<p>Your piece arrives in a Dazzluxe ring box inside plain, tamper-proof outer packaging, so no one can guess what is inside.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Certificate of authenticity for your metal</li><li>Care guide and polishing cloth</li></ul>",
         "body_mobile": "<p>A Dazzluxe ring box inside plain, tamper-proof outer packaging.</p><ul><li>Signature Dazzluxe gift box</li><li>Diamond or moissanite certificate</li><li>Metal certificate of authenticity</li><li>Care guide and polishing cloth</li></ul>",
@@ -183,7 +183,7 @@
       "type": "mn-steps-row",
       "settings": {
         "anchor": "returns",
-        "eyebrow": "30-day returns",
+        "eyebrow": "",
         "heading": "Not in Love? Send It Back",
         "text": "We want you to love what you wear every day. If your piece is not right, return it within 30 days of delivery for a full refund. Return shipping is free and insured.",
         "text_mobile": "Return within 30 days of delivery for a full refund. Return shipping is free and insured.",
@@ -257,7 +257,7 @@
       "type": "mn-value-cards",
       "settings": {
         "style": "links",
-        "eyebrow": "Looked after for life",
+        "eyebrow": "",
         "heading": "Resizing, Exchanges & Warranty"
       },
       "blocks": {
@@ -301,7 +301,7 @@
     "faq": {
       "type": "mn-faq",
       "settings": {
-        "eyebrow": "Shipping questions",
+        "eyebrow": "",
         "heading": "Shipping & Returns FAQ",
         "style": "serif",
         "background": "light",
@@ -370,7 +370,7 @@
         "tone": "main",
         "height": 560,
         "height_mobile": 680,
-        "eyebrow": "We are here to help",
+        "eyebrow": "",
         "heading": "Questions About Your Order?",
         "body": "<p>Our customer care team replies within 24 hours, Monday to Saturday. Have your order number ready.</p>",
         "body_mobile": "<p>We reply within 24 hours, Monday to Saturday.</p>",

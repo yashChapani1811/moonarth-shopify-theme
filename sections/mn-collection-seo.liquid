@@ -10,7 +10,7 @@
 {%- assign use_blocks = false -%}
 {%- if section.blocks.size > 0 -%}{%- assign use_blocks = true -%}{%- endif -%}
 {%- if use_blocks or body != blank -%}
-{{ 'mn-collection.css' | asset_url | stylesheet_tag }}
+
 <section class="mn mn-section mn-cseo"{% if s.anchor != blank %} id="{{ s.anchor | handleize }}"{% endif %}>
   <div class="mn-wrap mn-cseo__wrap">
     <div class="mn-cseo__body{% if s.collapse %} is-collapsed{% endif %}" id="mn-cseo-{{ section.id }}">

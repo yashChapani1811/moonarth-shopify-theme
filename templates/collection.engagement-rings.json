@@ -61,20 +61,23 @@
           "type": "shape",
           "settings": {
             "shape": "Cushion"
-          }
+          },
+          "disabled": true
         },
         "shape_6": {
           "type": "shape",
           "settings": {
             "shape": "Elongated Cushion",
             "label": "Elongated"
-          }
+          },
+          "disabled": true
         },
         "shape_7": {
           "type": "shape",
           "settings": {
             "shape": "Princess"
-          }
+          },
+          "disabled": true
         },
         "shape_8": {
           "type": "shape",
@@ -92,7 +95,8 @@
           "type": "shape",
           "settings": {
             "shape": "Asscher"
-          }
+          },
+          "disabled": true
         },
         "why_1": {
           "type": "why",
@@ -184,7 +188,7 @@
     "guides": {
       "type": "mn-guides",
       "settings": {
-        "eyebrow": "Before you choose",
+        "eyebrow": "",
         "heading": "Guides Worth Reading"
       },
       "blocks": {
@@ -455,7 +459,7 @@
       "type": "mn-reviews",
       "disabled": true,
       "settings": {
-        "eyebrow": "From our customers",
+        "eyebrow": "",
         "heading": "Rings They Said Yes To",
         "button_label": "Read all reviews",
         "button_link": ""
@@ -504,7 +508,7 @@
     "categories": {
       "type": "mn-categories",
       "settings": {
-        "eyebrow": "Keep exploring",
+        "eyebrow": "",
         "heading": "Explore Other Categories",
         "button_label": "",
         "button_link": ""

@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 <section class="mnp mnp-featured">
   <div class="mnp-wrap">
     <h2 class="mnp-h2 mnp-h2--sm mnp-featured__title">{%- if s.heading_mobile != blank -%}<span class="mnp-hide-m">{{ s.heading }}</span><span class="mnp-show-m">{{ s.heading_mobile }}</span>{%- else -%}{{ s.heading }}{%- endif -%}</h2>

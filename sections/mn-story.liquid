@@ -1,5 +1,5 @@
 {%- assign s = section.settings -%}
-{{ 'mn-pages.css' | asset_url | stylesheet_tag }}
+
 <section class="mnp mnp-story"{% if s.anchor != blank %} id="{{ s.anchor }}"{% endif %}>
   <div class="mnp-wrap">
     <div class="mnp-story__row">
@@ -15,7 +15,7 @@
             {%- if s.portrait != blank -%}
               <div class="mnp-quote__img">{{ s.portrait | image_url: width: 160 | image_tag: loading: 'lazy', alt: s.portrait.alt | default: '' }}</div>
             {%- else -%}
-              <div class="mnp-quote__img mnp-ph"><span class="mnp-ph__label">Photo</span></div>
+              {%- if request.design_mode -%}<div class="mnp-quote__img mnp-ph"><span class="mnp-ph__label">Photo</span></div>{%- endif -%}
             {%- endif -%}
             <div>
               <blockquote><span{% if s.quote_mobile != blank %} class="mnp-hide-m"{% endif %}>“{{ s.quote }}”</span>{% if s.quote_mobile != blank %}<span class="mnp-show-m">“{{ s.quote_mobile }}”</span>{% endif %}</blockquote>
