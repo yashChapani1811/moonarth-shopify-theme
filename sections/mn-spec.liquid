@@ -1,0 +1,33 @@
+{%- comment -%} What comes with a ring, set out like the lines of a certificate. {%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="mn mn-spec">
+  <div class="mn-wrap mn-spec__grid">
+    <div class="mn-spec__media mn-media">{%- if s.image != blank -%}{{ s.image | image_url: width: 1254 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 42vw, 100vw', widths: '500, 800, 1000, 1254', alt: s.image.alt }}{%- endif -%}</div>
+    <div class="mn-spec__copy">
+      <h2 class="mn-title">{{ s.heading }}</h2>
+      <dl class="mn-spec__list">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}><dt>{{ block.settings.label }}</dt><dd><strong>{{ block.settings.value }}</strong>{%- if block.settings.text != blank -%}<span>{{ block.settings.text }}</span>{%- endif -%}</dd></div>
+        {%- endfor -%}
+      </dl>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Dazzluxe ring details",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What You Receive" }
+  ],
+  "blocks": [
+    { "type": "line", "name": "Line", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Metal" },
+      { "type": "text", "id": "value", "label": "Main text", "default": "Solid 14k or 18k gold" },
+      { "type": "text", "id": "text", "label": "Smaller text" }
+    ] }
+  ],
+  "presets": [{ "name": "Dazzluxe ring details" }]
+}
+{% endschema %}

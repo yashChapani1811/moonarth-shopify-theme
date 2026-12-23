@@ -19,12 +19,19 @@
         <span class="mn-hide-mobile">{{ s.view_all_label }}</span><span class="mn-show-mobile">{{ s.view_all_label_mobile | default: s.view_all_label }}</span>
       </a>
     </div>
-    <div class="mn-row mn-products__row" style="--mn-cols: {{ s.columns }}; --mn-mobile-w: 16rem;">
-      {%- for product in col.products limit: s.limit -%}
-        <article class="mn-product">
+    <div class="mn-row mn-products__row" data-lead="{{ s.lead }}" style="--mn-cols: {{ s.columns }}; --mn-mobile-w: 16rem;">
+      {%- liquid
+        assign list = s.products
+        if list == blank or list.count == 0
+          assign list = col.products
+        endif
+      -%}
+      {%- for product in list limit: s.limit -%}
+        <article class="mn-product{% if s.lead and forloop.first %} mn-product--lead{% endif %}">
           <a href="{{ product.url }}" class="mn-product__media mn-media mn-ratio-11 {% if product.featured_media == blank %}mn-ph{% endif %}">
             {%- if product.featured_media != blank -%}
-              {{ product.featured_media | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 20vw, 160px', widths: '320, 500, 700', alt: product.featured_media.alt | default: product.title }}
+              {%- if s.lead and forloop.first -%}{%- assign psz = '(min-width: 990px) 48vw, 100vw' -%}{%- else -%}{%- assign psz = '(min-width: 990px) 23vw, 50vw' -%}{%- endif -%}
+              {{ product.featured_media | image_url: width: 1024 | image_tag: loading: 'lazy', sizes: psz, widths: '320, 500, 700, 1024', alt: product.featured_media.alt | default: product.title }}
             {%- else -%}
               {% render 'mn-ring-placeholder', size: 64 %}
             {%- endif -%}
@@ -54,6 +61,8 @@
   "name": "Dazzluxe best sellers",
   "settings": [
     { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "product_list", "id": "products", "label": "Chosen products", "limit": 12, "info": "Leave empty to use the collection" },
+    { "type": "checkbox", "id": "lead", "label": "Show the first product large", "default": false },
     { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 5 },
     { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 3, "max": 6, "step": 1, "default": 5 },
     { "type": "text", "id": "eyebrow", "label": "Small line above heading", "default": "Best sellers" },

@@ -12,7 +12,8 @@
     "hero": {
       "type": "mn-hero",
       "settings": {
-        "layout": "split",
+        "layout": "collage",
+        "image_2": "shopify://shop_images/dazzluxe-products-ring-closeup.jpg",
         "video_url": "",
         "image": "shopify://shop_images/dazzluxe-engagement-oval-solitaire.jpg",
         "mobile_image_only": false,
@@ -66,6 +67,7 @@
         "t3",
         "t4"
       ],
+      "disabled": true,
       "settings": {}
     },
     "categories": {
@@ -134,6 +136,7 @@
         "c5",
         "c6"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "Find Your Perfect Piece",
@@ -152,19 +155,27 @@
         "text": "Designed for the moment you'll remember forever. Lab-grown diamond and moissanite rings in solid gold.",
         "button_label": "Explore the Collection",
         "button_link": "shopify://collections/all",
-        "full_width": false
+        "full_width": true
       }
     },
     "best_sellers": {
       "type": "mn-products",
       "settings": {
         "collection": "all",
-        "limit": 8,
+        "products": [
+          "moonarth-oval-solitaire-with-bold-band",
+          "moonarth-emerald-cut-hidden-halo-solitaire-ring",
+          "moonarth-oval-bezel-solitaire-engagement-ring",
+          "moonarth-oval-pave-engagement-ring",
+          "moonarth-oval-and-emerald-two-stone-ring"
+        ],
+        "lead": true,
+        "limit": 5,
         "columns": 4,
         "eyebrow": "",
-        "heading": "Most Loved by Dazzluxe",
-        "heading_mobile": "Most Loved",
-        "view_all_label": "View all best sellers",
+        "heading": "Rings to Begin With",
+        "heading_mobile": "Rings to Begin With",
+        "view_all_label": "View all rings",
         "view_all_label_mobile": "View all"
       }
     },
@@ -210,6 +221,7 @@
         "v3",
         "v4"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "Crafted With Intention",
@@ -218,6 +230,7 @@
     },
     "custom_design": {
       "type": "mn-feature-box",
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "Your Vision, Our Craft",
@@ -261,6 +274,7 @@
         "r2",
         "r3"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "",
         "heading": "Loved Around the World"
@@ -404,6 +418,7 @@
         "link": "shopify://collections/all",
         "base_url": "/collections/all",
         "border_top": false,
+        "counts": true,
         "soft": true
       }
     },
@@ -473,16 +488,186 @@
         "button_link": "shopify://pages/faq",
         "faq_schema": false
       }
+    },
+    "index": {
+      "type": "mn-index",
+      "blocks": {
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Engagement Rings",
+            "theme_image": "mn-cat-engagement-rings",
+            "link": "shopify://collections/all"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Wedding Bands",
+            "theme_image": "mn-cat-wedding-bands",
+            "link": "shopify://collections/wedding-bands"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Earrings",
+            "theme_image": "mn-cat-earrings",
+            "link": "shopify://collections/earrings"
+          }
+        },
+        "c4": {
+          "type": "category",
+          "settings": {
+            "title": "Bracelets",
+            "theme_image": "mn-cat-bracelets",
+            "link": "shopify://collections/bracelets"
+          }
+        },
+        "c5": {
+          "type": "category",
+          "settings": {
+            "title": "Necklaces",
+            "theme_image": "mn-cat-necklaces",
+            "link": "shopify://collections/necklaces"
+          }
+        },
+        "c6": {
+          "type": "category",
+          "settings": {
+            "title": "Tennis Jewellery",
+            "theme_image": "mn-cat-tennis-jewellery",
+            "link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6"
+      ],
+      "settings": {
+        "heading": "Find Your Perfect Piece",
+        "link_label": "Shop all jewellery",
+        "link": "shopify://collections/all"
+      }
+    },
+    "spec": {
+      "type": "mn-spec",
+      "blocks": {
+        "l1": {
+          "type": "line",
+          "settings": {
+            "label": "Stone",
+            "value": "Lab-grown diamond or moissanite",
+            "text": "Every centre stone comes with its certificate."
+          }
+        },
+        "l2": {
+          "type": "line",
+          "settings": {
+            "label": "Metal",
+            "value": "Solid 14k or 18k gold, or platinum",
+            "text": "Never plated, never hollow."
+          }
+        },
+        "l3": {
+          "type": "line",
+          "settings": {
+            "label": "Making",
+            "value": "7–14 business days at the bench",
+            "text": "Made for you in Surat, after you order."
+          }
+        },
+        "l4": {
+          "type": "line",
+          "settings": {
+            "label": "Delivery",
+            "value": "Free, insured and tracked",
+            "text": "To more than 50 countries."
+          }
+        },
+        "l5": {
+          "type": "line",
+          "settings": {
+            "label": "Returns",
+            "value": "30 days to decide",
+            "text": "Return shipping is free."
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4",
+        "l5"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/dazzluxe-engagement-hidden-halo.jpg",
+        "heading": "What You Receive"
+      }
+    },
+    "bench": {
+      "type": "mn-bench",
+      "blocks": {
+        "p1": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-custom-step-1-idea.jpg",
+            "caption": "Your idea, a sketch or a photo"
+          }
+        },
+        "p2": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-custom-step-2-3d.jpg",
+            "caption": "A 3D design you approve"
+          }
+        },
+        "p3": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-custom-step-3-setting.jpg",
+            "caption": "The stone, set by hand"
+          }
+        },
+        "p4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/dazzluxe-custom-step-4-delivery.jpg",
+            "caption": "Boxed and sent to you"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {
+        "heading": "Your Vision, Our Craft",
+        "text": "Share a sketch, a photo or just an idea. Our designers in India turn it into CAD, then into a piece made only for you.",
+        "button_label": "Start Your Custom Design",
+        "button_link": "shopify://pages/custom-design"
+      }
     }
   },
   "order": [
     "hero",
     "trust",
+    "index",
     "categories",
     "best_sellers",
     "shapes",
-    "promise",
     "engagement",
+    "spec",
+    "promise",
+    "bench",
     "custom_design",
     "reviews",
     "gallery",

@@ -32,14 +32,14 @@ Dark bands are solid wine. No gradients except the shade behind text on a photo.
 
 ## Components
 - Buttons: 5.2rem tall, 4px corners, sentence case. One filled and one outlined at most.
-- Card lists: a hairline on top, no frame, no fill.
-- Category cards: 3:4 photo with the name on it. Four across with arrows on desktop, two across on mobile.
+- Facts, promises and guides are ruled lines: name on the left, explanation on the right. No icon grids and no rows of equal cards.
+- Home categories are an index of names; the photo changes with the name. On mobile each name has a small photo.
 - Product cards: square photo, name in Figtree, price in medium weight.
 - FAQ and forms: heading in the left 4 columns, content in the right 8.
 - Tables: ruled, no filled header. Our own column is tinted.
 
 ## Motion
-200 to 250ms ease on hover. Small rise on scroll. All of it is off under `prefers-reduced-motion`.
+200 to 250ms ease on hover only. Nothing on the page is hidden until it is scrolled to, and nothing animates in on load. Photo frames carry a tone so a slow photo never shows as a white gap.
 
 ## Files
-`assets/mn-system.css` loads last and holds these rules. Change tokens there or in `assets/moonarth.css` before writing page-specific styles.
+`assets/mn-editorial.css` loads last and sets the catalogue layouts. `assets/mn-system.css` loads just before it and holds these rules. Change tokens there or in `assets/moonarth.css` before writing page-specific styles.

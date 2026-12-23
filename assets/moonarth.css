@@ -390,21 +390,6 @@ a:hover .mn-media img { transform: scale(1.03); }
 @keyframes mnZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Hero entrance on first paint: eyebrow, title, text, buttons rise in sequence */
-  #MainContent > .shopify-section:first-child :is(.mn-eyebrow, .mnp-eyebrow, h1, .mn-chero__text, .mnp-lead, .mn-lead, .mn-hero__text, .mn-btn) {
-    animation: mnUp .8s var(--mn-ease-out) backwards;
-  }
-  #MainContent > .shopify-section:first-child :is(.mn-eyebrow, .mnp-eyebrow) { animation-delay: .05s; }
-  #MainContent > .shopify-section:first-child h1 { animation-delay: .15s; }
-  #MainContent > .shopify-section:first-child :is(.mn-chero__text, .mnp-lead, .mn-lead, .mn-hero__text) { animation-delay: .28s; }
-  #MainContent > .shopify-section:first-child .mn-btn { animation-delay: .4s; }
-  #MainContent > .shopify-section:first-child :is(.mn-hero__media, .mnp-ov__bg, .mnp-hero__media) img { animation: mnZoom 1.6s var(--mn-ease-soft) backwards; }
-  .mn-crumbs, .mnpd-crumbs { animation: mnFade .6s ease-out backwards; }
-
-  /* Scroll reveal */
-  .mn-rv { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--mn-ease-out) var(--rv-d, 0ms), transform .7s var(--mn-ease-out) var(--rv-d, 0ms); }
-  .mn-rv.is-in { opacity: 1; transform: none; }
-  .mn-rv--media.is-in img { animation: mnZoom 1.2s var(--mn-ease-soft) var(--rv-d, 0ms) backwards; }
 
   /* Hover: gentle lift on content cards */
   @media (hover: hover) {
@@ -434,9 +419,9 @@ a:hover .mn-media img { transform: scale(1.03); }
   .mn-ring__img { transition: transform .6s ease, opacity .3s ease; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mn-rv { opacity: 1 !important; transform: none !important; }
+
 }
-@media print { .mn-rv { opacity: 1 !important; transform: none !important; } }
+
 
 /* Contact form (contact + custom design pages) in brand style */
 .contact.page-width { max-width: 72rem; padding-left: 2rem; padding-right: 2rem; }
