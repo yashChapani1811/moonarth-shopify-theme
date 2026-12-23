@@ -22,10 +22,9 @@ the branch.
 ### 2. Client's production store (Shopify's GitHub connection, free)
 The client store connects its theme to `main` with Shopify's own GitHub
 integration. It needs no GitHub Actions minutes, and the client needs no GitHub
-account: Yash connects it while logged in to the client store as a collaborator
-(collaborators don't use a staff seat).
+account: Yash connects it in the browser profile signed in as the store owner.
 
-1. Log in to the client store (fxv1x3-uj) as collaborator.
+1. Open the client store (fxv1x3-uj) in that profile.
 2. Online Store > Themes > Add theme > **Connect from GitHub**. Sign in with
    Yash's GitHub, allow the Shopify app access to `moonarth-shopify-theme`.
 3. Pick repo `moonarth-shopify-theme`, branch **`main`**. A new theme is created.
