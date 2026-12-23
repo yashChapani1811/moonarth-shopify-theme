@@ -58,7 +58,7 @@ const [BRAND_OLD, BRAND_NEW] = (process.env.RENAME_BRAND || "").split("=>").map(
 // Product handle in the target store.
 const targetHandle = (h) => (STRIP_HANDLE_PREFIX && h.startsWith(STRIP_HANDLE_PREFIX) ? h.slice(STRIP_HANDLE_PREFIX.length) : h);
 const brand = (t) => (t && BRAND_OLD && BRAND_NEW ? t.replaceAll(BRAND_OLD, BRAND_NEW) : t);
-// Collections that are empty and manual in the source get these rules in the
+// Collections that hold no products in the source get these rules in the
 // target, so new products join them automatically.
 const SMART_WHEN_EMPTY = {
   "engagement-rings": { appliedDisjunctively: false, rules: [{ column: "TYPE", relation: "EQUALS", condition: "Engagement Ring" }] },
@@ -379,7 +379,7 @@ async function copyCollections() {
   for (const c of cols) {
     srcHandle.Collection.set(c.id, c.handle);
     const smart = SMART_WHEN_EMPTY[c.handle];
-    if (smart && !c.ruleSet) {
+    if (smart) {
       const inside = await src(Q_COLLECTION_PRODUCTS, { id: c.id, after: null });
       if (!inside.collection.products.nodes.length) c.ruleSet = smart;
     }

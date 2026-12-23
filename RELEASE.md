@@ -92,7 +92,7 @@ What it copies, and what it doesn't:
   Files, under the same file name. Photos already in the client store are kept.
 - The workflow drops the `moonarth-` prefix from product handles and writes
   Dazzluxe instead of Moonarth in vendor, SEO and image alt text.
-- An empty Engagement Rings collection is created as an automatic one that holds
+- If Engagement Rings holds no products on the dev store, the copy gives it a rule that holds
   every product of type "Engagement Ring".
 - Products with options, variants, prices, SKUs, weights, images, SEO, template
   and metafields. Active products are published to the Online Store channel.
