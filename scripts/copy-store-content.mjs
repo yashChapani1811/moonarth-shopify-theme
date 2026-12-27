@@ -249,7 +249,7 @@ const Q_SRC_PRODUCTS = `query($after: String) {
       category { id }
       seo { title description }
       options { name position optionValues { name } }
-      media(first: 50) { nodes { mediaContentType alt
+      media(first: 50) { nodes { id mediaContentType alt
         ... on MediaImage { image { url } }
         ... on Video { originalSource { url } }
         ... on ExternalVideo { originUrl }
@@ -262,6 +262,7 @@ const Q_SRC_VARIANTS = `query($id: ID!, $after: String) {
   product(id: $id) { variants(first: 50, after: $after) {
     nodes { id title sku barcode price compareAtPrice taxable inventoryPolicy position
       selectedOptions { name value }
+      media(first: 1) { nodes { id } }
       inventoryItem { tracked requiresShipping measurement { weight { unit value } } }
       metafields(first: 10) { nodes { namespace key type value } } }
     pageInfo { hasNextPage endCursor } } } }`;
@@ -293,6 +294,37 @@ async function publish(id, what) {
   const data = await dst(`mutation($id: ID!, $pub: ID!) {
     publishablePublish(id: $id, input: [{ publicationId: $pub }]) { userErrors { field message } } }`, { id, pub });
   userErrors(data.publishablePublish, `publish ${what}`);
+}
+
+// Links each variant to its photo (yellow, white, rose). Photos match by position,
+// and a variant that already has a photo in the target store is left alone.
+async function copyVariantPhotos(p, variants, id) {
+  const wantPos = new Map();
+  for (const v of variants) {
+    const mid = v.media.nodes[0]?.id;
+    const pos = mid ? p.media.nodes.findIndex((m) => m.id === mid) : -1;
+    if (pos >= 0) wantPos.set(optKey(v.selectedOptions), pos);
+  }
+  if (!wantPos.size) return;
+  let t;
+  for (let i = 0; i < 20; i++) {
+    t = (await dst(`query($id: ID!) { product(id: $id) { media(first: 50) { nodes { id status } }
+      variants(first: 250) { nodes { id selectedOptions { name value } media(first: 1) { nodes { id } } } } } }`, { id })).product;
+    if (t.media.nodes.every((m) => m.status === "READY" || m.status === "FAILED")) break;
+    await sleep(2000);
+  }
+  if (t.media.nodes.length !== p.media.nodes.length) return warn(`product ${p.handle}: photo counts differ, variant photos not linked`);
+  const updates = [];
+  for (const v of t.variants.nodes) {
+    const m = t.media.nodes[wantPos.get(optKey(v.selectedOptions))];
+    if (!m || v.media.nodes.length) continue;
+    if (m.status !== "READY") { warn(`product ${p.handle}: a variant photo isn't ready, run again`); continue; }
+    updates.push({ id: v.id, mediaId: m.id });
+  }
+  if (!updates.length) return;
+  const data = await dst(`mutation($id: ID!, $variants: [ProductVariantsBulkInput!]!) {
+    productVariantsBulkUpdate(productId: $id, variants: $variants) { userErrors { field message } } }`, { id, variants: updates });
+  if (!userErrors(data.productVariantsBulkUpdate, `product ${p.handle} variant photos`)) bump("products with variant photos linked");
 }
 
 async function copyProducts() {
@@ -350,6 +382,7 @@ async function copyProducts() {
     if (userErrors(r, `product ${p.handle}`) || !r.product) continue;
     dstId.Product.set(p.handle, r.product.id);
     bump(existing ? "products updated" : "products created");
+    await copyVariantPhotos(p, variants, r.product.id);
     if (p.status === "ACTIVE") await publish(r.product.id, `product ${p.handle}`);
   }
 }
