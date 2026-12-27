@@ -15,6 +15,10 @@ on:
         description: "Only these steps (comma list): files,definitions,products,collections,pages,menus,redirects. Blank = all"
         type: string
         default: ""
+      handles:
+        description: "Only these products and collections (comma list of client store handles). Blank = all"
+        type: string
+        default: ""
 
 concurrency:
   group: copy-content
@@ -35,6 +39,7 @@ jobs:
       RENAME_BRAND: "Moonarth=>Dazzluxe"
       DRY_RUN: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run }}
       ONLY: ${{ inputs.only }}
+      HANDLES: ${{ inputs.handles }}
     steps:
       - name: Check secrets
         run: |

@@ -21,6 +21,8 @@
 //   TARGET_CLIENT_ID, TARGET_CLIENT_SECRET
 //   SOURCE_ACCESS_TOKEN / TARGET_ACCESS_TOKEN   optional: a fixed shpat_ token instead of client ID/secret
 //   ONLY        optional, comma list of: files,definitions,products,collections,pages,menus,redirects (default all)
+//   HANDLES     optional, comma list of product and collection handles as they are in the
+//               target store: only those products and collections are copied
 //   DRY_RUN     "true" = read both stores and report what would change, write nothing
 //   STRIP_HANDLE_PREFIX  optional, removed from product handles in the target, e.g. "moonarth-"
 //   RENAME_BRAND         optional, "Old=>New", applied to product vendor, SEO and image alt text
@@ -29,6 +31,8 @@
 // Needs Node 18+ (built-in fetch). No npm packages.
 
 const API_VERSION = process.env.API_VERSION || "2026-10";
+const HANDLES = new Set((process.env.HANDLES || "").split(",").map((h) => h.trim()).filter(Boolean));
+const wanted = (h) => !HANDLES.size || HANDLES.has(h);
 const DRY_RUN = String(process.env.DRY_RUN || "").toLowerCase() === "true";
 const ALL_STEPS = ["files", "definitions", "products", "collections", "pages", "menus", "redirects"];
 const ONLY = (process.env.ONLY || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
@@ -296,6 +300,7 @@ async function copyProducts() {
   const products = await all(src, Q_SRC_PRODUCTS, "products");
   for (const p of products) {
     p.handle = targetHandle(p.handle);
+    if (!wanted(p.handle)) continue;
     srcHandle.Product.set(p.id, p.handle);
     const variants = await all(src, Q_SRC_VARIANTS, "product.variants", { id: p.id });
     for (const v of variants) srcVariant.set(v.id, { productHandle: p.handle, title: v.title });
@@ -365,11 +370,49 @@ const Q_COLLECTION_PRODUCTS = `query($id: ID!, $after: String) {
 
 async function ensureProductIds() {
   // When "collections" or "menus" runs without "products", look the products up.
-  if (srcHandle.Product.size) return;
+  if (srcHandle.Product.size && !HANDLES.size) return;
   const list = await all(src, `query($after: String) { products(first: 250, after: $after) { nodes { id handle } pageInfo { hasNextPage endCursor } } }`, "products");
   for (const p of list) srcHandle.Product.set(p.id, targetHandle(p.handle));
   const tlist = await all(dst, `query($after: String) { products(first: 250, after: $after) { nodes { id handle } pageInfo { hasNextPage endCursor } } }`, "products");
   for (const p of tlist) dstId.Product.set(p.handle, p.id);
+}
+
+// Repeats the source store's hand-set product order (sortOrder MANUAL) in the target.
+async function copyProductOrder(c, id) {
+  const q = `query($id: ID!, $after: String) { collection(id: $id) {
+    products(first: 250, after: $after, sortKey: COLLECTION_DEFAULT) { nodes { id handle } pageInfo { hasNextPage endCursor } } } }`;
+  const want = (await all(src, q, "collection.products", { id: c.id })).map((n) => targetHandle(n.handle));
+  // Smart collections fill in the background, so wait until the products are there.
+  let have = [];
+  for (let i = 0; i < 15; i++) {
+    have = await all(dst, q, "collection.products", { id });
+    const got = new Set(have.map((n) => n.handle));
+    if (want.every((h) => got.has(h))) break;
+    await sleep(2000);
+  }
+  const ids = new Map(have.map((n) => [n.handle, n.id]));
+  const missing = want.filter((h) => !ids.has(h));
+  if (missing.length) warn(`collection ${c.handle}: ${missing.length} products aren't in it in the client store, so the order may differ (${missing.slice(0, 5).join(", ")})`);
+  const now = have.map((n) => n.handle);
+  const moves = [];
+  want.filter((h) => ids.has(h)).forEach((h, i) => {
+    if (now[i] === h) return;
+    now.splice(now.indexOf(h), 1);
+    now.splice(i, 0, h);
+    moves.push({ id: ids.get(h), newPosition: String(i) });
+  });
+  for (let i = 0; i < moves.length; i += 250) {
+    const data = await dst(`mutation($id: ID!, $moves: [MoveInput!]!) {
+      collectionReorderProducts(id: $id, moves: $moves) { job { id } userErrors { field message } } }`, { id, moves: moves.slice(i, i + 250) });
+    if (userErrors(data.collectionReorderProducts, `collection ${c.handle} order`)) return;
+    // Each batch starts from the order the one before it left.
+    const job = data.collectionReorderProducts.job?.id;
+    for (let n = 0; job && n < 30; n++) {
+      if ((await dst(`query($id: ID!) { job(id: $id) { done } }`, { id: job })).job?.done) break;
+      await sleep(1000);
+    }
+  }
+  if (moves.length) bump("collections reordered");
 }
 
 async function copyCollections() {
@@ -378,6 +421,7 @@ async function copyCollections() {
   const cols = await all(src, Q_SRC_COLLECTIONS, "collections");
   for (const c of cols) {
     srcHandle.Collection.set(c.id, c.handle);
+    if (!wanted(c.handle)) continue;
     const smart = SMART_WHEN_EMPTY[c.handle];
     if (smart) {
       const inside = await src(Q_COLLECTION_PRODUCTS, { id: c.id, after: null });
@@ -445,6 +489,7 @@ async function copyCollections() {
         userErrors(data.collectionAddProducts, `collection ${c.handle} add products`);
       }
     }
+    if (c.sortOrder === "MANUAL") await copyProductOrder(c, id);
     await publish(id, `collection ${c.handle}`);
   }
 }
