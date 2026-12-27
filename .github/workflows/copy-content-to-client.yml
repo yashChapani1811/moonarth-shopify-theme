@@ -12,7 +12,7 @@ on:
         type: boolean
         default: true
       only:
-        description: "Only these steps (comma list): files,definitions,products,collections,pages,menus,redirects. Blank = all"
+        description: "Only these steps (comma list): files,definitions,products,collections,pages,menus,redirects, or variant-photos. Blank = all"
         type: string
         default: ""
       handles:

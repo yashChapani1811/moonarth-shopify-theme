@@ -20,7 +20,9 @@
 //   SOURCE_CLIENT_ID, SOURCE_CLIENT_SECRET      Dev Dashboard app credentials (client credentials grant)
 //   TARGET_CLIENT_ID, TARGET_CLIENT_SECRET
 //   SOURCE_ACCESS_TOKEN / TARGET_ACCESS_TOKEN   optional: a fixed shpat_ token instead of client ID/secret
-//   ONLY        optional, comma list of: files,definitions,products,collections,pages,menus,redirects (default all)
+//   ONLY        optional, comma list of: files,definitions,products,collections,pages,menus,redirects (default all).
+//               Also "variant-photos": only links variants to their photos on products
+//               that are already in the target store, and changes nothing else
 //   HANDLES     optional, comma list of product and collection handles as they are in the
 //               target store: only those products and collections are copied
 //   DRY_RUN     "true" = read both stores and report what would change, write nothing
@@ -38,7 +40,7 @@ const ALL_STEPS = ["files", "definitions", "products", "collections", "pages", "
 const ONLY = (process.env.ONLY || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 const STEPS = ONLY.length ? ONLY : ALL_STEPS;
 for (const s of STEPS) {
-  if (!ALL_STEPS.includes(s)) fail(`Unknown step "${s}" in ONLY. Use: ${ALL_STEPS.join(", ")}`);
+  if (!ALL_STEPS.includes(s) && s !== "variant-photos") fail(`Unknown step "${s}" in ONLY. Use: ${ALL_STEPS.join(", ")}`);
 }
 
 // Metafield types whose value holds IDs from the source store. They are written
@@ -308,12 +310,15 @@ async function copyVariantPhotos(p, variants, id) {
   if (!wantPos.size) return;
   let t;
   for (let i = 0; i < 20; i++) {
-    t = (await dst(`query($id: ID!) { product(id: $id) { media(first: 50) { nodes { id status } }
+    t = (await dst(`query($id: ID!) { product(id: $id) { media(first: 50) { nodes { id status ... on MediaImage { image { url } } } }
       variants(first: 250) { nodes { id selectedOptions { name value } media(first: 1) { nodes { id } } } } } }`, { id })).product;
     if (t.media.nodes.every((m) => m.status === "READY" || m.status === "FAILED")) break;
     await sleep(2000);
   }
   if (t.media.nodes.length !== p.media.nodes.length) return warn(`product ${p.handle}: photo counts differ, variant photos not linked`);
+  // Same photos in the same order? Shopify may add its own ID to a file name.
+  const num = (m) => m.image?.url.split("?")[0].split("/").pop().match(/-(\d+)(?=[_.])/)?.[1];
+  if (t.media.nodes.some((m, i) => num(m) !== num(p.media.nodes[i]))) return warn(`product ${p.handle}: photo order differs, variant photos not linked`);
   const updates = [];
   for (const v of t.variants.nodes) {
     const m = t.media.nodes[wantPos.get(optKey(v.selectedOptions))];
@@ -322,9 +327,21 @@ async function copyVariantPhotos(p, variants, id) {
     updates.push({ id: v.id, mediaId: m.id });
   }
   if (!updates.length) return;
+  if (DRY_RUN) { bump("products to link variant photos on"); return; }
   const data = await dst(`mutation($id: ID!, $variants: [ProductVariantsBulkInput!]!) {
     productVariantsBulkUpdate(productId: $id, variants: $variants) { userErrors { field message } } }`, { id, variants: updates });
   if (!userErrors(data.productVariantsBulkUpdate, `product ${p.handle} variant photos`)) bump("products with variant photos linked");
+}
+
+async function linkVariantPhotos() {
+  console.log("\n== Variant photos");
+  for (const p of await all(src, Q_SRC_PRODUCTS, "products")) {
+    p.handle = targetHandle(p.handle);
+    if (!wanted(p.handle)) continue;
+    const existing = (await dst(Q_DST_PRODUCT, { handle: p.handle })).productByIdentifier;
+    if (!existing) { warn(`product ${p.handle} isn't in the client store`); continue; }
+    await copyVariantPhotos(p, await all(src, Q_SRC_VARIANTS, "product.variants", { id: p.id }), existing.id);
+  }
 }
 
 async function copyProducts() {
@@ -774,6 +791,7 @@ async function main() {
   if (STEPS.includes("definitions") || STEPS.includes("collections")) await loadDefinitionMaps();
   if (STEPS.includes("definitions")) await copyDefinitions();
   if (STEPS.includes("products")) await copyProducts();
+  if (STEPS.includes("variant-photos")) await linkVariantPhotos();
   if (STEPS.includes("collections")) await copyCollections();
   if (STEPS.includes("pages")) await copyPages();
   if (STEPS.includes("menus")) await copyMenus();
