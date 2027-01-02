@@ -15,6 +15,10 @@ on:
         description: "Only these steps (comma list): files,definitions,products,collections,pages,menus,redirects. Blank = all"
         type: string
         default: ""
+      new_pages_only:
+        description: "Pages: only create the ones the client store doesn't have, and leave its existing pages alone"
+        type: boolean
+        default: true
 
 concurrency:
   group: copy-content
@@ -35,6 +39,7 @@ jobs:
       RENAME_BRAND: "Moonarth=>Dazzluxe"
       DRY_RUN: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run }}
       ONLY: ${{ inputs.only }}
+      NEW_PAGES_ONLY: ${{ inputs.new_pages_only }}
     steps:
       - name: Check secrets
         run: |

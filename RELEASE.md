@@ -91,7 +91,8 @@ Same as above on the dev store, with these scopes:
    Leave **dry_run** ticked the first time. The run's summary page lists what
    it would create or update, plus any warnings.
 2. Run it again with **dry_run** unticked to copy for real. Use **only** to run
-   one part, for example `pages,menus`.
+   one part, for example `pages,menus`. **new_pages_only** stays ticked unless
+   you want to overwrite the client's existing pages with the dev versions.
 
 What it copies, and what it doesn't:
 - Theme photos: every image the theme's JSON files use from the dev store's

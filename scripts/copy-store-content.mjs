@@ -21,6 +21,7 @@
 //   TARGET_CLIENT_ID, TARGET_CLIENT_SECRET
 //   SOURCE_ACCESS_TOKEN / TARGET_ACCESS_TOKEN   optional: a fixed shpat_ token instead of client ID/secret
 //   ONLY        optional, comma list of: files,definitions,products,collections,pages,menus,redirects (default all)
+//   NEW_PAGES_ONLY  "true" = create pages the target store does not have, and leave its existing pages alone
 //   DRY_RUN     "true" = read both stores and report what would change, write nothing
 //   STRIP_HANDLE_PREFIX  optional, removed from product handles in the target, e.g. "moonarth-"
 //   RENAME_BRAND         optional, "Old=>New", applied to product vendor, SEO and image alt text
@@ -30,6 +31,7 @@
 
 const API_VERSION = process.env.API_VERSION || "2026-10";
 const DRY_RUN = String(process.env.DRY_RUN || "").toLowerCase() === "true";
+const NEW_PAGES_ONLY = String(process.env.NEW_PAGES_ONLY || "").toLowerCase() === "true";
 const ALL_STEPS = ["files", "definitions", "products", "collections", "pages", "menus", "redirects"];
 const ONLY = (process.env.ONLY || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 const STEPS = ONLY.length ? ONLY : ALL_STEPS;
@@ -465,6 +467,7 @@ async function copyPages() {
     srcHandle.Page.set(p.id, p.handle);
     if (SKIP_PAGES.has(p.handle)) continue;
     const id = byHandle.get(p.handle);
+    if (id && NEW_PAGES_ONLY) { dstId.Page.set(p.handle, id); bump("existing pages left alone"); continue; }
     const page = {
       title: p.title, handle: p.handle, body: p.body, isPublished: p.isPublished,
       templateSuffix: p.templateSuffix || null,
