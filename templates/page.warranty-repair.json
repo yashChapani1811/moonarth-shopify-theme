@@ -1,0 +1,282 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": true,
+        "tone": "main",
+        "height": 600,
+        "height_mobile": 640,
+        "crumb_parent": "Help",
+        "crumb_parent_link": "/pages/faq",
+        "crumb": "Warranty & Repair",
+        "align": "right",
+        "theme_image": "mn-about-craft",
+        "eyebrow": "Warranty & repair",
+        "heading": "Looked After for Life",
+        "body": "<p>Every Dazzluxe piece comes with a lifetime warranty against manufacturing defects. And if it ever needs a repair or a new size, we can help with that too.</p>",
+        "button_1": "Start a claim",
+        "link_1": "/pages/contact",
+        "button_2": "See what is covered",
+        "link_2": "/pages/warranty-repair#covered"
+      }
+    },
+    "facts": {
+      "type": "mn-facts",
+      "blocks": {
+        "b1": {
+          "type": "fact",
+          "settings": {
+            "icon": "shield",
+            "title": "Lifetime warranty",
+            "text": "Against manufacturing defects"
+          }
+        },
+        "b2": {
+          "type": "fact",
+          "settings": {
+            "icon": "resize",
+            "title": "First resize free",
+            "text": "Within 60 days of delivery"
+          }
+        },
+        "b3": {
+          "type": "fact",
+          "settings": {
+            "icon": "star",
+            "title": "Free re-plating",
+            "text": "For white gold, for life"
+          }
+        },
+        "b4": {
+          "type": "fact",
+          "settings": {
+            "icon": "check-clock",
+            "title": "Free yearly check",
+            "text": "Clean and claw check"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "style": "velvet"
+      }
+    },
+    "covered": {
+      "type": "mn-checklists",
+      "blocks": {
+        "b1": {
+          "type": "list",
+          "settings": {
+            "heading": "What the warranty covers",
+            "mark": "check",
+            "items": "Defects in how your piece was made\nStones that come loose in normal wear\nFaults in the setting or claws\nMoissanite that turns cloudy or changes colour"
+          }
+        },
+        "b2": {
+          "type": "list",
+          "settings": {
+            "heading": "What it does not cover",
+            "mark": "cross",
+            "items": "Loss or theft\nAccidental damage, such as a bent band or chipped stone\nEveryday wear, such as fine scratches\nChanges or repairs made by another jeweller"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {
+        "anchor": "covered"
+      }
+    },
+    "services": {
+      "type": "mn-value-cards",
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "icon": "resize",
+            "title": "Resizing",
+            "text": "Your first resize within 60 days of delivery is free, with shipping both ways. Most take 5–7 business days. Full pavé and eternity bands can only be resized a little.",
+            "link_label": "Find your size",
+            "link": "/pages/ring-size-guide"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "icon": "star",
+            "title": "White gold re-plating",
+            "text": "A fresh rhodium finish brings back the bright white colour. Free for life.",
+            "link_label": "Ask for re-plating",
+            "link": "/pages/contact"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "icon": "check-clock",
+            "title": "Cleaning and claw check",
+            "text": "We clean your piece and check that every stone is secure. Free once a year, for life.",
+            "link_label": "Book a check",
+            "link": "/pages/contact"
+          }
+        },
+        "b4": {
+          "type": "card",
+          "settings": {
+            "icon": "pen",
+            "title": "Repairs",
+            "text": "Bent band, damaged claw or missing stone? Send us photos and we will tell you what can be done and what it will cost.",
+            "link_label": "Ask about a repair",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "style": "links",
+        "eyebrow": "",
+        "heading": "Repairs and services",
+        "text": "Some of these are included with your piece. For anything else, we tell you the price before we start any work."
+      }
+    },
+    "claim": {
+      "type": "mn-steps-row",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Send us photos",
+            "text": "Contact us with your order number, a short description and clear photos of the problem."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "We review it",
+            "text": "We tell you whether it is covered by the warranty. If it is not, we give you a price for the repair."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "title": "Send your piece",
+            "text": "We share packing and shipping instructions so your piece is insured on its way to us."
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "title": "Get it back",
+            "text": "We repair it, check it and send it back to you, insured and tracked."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "How to make a claim",
+        "text": "Please do not send your piece back before you have heard from us, so that it travels insured.",
+        "button": "Start a claim",
+        "link": "/pages/contact",
+        "anchor": "claim"
+      }
+    },
+    "faq": {
+      "type": "mn-faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Do I need to register for the warranty?",
+            "answer": "<p>No. It starts when your piece is delivered. Keep your order number or confirmation email, because we will ask for it if you make a claim.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "What if you cannot repair my piece?",
+            "answer": "<p>If a manufacturing defect cannot be repaired, we will offer you a replacement or a refund.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Can my local jeweller work on my ring?",
+            "answer": "<p>They can, but work by another jeweller is not covered by our warranty and can affect a later claim. Ask us first.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Should I insure my ring?",
+            "answer": "<p>We recommend it. Our warranty does not cover loss, theft or accidents. Your home insurer may be able to add your ring to your policy.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "Does the warranty affect my legal rights?",
+            "answer": "<p>No. It is in addition to the rights you have by law.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Warranty FAQ",
+        "style": "serif",
+        "background": "ivory",
+        "button_label": "",
+        "footer_text": "More questions?",
+        "footer_link_label": "Read our full FAQ",
+        "footer_link": "/pages/faq",
+        "faq_schema": true
+      }
+    },
+    "consult": {
+      "type": "mn-consult",
+      "settings": {
+        "heading": "Not sure if it is covered?",
+        "text": "Send us a photo and your order number. We will take a look and tell you.",
+        "button_1": "Contact us",
+        "button_1_mobile": "Contact us",
+        "link_1": "/pages/contact",
+        "button_2": "Read the care guide",
+        "link_2": "/pages/jewellery-care-guide"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "facts",
+    "covered",
+    "services",
+    "claim",
+    "faq",
+    "consult"
+  ]
+}

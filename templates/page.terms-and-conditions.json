@@ -1,0 +1,181 @@
+{
+  "sections": {
+    "main": {
+      "type": "mn-policy",
+      "blocks": {
+        "b1": {
+          "type": "clause",
+          "settings": {
+            "title": "About these terms",
+            "text": "<p>In these terms, “Dazzluxe”, “we” and “us” mean Dazzluxe Jewellery, and “you” means the person using this website or placing an order.</p><p>By placing an order you accept these terms. You need to be at least 18, or have the permission of a parent or guardian, to buy from us.</p>"
+          }
+        },
+        "b2": {
+          "type": "clause",
+          "settings": {
+            "title": "Our jewellery",
+            "text": "<p>Every piece is made to order. We describe and photograph our designs as accurately as we can, but screens show colour differently, and photos are often larger than life.</p><p>Because each piece is finished by hand and each stone is individual, small differences in weight, measurements and appearance from the photos are normal. The stone, metal, colour and size you choose are written in your order confirmation.</p><p>We always say whether a stone is a lab-grown diamond or moissanite. Moissanite is a different gem from diamond and is never sold as one.</p>"
+          }
+        },
+        "b3": {
+          "type": "clause",
+          "settings": {
+            "title": "Prices",
+            "text": "<p>The price of your piece is the price shown at checkout when you place your order. Prices can change as gold and stone prices move, but a change never affects an order we have already confirmed.</p><p>If a piece was listed at a price that is clearly a mistake, we will contact you before making it. You can then confirm the order at the right price or cancel it for a full refund.</p>"
+          }
+        },
+        "b4": {
+          "type": "clause",
+          "settings": {
+            "title": "Your order",
+            "text": "<p>When you order, we email you an order confirmation with the full specification of your piece. Please check the size, metal, stone and any engraving straight away, and tell us if something is wrong.</p><p>Sometimes we cannot accept an order, for example if a stone is no longer available, a payment is not approved or we do not deliver to your address. If that happens we will tell you and refund anything you have paid.</p>"
+          }
+        },
+        "b5": {
+          "type": "clause",
+          "settings": {
+            "title": "Changes and cancellations",
+            "text": "<p>You can change or cancel your order free of charge within 24 hours of placing it. After that, work on your piece has usually started and changes may not be possible. <a href=\"/pages/contact\">Contact us</a> as soon as you can and we will tell you what we can still do.</p>"
+          }
+        },
+        "b6": {
+          "type": "clause",
+          "settings": {
+            "title": "Payment",
+            "text": "<p>You pay through our secure checkout. Our <a href=\"/pages/payment-policy\">Payment Policy</a> explains payment methods, currency and refunds.</p>"
+          }
+        },
+        "b7": {
+          "type": "clause",
+          "settings": {
+            "title": "Custom designs",
+            "text": "<p>For a custom design we share a quote and 3D renders before you pay anything. Revisions are free until you approve the final design. We start making your piece after you approve it, and fully custom pieces cannot be returned unless they are faulty or not what you approved.</p><p>Please only send us images or ideas that you have the right to use. We may decline a design that copies another maker’s protected work.</p>"
+          }
+        },
+        "b8": {
+          "type": "clause",
+          "settings": {
+            "title": "Delivery",
+            "text": "<p>Most pieces are made and dispatched within 7–14 business days. Fully custom designs usually take 4–6 weeks from approval. These are estimates, and we will tell you if your order is going to take longer.</p><p>Every order is insured until it is signed for at your door. Delivery times, costs and customs duties are set out on our <a href=\"/pages/shipping-returns\">Shipping & Returns</a> page.</p>"
+          }
+        },
+        "b9": {
+          "type": "clause",
+          "settings": {
+            "title": "Returns, exchanges and resizing",
+            "text": "<p>You can return an unworn standard design within 30 days of delivery for a full refund. Engraved pieces, fully custom designs and pieces altered by another jeweller cannot be returned. The full conditions, and how to start a return, are on our <a href=\"/pages/shipping-returns\">Shipping & Returns</a> page.</p>"
+          }
+        },
+        "b10": {
+          "type": "clause",
+          "settings": {
+            "title": "Warranty",
+            "text": "<p>Our lifetime warranty covers manufacturing defects. It does not cover loss, theft or accidental damage. Our <a href=\"/pages/warranty-repair\">Warranty & Repair</a> page explains what is covered and how to make a claim. The warranty is in addition to the rights you have by law.</p>"
+          }
+        },
+        "b11": {
+          "type": "clause",
+          "settings": {
+            "title": "Your account",
+            "text": "<p>If you create an account, keep your sign-in details private and your contact details up to date. Tell us if you think someone else has used your account.</p>"
+          }
+        },
+        "b12": {
+          "type": "clause",
+          "settings": {
+            "title": "Website content",
+            "text": "<p>The designs, photos, text and logo on this website belong to Dazzluxe or are used with permission. You are welcome to share links to our pages. Please do not copy or use our content for business without our written agreement.</p>"
+          }
+        },
+        "b13": {
+          "type": "clause",
+          "settings": {
+            "title": "Using this website",
+            "text": "<p>Please do not misuse this website. That includes trying to break its security, collecting data from it automatically, or placing false or fraudulent orders. We may refuse or cancel orders where we reasonably suspect fraud.</p>"
+          }
+        },
+        "b14": {
+          "type": "clause",
+          "settings": {
+            "title": "Our responsibility to you",
+            "text": "<p>If we do not keep to these terms, we are responsible for loss that is a foreseeable result. We are not responsible for loss that neither of us could have expected when you ordered, or for business losses.</p><p>Nothing in these terms limits a right or a responsibility that cannot be limited by law, including your rights as a consumer if a piece is faulty or not as described.</p>"
+          }
+        },
+        "b15": {
+          "type": "clause",
+          "settings": {
+            "title": "Events outside our control",
+            "text": "<p>Customs checks, courier delays, strikes, extreme weather and similar events can delay an order. If this happens we will contact you and do what we can to reduce the delay.</p>"
+          }
+        },
+        "b16": {
+          "type": "clause",
+          "settings": {
+            "title": "Privacy",
+            "text": "<p>We use your personal details to handle your order and to run this website. Our <a href=\"/policies/privacy-policy\">Privacy Policy</a> explains what we collect and the choices you have.</p>"
+          }
+        },
+        "b17": {
+          "type": "clause",
+          "settings": {
+            "title": "Governing law",
+            "text": "<p>These terms are governed by the laws of India, and the courts of India can deal with any dispute. If you live in another country, you also keep any protection that the consumer law of that country gives you.</p>"
+          }
+        },
+        "b18": {
+          "type": "clause",
+          "settings": {
+            "title": "Changes to these terms",
+            "text": "<p>We may update these terms from time to time. The version on this page on the day you order is the one that applies to that order.</p>"
+          }
+        },
+        "b19": {
+          "type": "clause",
+          "settings": {
+            "title": "Questions and complaints",
+            "text": "<p>If something is not right, <a href=\"/pages/contact\">contact us</a> with your order number and we will do our best to put it right.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11",
+        "b12",
+        "b13",
+        "b14",
+        "b15",
+        "b16",
+        "b17",
+        "b18",
+        "b19"
+      ],
+      "settings": {
+        "crumb_parent": "Help",
+        "crumb_parent_link": "/pages/faq",
+        "contents_label": "On this page",
+        "details_heading": "Business details",
+        "legal_name": "",
+        "address": "",
+        "tax_id": "",
+        "officer": "",
+        "email": "",
+        "phone": "",
+        "heading": "Terms & Conditions",
+        "intro": "These terms apply when you use this website or order from Dazzluxe Jewellery. Please read them before you buy. If anything is unclear, ask us first.",
+        "updated": "Last updated: January 2027"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

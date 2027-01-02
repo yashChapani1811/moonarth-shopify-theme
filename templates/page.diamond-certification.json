@@ -1,0 +1,304 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-guide-hero",
+      "settings": {
+        "art": "",
+        "button_1": "How to read a report",
+        "crumb": "Diamond Certification",
+        "eyebrow": "Certification",
+        "heading": "Know Exactly What You Are Buying",
+        "text": "A grading report is an independent record of your stone. It tells you what the stone is, how it was graded and how to match the paper to the gem in your ring.",
+        "text_mobile": "A grading report is an independent record of your stone, and how to match the paper to the gem.",
+        "theme_image": "mn-lgd-hero",
+        "link_1": "/pages/diamond-certification#read",
+        "button_2": "Shop engagement rings",
+        "link_2": "/collections/all"
+      }
+    },
+    "facts": {
+      "type": "mn-facts",
+      "blocks": {
+        "b1": {
+          "type": "fact",
+          "settings": {
+            "icon": "certificate",
+            "title": "Graded independently",
+            "text": "By a laboratory, not by us"
+          }
+        },
+        "b2": {
+          "type": "fact",
+          "settings": {
+            "icon": "diamond",
+            "title": "IGI for diamonds",
+            "text": "Centre stones of 0.30 ct and above"
+          }
+        },
+        "b3": {
+          "type": "fact",
+          "settings": {
+            "icon": "star",
+            "title": "GRA for moissanite",
+            "text": "With every centre stone"
+          }
+        },
+        "b4": {
+          "type": "fact",
+          "settings": {
+            "icon": "shield",
+            "title": "Numbered",
+            "text": "Look up the report online"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "style": "light"
+      }
+    },
+    "cert": {
+      "type": "mn-cert",
+      "blocks": {
+        "b1": {
+          "type": "check",
+          "settings": {
+            "text": "Grading report with your centre diamond"
+          }
+        },
+        "b2": {
+          "type": "check",
+          "settings": {
+            "text": "Report number laser-inscribed on the stone"
+          }
+        },
+        "b3": {
+          "type": "check",
+          "settings": {
+            "text": "Clearly described as laboratory-grown"
+          }
+        },
+        "b4": {
+          "type": "report_row",
+          "settings": {
+            "label": "Shape",
+            "value": "Oval brilliant"
+          }
+        },
+        "b5": {
+          "type": "report_row",
+          "settings": {
+            "label": "Carat weight",
+            "value": "1.50 ct"
+          }
+        },
+        "b6": {
+          "type": "report_row",
+          "settings": {
+            "label": "Colour",
+            "value": "F"
+          }
+        },
+        "b7": {
+          "type": "report_row",
+          "settings": {
+            "label": "Clarity",
+            "value": "VS1"
+          }
+        },
+        "b8": {
+          "type": "report_row",
+          "settings": {
+            "label": "Growth method",
+            "value": "CVD"
+          }
+        },
+        "b9": {
+          "type": "report_row",
+          "settings": {
+            "label": "Measurements",
+            "value": "Length × width × depth"
+          }
+        },
+        "b10": {
+          "type": "report_row",
+          "settings": {
+            "label": "Inscription",
+            "value": "Matches the report number"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "What Comes With Your Diamond",
+        "text": "Every lab-grown centre diamond of 0.30 ct and above comes with a grading report from IGI, the International Gemological Institute. The report number is laser-inscribed on the girdle, the thin outer edge of the stone.",
+        "card_title": "Grading report · Sample",
+        "card_logo_text": "IGI",
+        "button": "Learn the 4Cs",
+        "button_link": "/pages/lab-grown-diamonds#four-cs"
+      }
+    },
+    "read": {
+      "type": "mn-table",
+      "settings": {
+        "layout": "stacked",
+        "background": "light",
+        "eyebrow": "",
+        "heading": "How to read a grading report",
+        "caption": "How to read a grading report",
+        "first_strong": true,
+        "swipe_note": "Swipe the table sideways to see every column.",
+        "anchor": "read",
+        "columns": "On the report | What it tells you | What to look for",
+        "rows": "Report number | The unique number for this stone | The same number on the lab’s website and on the stone\nDescription | Whether the diamond is natural or laboratory-grown | Laboratory-grown, for every Dazzluxe diamond\nShape and cut | The outline and the way it is faceted | The shape you ordered\nMeasurements | Its size in millimetres | How large it looks from above\nCarat weight | Its weight. One carat is 0.2 grams | The weight you ordered\nColour | How colourless it is, from D to Z | G or better is our standard\nClarity | How few marks it has inside and on the surface | VS2 or better is our standard\nCut, polish and symmetry | How well it is proportioned and finished | Excellent or Ideal. Some shapes have no overall cut grade\nComments | How it was grown and any treatment after growth | CVD or HPHT, in plain words"
+      }
+    },
+    "verify": {
+      "type": "mn-steps-row",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Find the number",
+            "text": "It is printed on your report and inscribed on the edge of your diamond."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Look it up",
+            "text": "Enter the number in the report check on the laboratory’s own website, igi.org for diamonds."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "title": "Compare the details",
+            "text": "Weight, measurements, colour and clarity should match your report and your order confirmation."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Check your report in three steps",
+        "text": "You do not need to take our word for it. Anyone can check a report."
+      }
+    },
+    "which": {
+      "type": "mn-table",
+      "settings": {
+        "layout": "stacked",
+        "background": "none",
+        "eyebrow": "",
+        "heading": "Which stones come with a certificate?",
+        "caption": "Which stones come with a certificate?",
+        "first_strong": true,
+        "swipe_note": "Swipe the table sideways to see every column.",
+        "columns": "Stone | Certificate | What it covers",
+        "rows": "Lab-grown centre diamond, 0.30 ct and above | IGI grading report | The 4Cs, measurements and growth method\nMoissanite centre stone | GRA certificate | Size, colour, clarity and cut\nSmall accent stones | No separate report | Too small to be graded one by one"
+      }
+    },
+    "faq": {
+      "type": "mn-faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Is a lab-grown diamond graded differently from a mined one?",
+            "answer": "<p>It is graded on the same 4Cs: cut, colour, clarity and carat weight. The report also says that the diamond is laboratory-grown and how it was grown.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I see the inscription without a microscope?",
+            "answer": "<p>Not usually. It is far too small to see with the naked eye, but a jeweller can show it to you under 10x or stronger magnification.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Is a certificate the same as a valuation?",
+            "answer": "<p>No. A grading report describes the stone and does not give a price. For insurance, ask your insurer whether it also needs a valuation.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I see the report before I buy?",
+            "answer": "<p>Ask us before you order and we will share the details of the stone we have available for your ring.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "What should I do if I lose my report?",
+            "answer": "<p>Contact us with your order number. The details also stay on the laboratory’s website under your report number.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Certification FAQ",
+        "style": "serif",
+        "background": "ivory",
+        "button_label": "",
+        "footer_text": "More questions?",
+        "footer_link_label": "Read our full FAQ",
+        "footer_link": "/pages/faq",
+        "faq_schema": true
+      }
+    },
+    "consult": {
+      "type": "mn-consult",
+      "settings": {
+        "heading": "Questions about a stone?",
+        "text": "Our team can walk you through a report and help you compare two stones.",
+        "button_1": "Contact us",
+        "button_1_mobile": "Contact us",
+        "link_1": "/pages/contact",
+        "button_2": "Diamond guide",
+        "link_2": "/pages/lab-grown-diamonds"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "facts",
+    "cert",
+    "read",
+    "verify",
+    "which",
+    "faq",
+    "consult"
+  ]
+}

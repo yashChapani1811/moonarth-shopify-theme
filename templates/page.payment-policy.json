@@ -1,0 +1,117 @@
+{
+  "sections": {
+    "main": {
+      "type": "mn-policy",
+      "blocks": {
+        "b1": {
+          "type": "clause",
+          "settings": {
+            "title": "Ways to pay",
+            "text": "<p>Checkout shows every payment method available for your order and country. Depending on where you are, these can include:</p><ul><li>Visa, Mastercard and American Express</li><li>PayPal, Apple Pay and Google Pay</li><li>UPI and net banking in India</li></ul><p>If the method you want is not shown at checkout, it is not available for that order.</p>"
+          }
+        },
+        "b2": {
+          "type": "clause",
+          "settings": {
+            "title": "When you pay",
+            "text": "<p>You pay for your order at checkout, and we start making your piece once the payment is approved. For a custom design, we share a full quote with your 3D renders before you pay anything.</p>"
+          }
+        },
+        "b3": {
+          "type": "clause",
+          "settings": {
+            "title": "Paying in instalments",
+            "text": "<p>Where an instalment option is available in your country, it appears at checkout. The instalment provider runs the plan and decides who can use it, so please read its terms before you choose it.</p>"
+          }
+        },
+        "b4": {
+          "type": "clause",
+          "settings": {
+            "title": "Currency",
+            "text": "<p>Checkout shows the currency and the exact total before you pay. If your card or account is in a different currency, your bank sets the exchange rate and may add its own fee.</p>"
+          }
+        },
+        "b5": {
+          "type": "clause",
+          "settings": {
+            "title": "Duties and taxes",
+            "text": "<p>For India, the USA, the UK, the EU, Canada and Australia, duties and taxes are included at checkout. For other countries, the courier may collect local import charges on delivery. See <a href=\"/pages/shipping-returns#rates\">Shipping & Returns</a> for details.</p>"
+          }
+        },
+        "b6": {
+          "type": "clause",
+          "settings": {
+            "title": "Keeping your payment safe",
+            "text": "<p>Payments are handled by the payment provider you choose at checkout, over an encrypted connection. We never see or store your full card number.</p><p>We will never ask for your card number, PIN, password or one-time code by email, phone or chat. If someone does, do not reply, and <a href=\"/pages/contact\">tell us</a>.</p>"
+          }
+        },
+        "b7": {
+          "type": "clause",
+          "settings": {
+            "title": "If a payment does not go through",
+            "text": "<p>Check your card details and billing address, and ask your bank if it has blocked the payment. Large or international payments are sometimes stopped as a precaution. Your order is not placed until the payment is approved.</p><p>If money has left your account but you have no order confirmation, <a href=\"/pages/contact\">contact us</a> and we will look into it.</p>"
+          }
+        },
+        "b8": {
+          "type": "clause",
+          "settings": {
+            "title": "Cancellations",
+            "text": "<p>If you cancel within 24 hours of placing your order, you get a full refund to your original payment method.</p>"
+          }
+        },
+        "b9": {
+          "type": "clause",
+          "settings": {
+            "title": "Refunds",
+            "text": "<p>Once a returned piece has reached us and we have checked it, we refund your original payment method within 5–10 business days. Your bank may take a little longer to show it in your account.</p><p>Refunds are made in the currency you were charged in. If your bank converted the payment, the amount you get back can differ slightly because exchange rates move.</p>"
+          }
+        },
+        "b10": {
+          "type": "clause",
+          "settings": {
+            "title": "Exchanges",
+            "text": "<p>If you exchange a piece for one that costs more, you pay only the difference. If it costs less, we refund the difference.</p>"
+          }
+        },
+        "b11": {
+          "type": "clause",
+          "settings": {
+            "title": "Questions about a payment",
+            "text": "<p><a href=\"/pages/contact\">Contact us</a> with your order number. Please do not send card details in your message.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10",
+        "b11"
+      ],
+      "settings": {
+        "crumb_parent": "Help",
+        "crumb_parent_link": "/pages/faq",
+        "contents_label": "On this page",
+        "details_heading": "Business details",
+        "legal_name": "",
+        "address": "",
+        "tax_id": "",
+        "officer": "",
+        "email": "",
+        "phone": "",
+        "heading": "Payment Policy",
+        "intro": "How and when you pay, which currency you are charged in, and how refunds reach you.",
+        "updated": "Last updated: January 2027"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
