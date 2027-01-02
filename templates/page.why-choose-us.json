@@ -1,0 +1,233 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": true,
+        "tone": "main",
+        "height": 600,
+        "height_mobile": 640,
+        "crumb_parent": "About",
+        "crumb_parent_link": "/pages/about",
+        "crumb": "Why Choose Us",
+        "align": "left",
+        "theme_image": "mn-about-cta",
+        "eyebrow": "Why Dazzluxe",
+        "heading": "A Ring You Can Feel Sure About",
+        "body": "<p>An engagement ring is a big decision, often made online. Here is what you can count on before, during and after you buy.</p>",
+        "button_1": "Shop engagement rings",
+        "link_1": "/collections/all",
+        "button_2": "Talk to us",
+        "link_2": "/pages/contact"
+      }
+    },
+    "reasons": {
+      "type": "mn-value-cards",
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "icon": "certificate",
+            "title": "Independent certificates",
+            "text": "Lab-grown centre diamonds of 0.30 ct and above come with an IGI report, and moissanite with a GRA certificate.",
+            "link_label": "About certification",
+            "link": "/pages/diamond-certification"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "icon": "rings",
+            "title": "Solid gold or platinum",
+            "text": "14k or 18k gold in yellow, white or rose, or platinum. Never plated, never hollow.",
+            "link_label": "Our metals",
+            "link": "/pages/jewellery-education#metals"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "icon": "pen",
+            "title": "Made for you",
+            "text": "Your piece is made in India after you order, in the stone, metal and size you choose.",
+            "link_label": "How it is made",
+            "link": "/pages/about#how-its-made"
+          }
+        },
+        "b4": {
+          "type": "card",
+          "settings": {
+            "icon": "return",
+            "title": "Time to decide",
+            "text": "Return an unworn standard design within 30 days of delivery for a full refund.",
+            "link_label": "Returns",
+            "link": "/pages/shipping-returns#returns"
+          }
+        },
+        "b5": {
+          "type": "card",
+          "settings": {
+            "icon": "shield",
+            "title": "Care that lasts",
+            "text": "A lifetime warranty against manufacturing defects, and your first resize free within 60 days.",
+            "link_label": "Warranty and repair",
+            "link": "/pages/warranty-repair"
+          }
+        },
+        "b6": {
+          "type": "card",
+          "settings": {
+            "icon": "globe",
+            "title": "Insured to your door",
+            "text": "Free, tracked and fully insured delivery, in plain outer packaging.",
+            "link_label": "Shipping",
+            "link": "/pages/shipping-returns#rates"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {
+        "style": "links",
+        "eyebrow": "",
+        "heading": "What you can count on",
+        "text": "Each promise links to the page that explains it in full."
+      }
+    },
+    "honest": {
+      "type": "mn-media-text",
+      "settings": {
+        "layout": "standard",
+        "image_side": "right",
+        "background": "light",
+        "theme_image": "mn-about-eco",
+        "heading": "Plain Answers, Even When They Cost Us a Sale",
+        "body": "<p>A lab-grown diamond is a real diamond, but its resale value is low. Buy it to wear and love, not as an investment.</p><p>Moissanite is a beautiful gem, but it is not a diamond, and we will never describe it as one.</p><p>And a bigger stone is not always the better choice. If a smaller, better-cut stone suits your ring and your budget, we will tell you.</p>",
+        "link_label": "Compare diamond and moissanite",
+        "link": "/pages/moissanite#vs-diamond"
+      }
+    },
+    "how": {
+      "type": "mn-steps-row",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Choose",
+            "text": "Pick a design, stone, metal and size, or send us an idea for a custom piece."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Ask",
+            "text": "Book a video consultation and see the options before you decide."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "title": "We make it",
+            "text": "Most pieces are ready in 7–14 business days."
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "title": "Wear it",
+            "text": "Try it at home. You have 30 days to be sure."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Buying a ring online, made simple",
+        "text": "You can ask for help at any step.",
+        "button": "Book a consultation",
+        "link": "/pages/contact"
+      }
+    },
+    "faq": {
+      "type": "mn-faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I talk to someone before I order?",
+            "answer": "<p>Yes. Book a free virtual consultation and we will help you compare stones, metals and sizes, with no pressure to buy.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "What if the ring does not fit?",
+            "answer": "<p>Your first resize within 60 days of delivery is free, with shipping both ways. Full pavé and eternity bands can only be resized a little.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Can you make a design I have seen or drawn?",
+            "answer": "<p>Often, yes. Send us a sketch or photo and your budget on our Custom Design page. We share 3D renders and a quote before you pay anything.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Is there anything I cannot return?",
+            "answer": "<p>Engraved pieces, fully custom designs and pieces altered by another jeweller cannot be returned, so please check those details carefully before you order.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Good to know before you buy",
+        "style": "serif",
+        "background": "ivory",
+        "button_label": "",
+        "footer_text": "More questions?",
+        "footer_link_label": "Read our full FAQ",
+        "footer_link": "/pages/faq",
+        "faq_schema": true
+      }
+    },
+    "consult": {
+      "type": "mn-consult",
+      "settings": {
+        "heading": "Let us help you choose",
+        "text": "Tell us what you have in mind and your budget, and we will suggest a few options.",
+        "button_1": "Book a consultation",
+        "button_1_mobile": "Book a consultation",
+        "link_1": "/pages/contact",
+        "button_2": "Design your own",
+        "link_2": "/pages/custom-design"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "reasons",
+    "honest",
+    "how",
+    "faq",
+    "consult"
+  ]
+}

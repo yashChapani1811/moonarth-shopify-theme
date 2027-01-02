@@ -1,0 +1,94 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": true,
+        "tone": "main",
+        "height": 520,
+        "height_mobile": 560,
+        "crumb_parent": "About",
+        "crumb_parent_link": "/pages/about",
+        "crumb": "Reviews",
+        "align": "left",
+        "theme_image": "mn-about-hero",
+        "eyebrow": "Reviews & testimonials",
+        "heading": "In Our Customers’ Words",
+        "body": "<p>Honest feedback from people who wear our jewellery.</p>"
+      }
+    },
+    "wall": {
+      "type": "mn-review-wall",
+      "settings": {
+        "heading": "What our customers say",
+        "text": "",
+        "empty_heading": "The first reviews are still to come",
+        "empty_text": "We only publish reviews from people who have bought from us, so this page is waiting for its first ones. If you have a Dazzluxe piece, we would love to hear how you are getting on with it.",
+        "button": "Share your review",
+        "link": "/pages/contact"
+      }
+    },
+    "how": {
+      "type": "mn-steps-row",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Real orders only",
+            "text": "We check that each review comes from someone who has bought from us."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Your own words",
+            "text": "We do not rewrite reviews. We only remove private details or offensive language."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "title": "Good and bad",
+            "text": "We publish critical reviews too, and reply when we can put something right."
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "title": "Your choice",
+            "text": "We ask before we use your name or photo, and you can ask us to remove your review."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "How our reviews work",
+        "text": "A review is only useful if you can trust it."
+      }
+    },
+    "consult": {
+      "type": "mn-consult",
+      "settings": {
+        "heading": "Not sure yet?",
+        "text": "Ask us anything about a design, a stone or an order before you decide.",
+        "button_1": "Contact us",
+        "button_1_mobile": "Contact us",
+        "link_1": "/pages/contact",
+        "button_2": "Why choose us",
+        "link_2": "/pages/why-choose-us"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "wall",
+    "how",
+    "consult"
+  ]
+}

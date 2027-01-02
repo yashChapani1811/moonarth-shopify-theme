@@ -1,0 +1,76 @@
+{%- comment -%} Policy page: title band, contents on the left and clauses on the right. {%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- capture contents -%}
+  <ul role="list">
+    {%- for block in section.blocks -%}<li><a href="#{{ block.settings.title | handleize }}">{{ block.settings.title }}</a></li>{%- endfor -%}
+  </ul>
+{%- endcapture -%}
+<section class="mnp mn-velvet mnp-pol-hero">
+  <div class="mnp-wrap">
+    <nav class="mnp-crumbs" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">/</span>{%- if s.crumb_parent != blank -%}<a href="{{ s.crumb_parent_link | default: '#' }}">{{ s.crumb_parent }}</a><span aria-hidden="true">/</span>{%- endif -%}<span aria-current="page">{{ s.heading | default: page.title }}</span></nav>
+    <h1 class="mnp-h1">{{ s.heading | default: page.title }}</h1>
+    {%- if s.intro != blank -%}<p class="mnp-pol-hero__intro">{{ s.intro }}</p>{%- endif -%}
+    {%- if s.updated != blank -%}<p class="mnp-pol-hero__date">{{ s.updated }}</p>{%- endif -%}
+  </div>
+</section>
+<section class="mnp mnp-pol">
+  <div class="mnp-wrap mnp-pol__grid">
+    <nav class="mnp-pol__toc mnp-hide-m" aria-label="{{ s.contents_label | escape }}">
+      <h2>{{ s.contents_label }}</h2>
+      {{ contents }}
+    </nav>
+    <details class="mnp-pol__toc mnp-show-m">
+      <summary>{{ s.contents_label }}<span aria-hidden="true">+</span></summary>
+      {{ contents }}
+    </details>
+    <div class="mnp-pol__body">
+      {%- for block in section.blocks -%}
+        <div class="mnp-pol__clause" id="{{ block.settings.title | handleize }}" {{ block.shopify_attributes }}>
+          <h2>{{ block.settings.title }}</h2>
+          <div class="mnp-pol__rte">{{ block.settings.text }}</div>
+        </div>
+      {%- endfor -%}
+      {%- if s.legal_name != blank or s.address != blank or s.tax_id != blank or s.officer != blank or s.email != blank or s.phone != blank -%}
+        <div class="mnp-pol__clause" id="business-details">
+          <h2>{{ s.details_heading }}</h2>
+          <dl class="mnp-pol__details">
+            {%- if s.legal_name != blank -%}<div><dt>Registered name</dt><dd>{{ s.legal_name }}</dd></div>{%- endif -%}
+            {%- if s.address != blank -%}<div><dt>Address</dt><dd>{{ s.address | newline_to_br }}</dd></div>{%- endif -%}
+            {%- if s.tax_id != blank -%}<div><dt>GSTIN</dt><dd>{{ s.tax_id }}</dd></div>{%- endif -%}
+            {%- if s.officer != blank -%}<div><dt>Grievance officer</dt><dd>{{ s.officer }}</dd></div>{%- endif -%}
+            {%- if s.email != blank -%}<div><dt>Email</dt><dd><a href="mailto:{{ s.email | escape }}">{{ s.email }}</a></dd></div>{%- endif -%}
+            {%- if s.phone != blank -%}<div><dt>Phone</dt><dd>{{ s.phone }}</dd></div>{%- endif -%}
+          </dl>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Policy page",
+  "settings": [
+    { "type": "text", "id": "crumb_parent", "label": "Breadcrumb middle level", "default": "Help" },
+    { "type": "url", "id": "crumb_parent_link", "label": "Breadcrumb middle level link" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave blank to use the page title" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "updated", "label": "Last updated line" },
+    { "type": "text", "id": "contents_label", "label": "Contents heading", "default": "On this page" },
+    { "type": "header", "content": "Business details", "info": "Shown at the end of the page. Empty lines are hidden." },
+    { "type": "text", "id": "details_heading", "label": "Heading", "default": "Business details" },
+    { "type": "text", "id": "legal_name", "label": "Registered business name" },
+    { "type": "textarea", "id": "address", "label": "Registered address" },
+    { "type": "text", "id": "tax_id", "label": "GSTIN" },
+    { "type": "text", "id": "officer", "label": "Grievance officer name" },
+    { "type": "text", "id": "email", "label": "Email" },
+    { "type": "text", "id": "phone", "label": "Phone" }
+  ],
+  "blocks": [
+    { "type": "clause", "name": "Clause", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Clause title" },
+      { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Clause text</p>" }
+    ] }
+  ],
+  "presets": [{ "name": "Policy page", "blocks": [{ "type": "clause" }] }]
+}
+{% endschema %}

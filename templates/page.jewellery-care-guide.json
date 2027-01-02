@@ -1,0 +1,234 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-guide-hero",
+      "settings": {
+        "art": "",
+        "button_1": "How to clean it",
+        "crumb": "Jewellery Care Guide",
+        "eyebrow": "Care guide",
+        "heading": "Keep It Bright for Life",
+        "text": "Gold, diamonds and moissanite are made to be worn every day. A few small habits and a quick clean at home keep them looking the way they did when you opened the box.",
+        "text_mobile": "A few small habits and a quick clean at home keep your piece looking new.",
+        "theme_image": "mn-about-eco",
+        "link_1": "/pages/jewellery-care-guide#clean",
+        "button_2": "Care by material",
+        "link_2": "/pages/jewellery-care-guide#materials"
+      }
+    },
+    "habits": {
+      "type": "mn-icon-cards",
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "icon": "clock",
+            "title": "Last on, first off",
+            "text": "Put your jewellery on after perfume, lotion and hairspray, and take it off before you wash or change."
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "icon": "box",
+            "title": "Store each piece apart",
+            "text": "Use a soft pouch or its own box compartment. Diamonds and moissanite can scratch gold and each other."
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "icon": "drop",
+            "title": "Clean it little and often",
+            "text": "A gentle clean every week or two stops oils and lotion building up behind the stone."
+          }
+        },
+        "b4": {
+          "type": "card",
+          "settings": {
+            "icon": "check-clock",
+            "title": "Check the claws",
+            "text": "Once a year, have the setting checked. If a stone moves or a claw catches on fabric, stop wearing the piece and contact us."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Four everyday habits",
+        "text": "Most wear comes from small knocks and everyday products, and both are easy to avoid."
+      }
+    },
+    "clean": {
+      "type": "mn-steps-row",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Soak",
+            "text": "Mix a drop of washing-up liquid into a bowl of warm water. Leave your piece in it for 15 minutes."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Brush",
+            "text": "Brush gently with a soft toothbrush. Reach behind the stone and between the claws, where oils collect."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "title": "Rinse",
+            "text": "Rinse in clean warm water. Use a bowl or close the plug first, so nothing can slip down the drain."
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "title": "Dry",
+            "text": "Pat dry with a lint-free cloth, then leave it to air dry before you put it away."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Clean it at home in 20 minutes",
+        "text": "All you need is warm water, mild washing-up liquid, a soft toothbrush and a lint-free cloth.",
+        "anchor": "clean"
+      }
+    },
+    "materials": {
+      "type": "mn-table",
+      "settings": {
+        "layout": "stacked",
+        "background": "none",
+        "eyebrow": "",
+        "heading": "Care by material",
+        "caption": "Care by material",
+        "first_strong": true,
+        "swipe_note": "Swipe the table sideways to see every column.",
+        "anchor": "materials",
+        "text": "<p>Your order confirmation lists the metal and stone in your piece.</p>",
+        "columns": "Material | What to expect | How to care for it | Keep away from",
+        "rows": "Yellow and rose gold | Fine scratches soften the shine over time | Wash gently, then buff with a polishing cloth | Chlorine and bleach\nWhite gold | Its bright rhodium finish can turn warmer after 1–2 years | Wash gently and have it re-plated when it looks warm | Chlorine, bleach and abrasive polish\nPlatinum | Develops a soft, satin-like patina | Wash gently and have it polished if you prefer a high shine | Abrasive cleaners\nLab-grown diamond | Stays clear, but oils dull its sparkle quickly | Soak and brush behind the stone | Hard knocks and other loose jewellery\nMoissanite | Stays clear, but oils can leave a film | Soak and brush behind the stone | Hard knocks and other loose jewellery"
+      }
+    },
+    "lists": {
+      "type": "mn-checklists",
+      "blocks": {
+        "b1": {
+          "type": "list",
+          "settings": {
+            "heading": "Take it off for",
+            "mark": "cross",
+            "items": "The gym, sport and heavy lifting\nSwimming pools, hot tubs and the sea\nCleaning with bleach or other chemicals\nGardening and DIY\nSleeping, if your setting is high or has fine claws"
+          }
+        },
+        "b2": {
+          "type": "list",
+          "settings": {
+            "heading": "Good to use",
+            "mark": "check",
+            "items": "Warm water and mild washing-up liquid\nA soft toothbrush\nA lint-free or jewellery polishing cloth\nA soft pouch or lined box for storage\nA padded ring box when you travel"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ],
+      "settings": {}
+    },
+    "faq": {
+      "type": "mn-faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use an ultrasonic cleaner?",
+            "answer": "<p>Plain solitaire rings are usually fine. If your piece has pavé or other small stones, check with us first, because vibration can loosen them.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wear my ring in the shower?",
+            "answer": "<p>It will not harm the gold or the stone, but soap and shampoo leave a film that dulls the sparkle, and a ring can slip off wet hands. We suggest taking it off.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Does solid gold tarnish?",
+            "answer": "<p>Solid 14k and 18k gold does not rust, and it very rarely tarnishes. If it looks dull, it usually needs only a wash and a polish.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use toothpaste or baking soda?",
+            "answer": "<p>No. Both are abrasive and can scratch gold and platinum.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "How often does white gold need re-plating?",
+            "answer": "<p>It depends on how you wear it, but every 1–2 years is typical. We offer re-plating free for life.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Jewellery care FAQ",
+        "style": "serif",
+        "background": "ivory",
+        "button_label": "",
+        "footer_text": "More questions?",
+        "footer_link_label": "Read our full FAQ",
+        "footer_link": "/pages/faq",
+        "faq_schema": true
+      }
+    },
+    "consult": {
+      "type": "mn-consult",
+      "settings": {
+        "heading": "Need a hand with your piece?",
+        "text": "If a stone feels loose or something does not look right, stop wearing it and send us a photo. We will tell you what to do next.",
+        "button_1": "Contact us",
+        "button_1_mobile": "Contact us",
+        "link_1": "/pages/contact",
+        "button_2": "Warranty and repair",
+        "link_2": "/pages/warranty-repair"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "habits",
+    "clean",
+    "materials",
+    "lists",
+    "faq",
+    "consult"
+  ]
+}

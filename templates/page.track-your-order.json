@@ -1,0 +1,200 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-guide-hero",
+      "settings": {
+        "art": "",
+        "button_1": "View my orders",
+        "crumb": "Track Your Order",
+        "eyebrow": "Order tracking",
+        "heading": "Track Your Order",
+        "text": "Sign in to see your order, or open the tracking link in your shipping email. We send it the day your piece leaves us.",
+        "theme_image": "mn-step-check-ship",
+        "link_1": "/account",
+        "button_2": "Get help with an order",
+        "link_2": "/pages/contact"
+      }
+    },
+    "stages": {
+      "type": "mn-timeline",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "label": "Day 0",
+            "title": "Order placed",
+            "text": "You get a confirmation email with your order number and the full specification."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "label": "7–14 business days",
+            "title": "Being made",
+            "text": "Your setting is cast, your stone is selected, and your piece is set and polished."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "label": "1–2 days",
+            "title": "Quality check",
+            "text": "We inspect it, match it to its certificate and pack it."
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "label": "Tracking sent",
+            "title": "On its way",
+            "text": "We send your tracking number by email and SMS. It can take a day to show its first update."
+          }
+        },
+        "b5": {
+          "type": "step",
+          "settings": {
+            "label": "2–10 business days",
+            "title": "Delivered",
+            "text": "Timing depends on your country. Someone needs to sign for the parcel."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Where is my order?",
+        "text": "Your piece is made after you order it, so tracking begins once it has been finished and checked.",
+        "note": "<p>Delivery times by country are on our <a href=\"/pages/shipping-returns#rates\">Shipping & Returns</a> page.</p>"
+      }
+    },
+    "carriers": {
+      "type": "mn-value-cards",
+      "blocks": {
+        "b1": {
+          "type": "card",
+          "settings": {
+            "icon": "truck",
+            "title": "Blue Dart",
+            "text": "For deliveries within India.",
+            "link_label": "Open Blue Dart",
+            "link": "https://www.bluedart.com"
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "icon": "globe",
+            "title": "FedEx",
+            "text": "For standard international deliveries.",
+            "link_label": "Open FedEx",
+            "link": "https://www.fedex.com/fedextrack/"
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "icon": "clock",
+            "title": "DHL Express",
+            "text": "For orders with the express upgrade.",
+            "link_label": "Open DHL",
+            "link": "https://www.dhl.com"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
+      "settings": {
+        "style": "links",
+        "eyebrow": "",
+        "heading": "Track with the courier",
+        "text": "Your shipping email says which courier has your parcel. Copy the tracking number from it and enter it on the courier’s website."
+      }
+    },
+    "faq": {
+      "type": "mn-faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "I have not received a tracking number. What should I do?",
+            "answer": "<p>Most pieces take 7–14 business days to make, and we send tracking on the day yours is dispatched. If that time has passed, check your spam folder and then contact us.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "My tracking has not changed for a few days.",
+            "answer": "<p>Parcels can pause at customs or between scans. If there is no update for three business days, contact us and we will speak to the courier.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change my delivery address?",
+            "answer": "<p>Yes, as long as your order has not been dispatched. Contact us as soon as possible with your order number and the new address.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "What if I am not at home?",
+            "answer": "<p>A signature is needed, so the courier will usually try again or hold the parcel for collection. Follow the instructions in the courier’s message.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "It says delivered, but I do not have it.",
+            "answer": "<p>Check with your household and neighbours first, then contact us straight away. Every order is insured until it is signed for.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Tracking FAQ",
+        "style": "serif",
+        "background": "ivory",
+        "button_label": "",
+        "footer_text": "More questions?",
+        "footer_link_label": "Read our full FAQ",
+        "footer_link": "/pages/faq",
+        "faq_schema": true
+      }
+    },
+    "consult": {
+      "type": "mn-consult",
+      "settings": {
+        "heading": "Still looking for your order?",
+        "text": "Send us your order number and we will find out where it is.",
+        "button_1": "Contact us",
+        "button_1_mobile": "Contact us",
+        "link_1": "/pages/contact",
+        "button_2": "Shipping and returns",
+        "link_2": "/pages/shipping-returns"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "stages",
+    "carriers",
+    "faq",
+    "consult"
+  ]
+}
