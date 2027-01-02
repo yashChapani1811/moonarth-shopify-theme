@@ -21,12 +21,12 @@
             "label_1": "Engagement Rings",
             "link_1": "shopify://collections/all",
             "label_2": "Wedding Bands",
-            "label_3": "Earrings",
-            "label_4": "Necklaces",
-            "label_5": "Tennis Jewellery",
             "link_2": "shopify://collections/wedding-bands",
+            "label_3": "Earrings",
             "link_3": "shopify://collections/earrings",
+            "label_4": "Necklaces",
             "link_4": "shopify://collections/necklaces",
+            "label_5": "Tennis Jewellery",
             "link_5": "shopify://collections/all"
           }
         },
