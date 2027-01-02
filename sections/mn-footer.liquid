@@ -1,3 +1,9 @@
+{%- capture legal -%}
+  {%- assign terms_page = pages['terms-and-conditions'] -%}
+  {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">Privacy Policy</a>{%- endif -%}
+  {%- if terms_page.title != blank -%}<a href="{{ terms_page.url }}">Terms &amp; Conditions</a>{%- elsif shop.terms_of_service -%}<a href="{{ shop.terms_of_service.url }}">Terms</a>{%- endif -%}
+  {%- if section.settings.cookies_link != blank -%}<a href="{{ section.settings.cookies_link }}">Cookies</a>{%- endif -%}
+{%- endcapture -%}
 <footer class="mn mn-footer">
   <div class="mn-footer__grid">
     <div class="mn-footer__brand mn-hide-mobile">
@@ -41,17 +47,14 @@
     <div class="mn-footer__mobile-brand mn-show-mobile">
       <a href="{{ routes.root_url }}" class="mn-footer__logo" aria-label="{{ shop.name }}">{% render 'mn-wordmark', name: section.settings.logo_name, sub: section.settings.logo_sub, size: 22 %}</a>
       {%- if section.settings.tagline != blank -%}<span>{{ section.settings.tagline }}</span>{%- endif -%}
+      {%- if legal != blank -%}<span class="mn-footer__legal">{{ legal }}</span>{%- endif -%}
       <span class="mn-footer__copy">© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name }} </span>
       {% render 'mn-localization', id: 'MnLocFooterM' %}
     </div>
   </div>
   <div class="mn-footer__bottom mn-hide-mobile">
     <span class="mn-footer__copyline"><span>© {{ 'now' | date: '%Y' }} {{ section.settings.copyright_name | default: shop.name }}</span>{% render 'mn-localization', id: 'MnLocFooter' %}</span>
-    <span class="mn-footer__legal">
-      {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">Privacy Policy</a>{%- endif -%}
-      {%- if shop.terms_of_service -%}<a href="{{ shop.terms_of_service.url }}">Terms</a>{%- endif -%}
-      {%- if section.settings.cookies_link != blank -%}<a href="{{ section.settings.cookies_link }}">Cookies</a>{%- endif -%}
-    </span>
+    <span class="mn-footer__legal">{{ legal }}</span>
   </div>
 </footer>
 {% schema %}
@@ -79,7 +82,9 @@
       { "type": "text", "id": "label_3", "label": "Link 3 label" }, { "type": "url", "id": "link_3", "label": "Link 3" },
       { "type": "text", "id": "label_4", "label": "Link 4 label" }, { "type": "url", "id": "link_4", "label": "Link 4" },
       { "type": "text", "id": "label_5", "label": "Link 5 label" }, { "type": "url", "id": "link_5", "label": "Link 5" },
-      { "type": "text", "id": "label_6", "label": "Link 6 label" }, { "type": "url", "id": "link_6", "label": "Link 6" } ] }
+      { "type": "text", "id": "label_6", "label": "Link 6 label" }, { "type": "url", "id": "link_6", "label": "Link 6" },
+      { "type": "text", "id": "label_7", "label": "Link 7 label" }, { "type": "url", "id": "link_7", "label": "Link 7" },
+      { "type": "text", "id": "label_8", "label": "Link 8 label" }, { "type": "url", "id": "link_8", "label": "Link 8" } ] }
   ],
   "presets": [{ "name": "Dazzluxe footer" }]
 }

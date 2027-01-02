@@ -1,0 +1,348 @@
+{
+  "sections": {
+    "hero": {
+      "type": "mn-overlay",
+      "settings": {
+        "hero": true,
+        "tone": "main",
+        "height": 600,
+        "height_mobile": 640,
+        "crumb_parent": "Help",
+        "crumb_parent_link": "/pages/faq",
+        "crumb": "Jewellery Education",
+        "align": "left",
+        "theme_image": "mn-faq-guides",
+        "eyebrow": "Jewellery education",
+        "heading": "Learn Before You Choose",
+        "body": "<p>Short, plain guides to stones, metals and sizes, so you can buy with confidence here or anywhere else.</p>",
+        "button_1": "Start with the basics",
+        "link_1": "/pages/jewellery-education#basics",
+        "button_2": "Jewellery terms",
+        "link_2": "/pages/jewellery-education#terms"
+      }
+    },
+    "guides": {
+      "type": "mn-guides",
+      "blocks": {
+        "b1": {
+          "type": "guide",
+          "settings": {
+            "icon": "diamond",
+            "title": "Lab-grown diamonds",
+            "text": "What they are, how they are grown and how the 4Cs work.",
+            "cta": "Read the guide",
+            "link": "/pages/lab-grown-diamonds"
+          }
+        },
+        "b2": {
+          "type": "guide",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Moissanite",
+            "text": "How it compares with diamond for sparkle, hardness and price.",
+            "cta": "Read the guide",
+            "link": "/pages/moissanite"
+          }
+        },
+        "b3": {
+          "type": "guide",
+          "settings": {
+            "icon": "diamond",
+            "title": "Diamond certification",
+            "text": "How to read a grading report and check it online.",
+            "cta": "Read the guide",
+            "link": "/pages/diamond-certification"
+          }
+        },
+        "b4": {
+          "type": "guide",
+          "settings": {
+            "icon": "ring",
+            "title": "Ring size guide",
+            "text": "Measure at home and convert between US, UK, EU and Indian sizes.",
+            "cta": "Read the guide",
+            "link": "/pages/ring-size-guide"
+          }
+        },
+        "b5": {
+          "type": "guide",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Jewellery care",
+            "text": "Cleaning, storage and what to avoid.",
+            "cta": "Read the guide",
+            "link": "/pages/jewellery-care-guide"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Our guides"
+      }
+    },
+    "basics": {
+      "type": "mn-steps-row",
+      "blocks": {
+        "b1": {
+          "type": "step",
+          "settings": {
+            "title": "Set a budget",
+            "text": "Decide what you are comfortable spending. There is no rule about months of salary."
+          }
+        },
+        "b2": {
+          "type": "step",
+          "settings": {
+            "title": "Pick the stone",
+            "text": "Diamond for classic white sparkle, moissanite for more fire at a lower price."
+          }
+        },
+        "b3": {
+          "type": "step",
+          "settings": {
+            "title": "Pick the shape",
+            "text": "Round is the brightest. Oval, pear and marquise look larger for their weight."
+          }
+        },
+        "b4": {
+          "type": "step",
+          "settings": {
+            "title": "Pick the metal",
+            "text": "Match the jewellery they already wear, and think about how active their hands are."
+          }
+        },
+        "b5": {
+          "type": "step",
+          "settings": {
+            "title": "Find the size",
+            "text": "Measure a ring that already fits, or use our ring size guide."
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Choosing a ring, step by step",
+        "text": "Settle these in order and the choice gets smaller each time.",
+        "anchor": "basics"
+      }
+    },
+    "metals": {
+      "type": "mn-table",
+      "settings": {
+        "layout": "stacked",
+        "background": "none",
+        "eyebrow": "",
+        "heading": "Gold and platinum compared",
+        "caption": "Gold and platinum compared",
+        "first_strong": true,
+        "swipe_note": "Swipe the table sideways to see every column.",
+        "anchor": "metals",
+        "text": "<p>Pure gold is 24 karat and too soft for everyday rings, so it is mixed with other metals for strength. The karat number tells you how much of it is gold.</p>",
+        "columns": "Metal | What is in it | Colour | Good to know",
+        "rows": "14k gold | About 58% gold | Yellow, white or rose | Harder, and a little better at resisting scratches\n18k gold | 75% gold | Yellow, white or rose, with a richer tone | More gold, slightly softer\nWhite gold | Gold mixed with white metals | Bright white from a rhodium finish | Needs re-plating now and then\nPlatinum | Usually about 95% platinum | Naturally white | Heavier than gold and develops a soft patina"
+      }
+    },
+    "settings": {
+      "type": "mn-compare",
+      "blocks": {
+        "b1": {
+          "type": "row",
+          "settings": {
+            "label": "Solitaire",
+            "v1": "One stone on a plain band",
+            "v2": "Timeless and easy to clean"
+          }
+        },
+        "b2": {
+          "type": "row",
+          "settings": {
+            "label": "Hidden halo",
+            "v1": "Small stones under the centre stone, seen from the side",
+            "v2": "Extra sparkle with a simple top view"
+          }
+        },
+        "b3": {
+          "type": "row",
+          "settings": {
+            "label": "Bezel",
+            "v1": "A thin rim of metal around the stone",
+            "v2": "Smooth and secure, ideal for active hands"
+          }
+        },
+        "b4": {
+          "type": "row",
+          "settings": {
+            "label": "Three stone",
+            "v1": "A centre stone with one on each side",
+            "v2": "Often chosen to stand for past, present and future"
+          }
+        },
+        "b5": {
+          "type": "row",
+          "settings": {
+            "label": "Toi et moi",
+            "v1": "Two stones side by side",
+            "v2": "French for “you and me”"
+          }
+        },
+        "b6": {
+          "type": "row",
+          "settings": {
+            "label": "Pavé band",
+            "v1": "Tiny stones set along the band",
+            "v2": "Very bright, but harder to resize"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Ring settings at a glance",
+        "col_1": "What it looks like",
+        "col_2": "Good to know",
+        "mobile_cols": "2"
+      }
+    },
+    "terms": {
+      "type": "mn-faq",
+      "blocks": {
+        "b1": {
+          "type": "question",
+          "settings": {
+            "question": "Carat and karat",
+            "answer": "<p>Carat (ct) is the weight of a stone. One carat is 0.2 grams. Karat (k) is the purity of gold, where 24k is pure gold.</p>"
+          }
+        },
+        "b2": {
+          "type": "question",
+          "settings": {
+            "question": "Claw, or prong",
+            "answer": "<p>A small metal finger that holds the stone in place.</p>"
+          }
+        },
+        "b3": {
+          "type": "question",
+          "settings": {
+            "question": "Girdle",
+            "answer": "<p>The thin outer edge of a diamond, where its report number is inscribed.</p>"
+          }
+        },
+        "b4": {
+          "type": "question",
+          "settings": {
+            "question": "Table",
+            "answer": "<p>The large flat facet on top of a stone.</p>"
+          }
+        },
+        "b5": {
+          "type": "question",
+          "settings": {
+            "question": "Brilliance and fire",
+            "answer": "<p>Brilliance is white light returned to your eye. Fire is light split into flashes of colour.</p>"
+          }
+        },
+        "b6": {
+          "type": "question",
+          "settings": {
+            "question": "Inclusion and eye-clean",
+            "answer": "<p>An inclusion is a tiny natural mark inside a stone. Eye-clean means you cannot see any without magnification.</p>"
+          }
+        },
+        "b7": {
+          "type": "question",
+          "settings": {
+            "question": "DEW",
+            "answer": "<p>Diamond equivalent weight. It tells you what a diamond of the same size as a moissanite would weigh.</p>"
+          }
+        },
+        "b8": {
+          "type": "question",
+          "settings": {
+            "question": "Mohs scale",
+            "answer": "<p>A scale of scratch resistance from 1 to 10. Diamond is 10 and moissanite is 9.25.</p>"
+          }
+        },
+        "b9": {
+          "type": "question",
+          "settings": {
+            "question": "Rhodium plating",
+            "answer": "<p>A thin, bright white metal finish that gives white gold its colour.</p>"
+          }
+        },
+        "b10": {
+          "type": "question",
+          "settings": {
+            "question": "CVD and HPHT",
+            "answer": "<p>The two ways to grow a diamond in a laboratory. Both make real diamonds.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "b9",
+        "b10"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Jewellery terms, explained",
+        "style": "serif",
+        "background": "light",
+        "button_label": "",
+        "footer_text": "More questions?",
+        "footer_link_label": "Read our full FAQ",
+        "footer_link": "/pages/faq",
+        "faq_schema": false,
+        "anchor": "terms"
+      }
+    },
+    "consult": {
+      "type": "mn-consult",
+      "settings": {
+        "heading": "Would you rather talk it through?",
+        "text": "Book a free video consultation and ask us anything.",
+        "button_1": "Book a consultation",
+        "button_1_mobile": "Book a consultation",
+        "link_1": "/pages/contact",
+        "button_2": "Shop engagement rings",
+        "link_2": "/collections/all"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "guides",
+    "basics",
+    "metals",
+    "settings",
+    "terms",
+    "consult"
+  ]
+}

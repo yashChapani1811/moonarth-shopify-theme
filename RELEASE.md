@@ -39,6 +39,12 @@ The old GitHub Actions workflow (`.github/workflows/deploy-client.yml`) is
 disabled. Re-enable it in the Actions tab only if the Shopify connection is
 dropped.
 
+**New settings and their values in one release:** Shopify can read a JSON file
+before the section file that adds its new settings, and then it drops those
+values (this hid the 7th and 8th footer links on the dev store). If that
+happens, push a small change to the JSON file (for example
+`sections/footer-group.json`) once the release has synced.
+
 ### 3. Content that does not travel with the theme
 Only theme code syncs. Products, collections, pages, menus, URL redirects and
 metafield definitions are copied by a second workflow,
@@ -85,7 +91,8 @@ Same as above on the dev store, with these scopes:
    Leave **dry_run** ticked the first time. The run's summary page lists what
    it would create or update, plus any warnings.
 2. Run it again with **dry_run** unticked to copy for real. Use **only** to run
-   one part, for example `pages,menus`.
+   one part, for example `pages,menus`. **new_pages_only** stays ticked unless
+   you want to overwrite the client's existing pages with the dev versions.
 
 What it copies, and what it doesn't:
 - Theme photos: every image the theme's JSON files use from the dev store's

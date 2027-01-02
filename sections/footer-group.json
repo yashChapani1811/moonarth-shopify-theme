@@ -21,12 +21,12 @@
             "label_1": "Engagement Rings",
             "link_1": "shopify://collections/all",
             "label_2": "Wedding Bands",
-            "label_3": "Earrings",
-            "label_4": "Necklaces",
-            "label_5": "Tennis Jewellery",
             "link_2": "shopify://collections/wedding-bands",
+            "label_3": "Earrings",
             "link_3": "shopify://collections/earrings",
+            "label_4": "Necklaces",
             "link_4": "shopify://collections/necklaces",
+            "label_5": "Tennis Jewellery",
             "link_5": "shopify://collections/all"
           }
         },
@@ -35,13 +35,21 @@
           "settings": {
             "heading": "Help",
             "label_1": "FAQ",
-            "label_2": "Ring Size Guide",
-            "label_3": "Shipping & Returns",
-            "label_4": "Contact Us",
-            "link_4": "shopify://pages/contact",
             "link_1": "shopify://pages/faq",
+            "label_2": "Ring Size Guide",
             "link_2": "shopify://pages/ring-size-guide",
-            "link_3": "shopify://pages/shipping-returns"
+            "label_3": "Shipping & Returns",
+            "link_3": "shopify://pages/shipping-returns",
+            "label_4": "Track Your Order",
+            "link_4": "/pages/track-your-order",
+            "label_5": "Warranty & Repair",
+            "link_5": "/pages/warranty-repair",
+            "label_6": "Jewellery Care Guide",
+            "link_6": "/pages/jewellery-care-guide",
+            "label_7": "Payment Policy",
+            "link_7": "/pages/payment-policy",
+            "label_8": "Contact Us",
+            "link_8": "shopify://pages/contact"
           }
         },
         "col3": {
@@ -49,13 +57,19 @@
           "settings": {
             "heading": "About",
             "label_1": "Our Story",
-            "label_2": "Our Craft",
-            "label_3": "Lab-Grown Diamonds",
-            "label_4": "Moissanite",
             "link_1": "shopify://pages/about",
-            "link_2": "shopify://pages/about",
-            "link_3": "shopify://pages/lab-grown-diamonds",
-            "link_4": "shopify://pages/moissanite"
+            "label_2": "Why Choose Us",
+            "link_2": "/pages/why-choose-us",
+            "label_3": "Reviews",
+            "link_3": "/pages/reviews",
+            "label_4": "Lab-Grown Diamonds",
+            "link_4": "shopify://pages/lab-grown-diamonds",
+            "label_5": "Moissanite",
+            "link_5": "shopify://pages/moissanite",
+            "label_6": "Diamond Certification",
+            "link_6": "/pages/diamond-certification",
+            "label_7": "Jewellery Education",
+            "link_7": "/pages/jewellery-education"
           }
         }
       },

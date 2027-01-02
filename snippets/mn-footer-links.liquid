@@ -1,9 +1,16 @@
+{%- comment -%} Links to a page show only when that page exists and is visible, so a new page's link appears once the page is added. {%- endcomment -%}
 <ul>
-  {%- for i in (1..6) -%}
+  {%- for i in (1..8) -%}
     {%- assign lk = 'label_' | append: i -%}
     {%- assign uk = 'link_' | append: i -%}
-    {%- if block.settings[lk] != blank -%}
-      <li><a href="{{ block.settings[uk] | default: '#' }}">{{ block.settings[lk] }}</a></li>
+    {%- assign url = block.settings[uk] -%}
+    {%- assign show = true -%}
+    {%- if url contains '/pages/' -%}
+      {%- assign handle = url | split: '/pages/' | last | split: '?' | first | split: '#' | first -%}
+      {%- if pages[handle].title == blank -%}{%- assign show = false -%}{%- endif -%}
+    {%- endif -%}
+    {%- if show and block.settings[lk] != blank -%}
+      <li><a href="{{ url | default: '#' }}">{{ block.settings[lk] }}</a></li>
     {%- endif -%}
   {%- endfor -%}
 </ul>
