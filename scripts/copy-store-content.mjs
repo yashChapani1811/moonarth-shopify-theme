@@ -9,6 +9,7 @@
 //   4. Pages: body, template, SEO, metafields
 //   5. Navigation menus (main menu, footer, ...), links re-pointed at the target's items
 //   6. URL redirects
+//   7. Theme photos: the Files images that templates/, sections/ and config/ use
 //
 // Everything is matched by handle (redirects by path, metafield definitions by
 // namespace.key), so running it again updates what is there instead of making
@@ -19,15 +20,17 @@
 //   SOURCE_CLIENT_ID, SOURCE_CLIENT_SECRET      Dev Dashboard app credentials (client credentials grant)
 //   TARGET_CLIENT_ID, TARGET_CLIENT_SECRET
 //   SOURCE_ACCESS_TOKEN / TARGET_ACCESS_TOKEN   optional: a fixed shpat_ token instead of client ID/secret
-//   ONLY        optional, comma list of: definitions,products,collections,pages,menus,redirects (default all)
+//   ONLY        optional, comma list of: files,definitions,products,collections,pages,menus,redirects (default all)
 //   DRY_RUN     "true" = read both stores and report what would change, write nothing
+//   STRIP_HANDLE_PREFIX  optional, removed from product handles in the target, e.g. "moonarth-"
+//   RENAME_BRAND         optional, "Old=>New", applied to product vendor, SEO and image alt text
 //   API_VERSION optional, default 2026-10
 //
 // Needs Node 18+ (built-in fetch). No npm packages.
 
 const API_VERSION = process.env.API_VERSION || "2026-10";
 const DRY_RUN = String(process.env.DRY_RUN || "").toLowerCase() === "true";
-const ALL_STEPS = ["definitions", "products", "collections", "pages", "menus", "redirects"];
+const ALL_STEPS = ["files", "definitions", "products", "collections", "pages", "menus", "redirects"];
 const ONLY = (process.env.ONLY || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
 const STEPS = ONLY.length ? ONLY : ALL_STEPS;
 for (const s of STEPS) {
@@ -49,6 +52,17 @@ const UNMAPPABLE_REF = /(metaobject_reference|mixed_reference|file_reference|art
 const SKIP_PAGES = new Set(["data-sharing-opt-out"]);
 const SKIP_MENUS = new Set(["customer-account-main-menu"]);
 const SKIP_DEF_NAMESPACE = /^(shopify|shopify--|app--|\$app)/;
+
+const STRIP_HANDLE_PREFIX = process.env.STRIP_HANDLE_PREFIX || "";
+const [BRAND_OLD, BRAND_NEW] = (process.env.RENAME_BRAND || "").split("=>").map((x) => x.trim());
+// Product handle in the target store.
+const targetHandle = (h) => (STRIP_HANDLE_PREFIX && h.startsWith(STRIP_HANDLE_PREFIX) ? h.slice(STRIP_HANDLE_PREFIX.length) : h);
+const brand = (t) => (t && BRAND_OLD && BRAND_NEW ? t.replaceAll(BRAND_OLD, BRAND_NEW) : t);
+// Collections that hold no products in the source get these rules in the
+// target, so new products join them automatically.
+const SMART_WHEN_EMPTY = {
+  "engagement-rings": { appliedDisjunctively: false, rules: [{ column: "TYPE", relation: "EQUALS", condition: "Engagement Ring" }] },
+};
 
 const stats = {};
 const warnings = [];
@@ -253,10 +267,10 @@ const Q_DST_PRODUCT = `query($handle: String!) {
 const optKey = (opts) => opts.map((o) => `${o.name}=${o.value}`).join("|");
 
 function mediaInput(m) {
-  if (m.mediaContentType === "IMAGE" && m.image?.url) return { originalSource: m.image.url, alt: m.alt || "", contentType: "IMAGE" };
-  if (m.mediaContentType === "VIDEO" && m.originalSource?.url) return { originalSource: m.originalSource.url, alt: m.alt || "", contentType: "VIDEO" };
-  if (m.mediaContentType === "EXTERNAL_VIDEO" && m.originUrl) return { originalSource: m.originUrl, alt: m.alt || "", contentType: "EXTERNAL_VIDEO" };
-  if (m.mediaContentType === "MODEL_3D" && m.originalSource?.url) return { originalSource: m.originalSource.url, alt: m.alt || "", contentType: "MODEL_3D" };
+  if (m.mediaContentType === "IMAGE" && m.image?.url) return { originalSource: m.image.url, alt: brand(m.alt) || "", contentType: "IMAGE" };
+  if (m.mediaContentType === "VIDEO" && m.originalSource?.url) return { originalSource: m.originalSource.url, alt: brand(m.alt) || "", contentType: "VIDEO" };
+  if (m.mediaContentType === "EXTERNAL_VIDEO" && m.originUrl) return { originalSource: m.originUrl, alt: brand(m.alt) || "", contentType: "EXTERNAL_VIDEO" };
+  if (m.mediaContentType === "MODEL_3D" && m.originalSource?.url) return { originalSource: m.originalSource.url, alt: brand(m.alt) || "", contentType: "MODEL_3D" };
   return null;
 }
 
@@ -281,6 +295,7 @@ async function copyProducts() {
   console.log("\n== Products");
   const products = await all(src, Q_SRC_PRODUCTS, "products");
   for (const p of products) {
+    p.handle = targetHandle(p.handle);
     srcHandle.Product.set(p.id, p.handle);
     const variants = await all(src, Q_SRC_VARIANTS, "product.variants", { id: p.id });
     for (const v of variants) srcVariant.set(v.id, { productHandle: p.handle, title: v.title });
@@ -291,10 +306,10 @@ async function copyProducts() {
     const dstVariantIds = new Map((existing?.variants.nodes || []).map((v) => [optKey(v.selectedOptions), v.id]));
 
     const input = {
-      handle: p.handle, title: p.title, descriptionHtml: p.descriptionHtml, vendor: p.vendor,
+      handle: p.handle, title: p.title, descriptionHtml: p.descriptionHtml, vendor: brand(p.vendor),
       productType: p.productType, tags: p.tags, status: p.status,
       templateSuffix: p.templateSuffix || null,
-      seo: { title: p.seo?.title || null, description: p.seo?.description || null },
+      seo: { title: brand(p.seo?.title) || null, description: brand(p.seo?.description) || null },
       productOptions: [...p.options].sort((a, b) => a.position - b.position)
         .map((o) => ({ name: o.name, values: o.optionValues.map((v) => ({ name: v.name })) })),
       variants: variants.sort((a, b) => a.position - b.position).map((v) => {
@@ -352,7 +367,7 @@ async function ensureProductIds() {
   // When "collections" or "menus" runs without "products", look the products up.
   if (srcHandle.Product.size) return;
   const list = await all(src, `query($after: String) { products(first: 250, after: $after) { nodes { id handle } pageInfo { hasNextPage endCursor } } }`, "products");
-  for (const p of list) srcHandle.Product.set(p.id, p.handle);
+  for (const p of list) srcHandle.Product.set(p.id, targetHandle(p.handle));
   const tlist = await all(dst, `query($after: String) { products(first: 250, after: $after) { nodes { id handle } pageInfo { hasNextPage endCursor } } }`, "products");
   for (const p of tlist) dstId.Product.set(p.handle, p.id);
 }
@@ -363,6 +378,11 @@ async function copyCollections() {
   const cols = await all(src, Q_SRC_COLLECTIONS, "collections");
   for (const c of cols) {
     srcHandle.Collection.set(c.id, c.handle);
+    const smart = SMART_WHEN_EMPTY[c.handle];
+    if (smart) {
+      const inside = await src(Q_COLLECTION_PRODUCTS, { id: c.id, after: null });
+      if (!inside.collection.products.nodes.length) c.ruleSet = smart;
+    }
     const existing = (await dst(`query($handle: String!) {
       collectionByIdentifier(identifier: { handle: $handle }) { id image { url } ruleSet { appliedDisjunctively } } }`, { handle: c.handle })).collectionByIdentifier;
 
@@ -411,7 +431,7 @@ async function copyCollections() {
 
     if (!c.ruleSet) {
       // Manual collection: add the products it has in the source store.
-      const want = (await all(src, Q_COLLECTION_PRODUCTS, "collection.products", { id: c.id })).map((n) => n.handle);
+      const want = (await all(src, Q_COLLECTION_PRODUCTS, "collection.products", { id: c.id })).map((n) => targetHandle(n.handle));
       const have = new Set((await all(dst, Q_COLLECTION_PRODUCTS, "collection.products", { id })).map((n) => n.handle));
       const add = [];
       for (const h of want) {
@@ -565,6 +585,47 @@ async function copyRedirects() {
   }
 }
 
+// ---------------------------------------------------------------- 7. theme photos
+
+// File names the theme uses as shopify://shop_images/<name>.
+async function themePhotoNames() {
+  const fs = await import("node:fs");
+  const names = new Set();
+  for (const dir of ["templates", "sections", "config"]) {
+    for (const f of fs.readdirSync(dir)) {
+      if (!f.endsWith(".json")) continue;
+      for (const m of fs.readFileSync(`${dir}/${f}`, "utf8").matchAll(/shopify:\/\/shop_images\/([^"\\]+)/g)) names.add(m[1]);
+    }
+  }
+  return [...names].sort();
+}
+
+const Q_FILE = `query($q: String!) { files(first: 20, query: $q) { nodes { alt ... on MediaImage { image { url } } } } }`;
+const fileName = (url) => decodeURIComponent((url || "").split("?")[0].split("/").pop());
+
+async function findFile(gql, name) {
+  const data = await gql(Q_FILE, { q: `filename:"${name}"` });
+  return data.files.nodes.find((n) => fileName(n.image?.url) === name) || null;
+}
+
+async function copyFiles() {
+  console.log("\n== Theme photos");
+  const files = [];
+  for (const name of await themePhotoNames()) {
+    if (await findFile(dst, name)) { bump("photos unchanged"); continue; }
+    const from = await findFile(src, name);
+    if (!from) { warn(`photo ${name} isn't in the source store's Files`); continue; }
+    console.log(`  + ${name}`);
+    files.push({ originalSource: from.image.url, filename: name, alt: brand(from.alt) || "", contentType: "IMAGE" });
+  }
+  if (DRY_RUN) { if (files.length) stats["photos to create"] = files.length; return; }
+  for (let i = 0; i < files.length; i += 25) {
+    const part = files.slice(i, i + 25);
+    const data = await dst(`mutation($files: [FileCreateInput!]!) { fileCreate(files: $files) { files { id } userErrors { field message } } }`, { files: part });
+    if (!userErrors(data.fileCreate, "theme photos")) stats["photos created"] = (stats["photos created"] || 0) + part.length;
+  }
+}
+
 // ---------------------------------------------------------------- reference metafields
 
 async function writeDeferredRefs() {
@@ -631,6 +692,7 @@ async function main() {
   src = client(sourceStore, st.token, "source");
   dst = client(targetStore, tt.token, "target");
 
+  if (STEPS.includes("files")) await copyFiles();
   if (STEPS.includes("definitions") || STEPS.includes("collections")) await loadDefinitionMaps();
   if (STEPS.includes("definitions")) await copyDefinitions();
   if (STEPS.includes("products")) await copyProducts();

@@ -1,6 +1,6 @@
 name: Copy store content to client store
 
-# Copies products, collections, pages, menus, redirects and metafield
+# Copies theme photos, products, collections, pages, menus, redirects and metafield
 # definitions from the dev store to the client store. Run by hand from the
 # Actions tab. Safe to run again: it matches by handle and updates, and it
 # never deletes anything in the client store.
@@ -12,7 +12,7 @@ on:
         type: boolean
         default: true
       only:
-        description: "Only these steps (comma list): definitions,products,collections,pages,menus,redirects. Blank = all"
+        description: "Only these steps (comma list): files,definitions,products,collections,pages,menus,redirects. Blank = all"
         type: string
         default: ""
 
@@ -31,6 +31,8 @@ jobs:
       TARGET_STORE: ${{ secrets.SHOPIFY_CLIENT_STORE }}
       TARGET_CLIENT_ID: ${{ secrets.SHOPIFY_CLIENT_API_CLIENT_ID }}
       TARGET_CLIENT_SECRET: ${{ secrets.SHOPIFY_CLIENT_API_CLIENT_SECRET }}
+      STRIP_HANDLE_PREFIX: "moonarth-"
+      RENAME_BRAND: "Moonarth=>Dazzluxe"
       DRY_RUN: ${{ github.event_name != 'workflow_dispatch' || inputs.dry_run }}
       ONLY: ${{ inputs.only }}
     steps:

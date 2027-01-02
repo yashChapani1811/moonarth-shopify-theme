@@ -22,10 +22,9 @@ the branch.
 ### 2. Client's production store (Shopify's GitHub connection, free)
 The client store connects its theme to `main` with Shopify's own GitHub
 integration. It needs no GitHub Actions minutes, and the client needs no GitHub
-account: Yash connects it while logged in to the client store as a collaborator
-(collaborators don't use a staff seat).
+account: Yash connects it in the browser profile signed in as the store owner.
 
-1. Log in to the client store (yweaax-md) as collaborator.
+1. Open the client store (fxv1x3-uj) in that profile.
 2. Online Store > Themes > Add theme > **Connect from GitHub**. Sign in with
    Yash's GitHub, allow the Shopify app access to `moonarth-shopify-theme`.
 3. Pick repo `moonarth-shopify-theme`, branch **`main`**. A new theme is created.
@@ -67,7 +66,7 @@ so each store makes its own.
 3. In the new version, under **Access > Scopes**, add:
    `write_products, write_content, write_online_store_pages, write_online_store_navigation, write_publications, write_files, write_inventory`
    (write scopes include read). Click **Release**.
-4. **Home** of the app > **Install app** > pick the store `yweaax-md` > Install.
+4. **Home** of the app > **Install app** > pick the store `fxv1x3-uj` > Install.
 5. **Settings** of the app: copy the **Client ID** and **Secret**, and send both
    to Yash privately (not by email in plain text if avoidable). Or add Yash as a
    staff member with the **App developer** role, and Yash copies them.
@@ -83,7 +82,7 @@ Same as above on the dev store, with these scopes:
 | `SHOPIFY_DEV_STORE` | the dev store's `xxxx.myshopify.com` |
 | `SHOPIFY_DEV_API_CLIENT_ID` | dev store app's Client ID |
 | `SHOPIFY_DEV_API_CLIENT_SECRET` | dev store app's Secret |
-| `SHOPIFY_CLIENT_STORE` | already set for the theme deploy (`yweaax-md.myshopify.com`) |
+| `SHOPIFY_CLIENT_STORE` | already set for the theme deploy (`fxv1x3-uj.myshopify.com`) |
 | `SHOPIFY_CLIENT_API_CLIENT_ID` | client store app's Client ID |
 | `SHOPIFY_CLIENT_API_CLIENT_SECRET` | client store app's Secret |
 
@@ -95,6 +94,12 @@ Same as above on the dev store, with these scopes:
    one part, for example `pages,menus`.
 
 What it copies, and what it doesn't:
+- Theme photos: every image the theme's JSON files use from the dev store's
+  Files, under the same file name. Photos already in the client store are kept.
+- The workflow drops the `moonarth-` prefix from product handles and writes
+  Dazzluxe instead of Moonarth in vendor, SEO and image alt text.
+- If Engagement Rings holds no products on the dev store, the copy gives it a rule that holds
+  every product of type "Engagement Ring".
 - Products with options, variants, prices, SKUs, weights, images, SEO, template
   and metafields. Active products are published to the Online Store channel.
   Stock levels are not copied (made to order). Images are only re-sent when the
@@ -103,13 +108,18 @@ What it copies, and what it doesn't:
 - Pages with their template (`page.faq` etc.), menus (links re-pointed at the
   client store's collections, pages and products), redirects.
 - Not copied: metaobjects and metafields that point at them (including Shopify's
-  category metafields like Color), files that aren't product or collection
-  images, blogs, markets, currencies, payments, shipping, policies, apps. Set
+  category metafields like Color), other files, blogs, markets, currencies, payments, shipping, policies, apps. Set
   these up in the client admin.
 
 Page and collection handles must match the ones on the dev store, because the
 theme links to them (for example `/pages/faq`, `/collections/engagement-rings`).
 The script keeps the handles, so this holds as long as you don't rename them.
+
+## Product addresses differ between the stores
+Client store products have no `moonarth-` prefix in their handle (for example
+`oval-pave-engagement-ring`), while the dev store still uses
+`moonarth-oval-pave-engagement-ring`. So `templates/index.json` lists different
+featured rings on `main` and `dev`. Keep each branch's own list when merging.
 
 ## Releasing a new version
 
@@ -148,6 +158,6 @@ Before a big release, duplicate the live theme in the client store as a backup.
 
 ## Rules
 - Never commit directly to `main`. Everything goes through `dev`.
-- Don't connect any theme to `main` through Shopify's GitHub connection. The workflow deploys it.
+- Only the client store's theme is connected to `main`.
 - Never commit the Theme Access password or the app Client secrets. They live only in repo secrets.
 - The client edits content in their theme editor and admin. Yash edits code on `dev`.
